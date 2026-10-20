@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "./Icons";
 
 interface NavbarProps {
@@ -10,12 +11,14 @@ interface NavbarProps {
 
 export function Navbar({ onOpenQuote }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const navLinks = [
-    { name: "Sell Yours", href: "/sell", active: true },
-    { name: "What We Buy", href: "/what-we-buy", active: false },
-    { name: "The Becho Way", href: "/the-becho-way", active: false },
-    { name: "Help", href: "/help", active: false },
+    { name: "Home", href: "/", active: pathname === "/" },
+    { name: "Sell Yours", href: "/sell", active: pathname === "/sell" },
+    { name: "What We Buy", href: "/what-we-buy", active: pathname?.startsWith("/what-we-buy") },
+    { name: "The Becho Way", href: "/the-becho-way", active: pathname === "/the-becho-way" },
+    { name: "Help", href: "/help", active: pathname === "/help" },
   ];
 
   return (
@@ -37,7 +40,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
 
         {/* Center Navigation Links (Desktop) */}
         <nav
-          className="hidden md:flex items-center space-x-7 lg:space-x-10 text-[14px] lg:text-[15px] font-semibold text-[#172337]"
+          className="hidden md:flex items-center space-x-5 lg:space-x-8 xl:space-x-9 text-[14px] lg:text-[15px] font-semibold text-[#172337]"
           aria-label="Main Navigation"
         >
           {navLinks.map((item) => (
@@ -63,9 +66,8 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
 
         {/* Right CTA Button (Desktop) */}
         <div className="hidden sm:flex items-center">
-          <button
-            type="button"
-            onClick={onOpenQuote}
+          <Link
+            href="/sell"
             className="group relative inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-[#172337] text-white text-[14px] font-medium tracking-tight shadow-sm hover:bg-[#22334f] hover:shadow transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#172337]/30 cursor-pointer"
           >
             <span>Get My Quote</span>
@@ -73,19 +75,18 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
               className="w-3.5 h-3.5 text-white/90 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
               aria-hidden="true"
             />
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Hamburger Toggle */}
         <div className="flex sm:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenQuote}
+          <Link
+            href="/sell"
             className="px-3.5 py-1.5 rounded-full bg-[#172337] text-white text-xs font-medium inline-flex items-center gap-1"
           >
             <span>Quote</span>
             <ArrowUpRight className="w-3 h-3" />
-          </button>
+          </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -116,17 +117,14 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
               </Link>
             ))}
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenQuote?.();
-                }}
+              <Link
+                href="/sell"
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#172337] text-white font-medium text-sm shadow"
               >
                 <span>Get My Quote</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
