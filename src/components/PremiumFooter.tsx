@@ -147,12 +147,6 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      onClick={(e) => {
-                        if (onOpenQuote) {
-                          e.preventDefault();
-                          onOpenQuote("laptops");
-                        }
-                      }}
                       className="inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 group whitespace-nowrap"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1880E6] shrink-0 opacity-80 group-hover:opacity-100" />
@@ -173,12 +167,6 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      onClick={(e) => {
-                        if (onOpenQuote) {
-                          e.preventDefault();
-                          onOpenQuote("desktops");
-                        }
-                      }}
                       className="inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 group whitespace-nowrap"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1880E6] shrink-0 opacity-80 group-hover:opacity-100" />
@@ -199,12 +187,6 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      onClick={(e) => {
-                        if (onOpenQuote) {
-                          e.preventDefault();
-                          onOpenQuote("components");
-                        }
-                      }}
                       className="inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 group whitespace-nowrap"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1880E6] shrink-0 opacity-80 group-hover:opacity-100" />
@@ -228,12 +210,6 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    onClick={(e) => {
-                      if (onOpenQuote) {
-                        e.preventDefault();
-                        onOpenQuote("laptops");
-                      }
-                    }}
                     className="inline-block text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 leading-snug whitespace-nowrap group"
                   >
                     <span className="group-hover:translate-x-0.5 inline-block transition-transform duration-150">
@@ -295,12 +271,6 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    onClick={(e) => {
-                      if (item.name === "Sell Yours" && onOpenQuote) {
-                        e.preventDefault();
-                        onOpenQuote();
-                      }
-                    }}
                     className="inline-block text-[13px] sm:text-[13.5px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5"
                   >
                     {item.name}

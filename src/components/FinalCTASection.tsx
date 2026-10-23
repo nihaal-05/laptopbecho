@@ -92,12 +92,6 @@ export function FinalCTASection({ onOpenQuote }: FinalCTASectionProps) {
               {/* Primary Quote Button */}
               <Link
                 href="/sell"
-                onClick={(e) => {
-                  if (onOpenQuote) {
-                    e.preventDefault();
-                    onOpenQuote();
-                  }
-                }}
                 className="group relative inline-flex items-center justify-center gap-2.5 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#A0CBEB] text-[#172337] text-[15.5px] sm:text-[16px] font-bold tracking-tight shadow-sm hover:bg-[#8ec2ea] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#A0CBEB]/60"
               >
                 <span>Get My Quote</span>

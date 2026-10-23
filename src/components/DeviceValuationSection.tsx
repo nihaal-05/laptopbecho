@@ -128,12 +128,6 @@ export function DeviceValuationSection({ onOpenQuote }: DeviceValuationSectionPr
             <div className="flex items-center flex-wrap gap-4 sm:gap-6">
               <Link
                 href="/sell"
-                onClick={(e) => {
-                  if (onOpenQuote) {
-                    e.preventDefault();
-                    onOpenQuote();
-                  }
-                }}
                 className="group relative inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full bg-[#172337] text-white text-[14.5px] sm:text-[15px] font-semibold tracking-tight shadow-md hover:bg-[#233550] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#172337]/30"
               >
                 <span>Get My Quote</span>

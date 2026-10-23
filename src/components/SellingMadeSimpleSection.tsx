@@ -222,12 +222,6 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
         <div className="flex flex-col items-center justify-center text-center pt-4 sm:pt-6">
           <Link
             href="/sell"
-            onClick={(e) => {
-              if (onStartSelling) {
-                e.preventDefault();
-                onStartSelling("laptops");
-              }
-            }}
             className="group relative inline-flex items-center justify-center gap-2 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#172337] text-white text-[15px] sm:text-[15.5px] font-semibold tracking-tight shadow-md hover:bg-[#233550] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#172337]/30"
           >
             <span>Start Selling</span>

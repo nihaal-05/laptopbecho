@@ -15,7 +15,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
 
   const navLinks = [
     { name: "Home", href: "/", active: pathname === "/" },
-    { name: "Sell Yours", href: "/sell", active: pathname === "/sell" },
+    { name: "Sell Yours", href: "/sell", active: pathname === "/sell" || pathname?.startsWith("/sell/") },
     { name: "What We Buy", href: "/what-we-buy", active: pathname?.startsWith("/what-we-buy") },
     { name: "The Becho Way", href: "/the-becho-way", active: pathname === "/the-becho-way" },
     { name: "Help", href: "/help", active: pathname === "/help" },

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Play } from "./Icons";
 
 interface HeroProps {
@@ -47,14 +48,13 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
             {/* CTA Action Row */}
             <div className="flex items-center flex-wrap gap-4 sm:gap-6">
               {/* Primary Pill Button */}
-              <button
-                type="button"
-                onClick={onOpenQuote}
+              <Link
+                href="/sell"
                 className="group relative inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#172337] text-white text-[15px] sm:text-[15.5px] font-semibold tracking-tight shadow-md hover:bg-[#233550] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#172337]/30 cursor-pointer"
               >
                 <span>Get My Quote</span>
                 <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-              </button>
+              </Link>
 
               {/* Secondary Action: How It Works */}
               <button

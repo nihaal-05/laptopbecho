@@ -21,7 +21,10 @@ export const metadata: Metadata = {
     "sell ram ssd hdd hyderabad",
     "cash for laptops hyderabad",
   ],
-  authors: [{ name: "Laptop Becho" }],
+  metadataBase: new URL("https://laptopbecho.in"),
+  alternates: {
+    canonical: "https://laptopbecho.in",
+  },
   openGraph: {
     title: "Laptop Becho | Sell Your Used Laptop in Hyderabad",
     description: "Purana laptop? Becho smart. Instant quote, doorstep inspection & spot payment in Hyderabad.",
