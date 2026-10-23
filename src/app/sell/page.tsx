@@ -68,8 +68,23 @@ function SellPageContent() {
     }
 
     if (rawBrand) {
+      const brandLower = rawBrand.toLowerCase();
+      const canonicalBrandMap: Record<string, string> = {
+        apple: "Apple",
+        dell: "Dell",
+        hp: "HP",
+        lenovo: "Lenovo",
+        asus: "ASUS",
+        acer: "Acer",
+        msi: "MSI",
+        samsung: "Samsung",
+        microsoft: "Microsoft",
+        lg: "LG",
+      };
       const formattedBrand =
+        canonicalBrandMap[brandLower] ||
         rawBrand.charAt(0).toUpperCase() + rawBrand.slice(1).toLowerCase();
+
       setSelectedBrand(formattedBrand);
       setLaptopSpecs((prev) => ({
         ...prev,
@@ -79,6 +94,11 @@ function SellPageContent() {
         ...prev,
         brand: prev.brand || formattedBrand,
       }));
+
+      // If brand was passed from a brand landing page, auto-advance to Step 2 unless step 1 was explicitly specified
+      if (!rawStep || rawStep === "2") {
+        setCurrentStep(2);
+      }
     }
 
     if (rawStep && ["1", "2", "3", "4", "5"].includes(rawStep)) {

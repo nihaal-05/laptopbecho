@@ -8,6 +8,7 @@ import { ArrowRight } from "@/components/Icons";
 interface BrandItem {
   name: string;
   slug: string;
+  href?: string;
   logo?: string;
   width?: number;
   height?: number;
@@ -19,6 +20,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "Apple",
     slug: "Apple",
+    href: "/what-we-buy/macbooks",
     logo: "/brands/apple.svg",
     width: 814,
     height: 1000,
@@ -27,6 +29,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "Dell",
     slug: "Dell",
+    href: "/what-we-buy/dell-laptops",
     logo: "/brands/dell.svg",
     width: 300,
     height: 300,
@@ -35,6 +38,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "HP",
     slug: "HP",
+    href: "/what-we-buy/hp-laptops",
     logo: "/brands/hp.svg",
     width: 100,
     height: 100,
@@ -43,6 +47,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "Lenovo",
     slug: "Lenovo",
+    href: "/what-we-buy/lenovo-laptops",
     logo: "/brands/lenovo.svg",
     width: 500,
     height: 105,
@@ -51,6 +56,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "ASUS",
     slug: "ASUS",
+    href: "/what-we-buy/asus-laptops",
     logo: "/brands/asus.svg",
     width: 501,
     height: 107,
@@ -59,6 +65,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "Acer",
     slug: "Acer",
+    href: "/what-we-buy/acer-laptops",
     logo: "/brands/acer.svg",
     width: 4151,
     height: 1000,
@@ -67,6 +74,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "MSI",
     slug: "MSI",
+    href: "/what-we-buy/msi-laptops",
     logo: "/brands/msi.svg",
     width: 473,
     height: 119,
@@ -75,6 +83,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "Samsung",
     slug: "Samsung",
+    href: "/what-we-buy/samsung-laptops",
     logo: "/brands/samsung.svg",
     width: 7051,
     height: 1080,
@@ -83,6 +92,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "Microsoft",
     slug: "Microsoft",
+    href: "/what-we-buy/microsoft-surface",
     logo: "/brands/microsoft.svg",
     width: 338,
     height: 72,
@@ -91,6 +101,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "LG",
     slug: "LG",
+    href: "/what-we-buy/lg-laptops",
     logo: "/brands/lg.svg",
     width: 600,
     height: 275,
@@ -99,6 +110,7 @@ const POPULAR_BRANDS: BrandItem[] = [
   {
     name: "And More",
     slug: "Other",
+    href: "/sell?device=laptop",
     isTextOnly: true,
   },
 ];
@@ -129,7 +141,7 @@ export function PopularBrandStrip() {
         {POPULAR_BRANDS.map((brand) => (
           <Link
             key={brand.name}
-            href={`/sell?device=laptop&brand=${encodeURIComponent(brand.slug)}`}
+            href={brand.href || `/sell?device=laptop&brand=${encodeURIComponent(brand.slug)}`}
             className="bg-white rounded-xl border border-[#E3EDF7] h-14 sm:h-16 flex items-center justify-center px-3 sm:px-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1880E6]/50 hover:shadow-sm group cursor-pointer"
             title={`Sell ${brand.name} Laptops`}
             aria-label={`Sell ${brand.name} Laptops`}

@@ -21,7 +21,7 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
     { name: "Gaming Laptops", href: "/sell?category=laptops&type=gaming" },
     { name: "Business Laptops", href: "/sell?category=laptops&type=business" },
     { name: "Student Laptops", href: "/sell?category=laptops&type=student" },
-    { name: "MacBooks", href: "/sell?category=laptops&brand=apple" },
+    { name: "MacBooks", href: "/what-we-buy/macbooks" },
     { name: "Ultrabooks", href: "/sell?category=laptops&type=ultrabooks" },
     { name: "Damaged Laptops", href: "/sell?category=laptops&condition=damaged" },
   ];
@@ -41,17 +41,17 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
 
   // 11 SEO Brand-Targeted Links
   const brandLinks = [
-    { label: "Sell Your Apple MacBook", href: "/sell?brand=apple" },
-    { label: "Sell Your Dell Laptop", href: "/sell?brand=dell" },
-    { label: "Sell Your HP Laptop", href: "/sell?brand=hp" },
-    { label: "Sell Your Lenovo Laptop", href: "/sell?brand=lenovo" },
-    { label: "Sell Your ASUS Laptop", href: "/sell?brand=asus" },
-    { label: "Sell Your Acer Laptop", href: "/sell?brand=acer" },
-    { label: "Sell Your MSI Laptop", href: "/sell?brand=msi" },
-    { label: "Sell Your Samsung Laptop", href: "/sell?brand=samsung" },
-    { label: "Sell Your Microsoft Surface", href: "/sell?brand=microsoft" },
-    { label: "Sell Your LG Laptop", href: "/sell?brand=lg" },
-    { label: "Sell Other Laptop Brands", href: "/sell" },
+    { label: "Sell Your Apple MacBook", href: "/what-we-buy/macbooks" },
+    { label: "Sell Your Dell Laptop", href: "/what-we-buy/dell-laptops" },
+    { label: "Sell Your HP Laptop", href: "/what-we-buy/hp-laptops" },
+    { label: "Sell Your Lenovo Laptop", href: "/what-we-buy/lenovo-laptops" },
+    { label: "Sell Your ASUS Laptop", href: "/what-we-buy/asus-laptops" },
+    { label: "Sell Your Acer Laptop", href: "/what-we-buy/acer-laptops" },
+    { label: "Sell Your MSI Laptop", href: "/what-we-buy/msi-laptops" },
+    { label: "Sell Your Samsung Laptop", href: "/what-we-buy/samsung-laptops" },
+    { label: "Sell Your Microsoft Surface", href: "/what-we-buy/microsoft-surface" },
+    { label: "Sell Your LG Laptop", href: "/what-we-buy/lg-laptops" },
+    { label: "Sell Other Laptop Brands", href: "/sell?device=laptop" },
   ];
 
   // Hyderabad Service Areas (2 Columns)
