@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -95,6 +95,100 @@ export function WhySellToLaptopBechoSection({
   benefits = DEFAULT_BENEFITS,
   trustItems = DEFAULT_TRUST_ITEMS,
 }: WhySellToLaptopBechoSectionProps) {
+  // Trust statistics count-up state
+  const [customerDisplay, setCustomerDisplay] = useState("0");
+  const [ratingDisplay, setRatingDisplay] = useState("0.0★");
+  const trustStripRef = useRef<HTMLDivElement>(null);
+  const hasAnimatedRef = useRef(false);
+  const rafIdRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    // Respect user's preference for reduced motion
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) {
+      setCustomerDisplay("1000+");
+      setRatingDisplay("4.8★");
+      hasAnimatedRef.current = true;
+      return;
+    }
+
+    if (hasAnimatedRef.current) return;
+
+    const el = trustStripRef.current;
+    if (!el) return;
+
+    // Cubic ease-out: 1 - Math.pow(1 - progress, 3)
+    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+    const startCountAnimation = () => {
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
+
+      const startTime = performance.now();
+      const customerDuration = 1800; // 1.8 seconds
+      const ratingDuration = 1500;   // 1.5 seconds
+      const totalDuration = Math.max(customerDuration, ratingDuration);
+
+      const step = (now: number) => {
+        const elapsed = now - startTime;
+
+        // Animate Happy Customers: 0 -> 1000+
+        if (elapsed < customerDuration) {
+          const progress = elapsed / customerDuration;
+          const eased = easeOutCubic(progress);
+          const currentCount = Math.round(eased * 1000);
+          setCustomerDisplay(`${currentCount}`);
+        } else {
+          setCustomerDisplay("1000+");
+        }
+
+        // Animate Average Rating: 0.0★ -> 4.8★
+        if (elapsed < ratingDuration) {
+          const progress = elapsed / ratingDuration;
+          const eased = easeOutCubic(progress);
+          const currentRating = (eased * 4.8).toFixed(1);
+          setRatingDisplay(`${currentRating}★`);
+        } else {
+          setRatingDisplay("4.8★");
+        }
+
+        if (elapsed < totalDuration) {
+          rafIdRef.current = requestAnimationFrame(step);
+        } else {
+          setCustomerDisplay("1000+");
+          setRatingDisplay("4.8★");
+        }
+      };
+
+      rafIdRef.current = requestAnimationFrame(step);
+    };
+
+    // Trigger when ~30% of the trust statistics section is visible
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+        if (entry && entry.isIntersecting) {
+          startCountAnimation();
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.3,
+      }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafIdRef.current) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, []);
   return (
     <section
       id="why-sell-to-laptop-becho"
@@ -213,10 +307,23 @@ export function WhySellToLaptopBechoSection({
         {/* ============================================================== */}
         {/* LOWER AREA: Full-Width 4-Column Trust Information Strip       */}
         {/* ============================================================== */}
-        <div className="w-full bg-white rounded-2xl sm:rounded-3xl border border-[#DFEBF6] py-6 sm:py-7 px-4 sm:px-8 shadow-xs">
+        <div
+          ref={trustStripRef}
+          className="w-full bg-white rounded-2xl sm:rounded-3xl border border-[#DFEBF6] py-6 sm:py-7 px-4 sm:px-8 shadow-xs"
+        >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-0 lg:divide-x lg:divide-[#E2EDF7]">
             {trustItems.map((item) => {
               const IconComp = item.icon;
+              const isCustomerStat = item.id === "happy-customers";
+              const isRatingStat = item.id === "average-rating";
+              const isAnimated = isCustomerStat || isRatingStat;
+
+              const displayValue = isCustomerStat
+                ? customerDisplay
+                : isRatingStat
+                ? ratingDisplay
+                : item.title;
+
               return (
                 <div
                   key={item.id}
@@ -229,8 +336,13 @@ export function WhySellToLaptopBechoSection({
 
                   {/* Stat & Label */}
                   <div className="flex flex-col">
-                    <span className="text-[17px] sm:text-[20px] font-black tracking-tight text-[#172337] leading-none mb-1">
-                      {item.title}
+                    <span className="text-[17px] sm:text-[20px] font-black tracking-tight text-[#172337] leading-none mb-1 tabular-nums inline-block">
+                      <span aria-hidden={isAnimated ? "true" : undefined}>
+                        {displayValue}
+                      </span>
+                      {isAnimated && (
+                        <span className="sr-only">{item.title}</span>
+                      )}
                     </span>
                     <span className="text-[12px] sm:text-[13px] text-[#64748B] font-medium leading-tight">
                       {item.subtitle}

@@ -87,7 +87,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/apple.svg",
     logoWidth: 814,
     logoHeight: 1000,
-    heroImage: "/images/section02-thumb-macbooks.png",
+    heroImage: "/images/brand-hero-apple.png",
     modelFamiliesHeading: "MACBOOK FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "We review Apple laptops across generations, from the latest Apple Silicon machines to well-kept Intel MacBooks.",
@@ -246,7 +246,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/dell.svg",
     logoWidth: 300,
     logoHeight: 300,
-    heroImage: "/images/section02-thumb-business.png",
+    heroImage: "/images/brand-hero-dell.png",
     modelFamiliesHeading: "DELL LAPTOP FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "From enterprise Latitude fleets to flagship XPS ultrabooks and everyday Inspiron laptops, we review all major Dell model families.",
@@ -419,7 +419,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/hp.svg",
     logoWidth: 100,
     logoHeight: 100,
-    heroImage: "/images/section02-thumb-student.png",
+    heroImage: "/images/brand-hero-hp.png",
     modelFamiliesHeading: "HP LAPTOP FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "From thin and light Spectre convertibles to business EliteBooks and popular Pavilion models, we evaluate all major HP laptop families.",
@@ -592,7 +592,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/lenovo.svg",
     logoWidth: 500,
     logoHeight: 105,
-    heroImage: "/images/section02-thumb-business.png",
+    heroImage: "/images/brand-hero-lenovo.png",
     modelFamiliesHeading: "LENOVO LAPTOP FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "From enterprise ThinkPads known for durability to esports Legion gaming rigs and flexible Yoga laptops, we cover all Lenovo lineups.",
@@ -758,7 +758,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/asus.svg",
     logoWidth: 501,
     logoHeight: 107,
-    heroImage: "/images/section02-thumb-gaming.png",
+    heroImage: "/images/sell-hero-composition.png",
     modelFamiliesHeading: "ASUS LAPTOP FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "From cutting-edge ROG and TUF gaming machines to OLED Zenbooks and everyday Vivobooks, we review the complete ASUS portfolio.",
@@ -924,7 +924,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/acer.svg",
     logoWidth: 4151,
     logoHeight: 1000,
-    heroImage: "/images/section02-thumb-student.png",
+    heroImage: "/images/section08-laptop-clean.png",
     modelFamiliesHeading: "ACER LAPTOP FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "From popular Acer Nitro gaming rigs to ultra-light Swift notebooks and dependable Aspire machines, we evaluate all Acer models.",
@@ -1090,7 +1090,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/msi.svg",
     logoWidth: 473,
     logoHeight: 119,
-    heroImage: "/images/section02-thumb-gaming.png",
+    heroImage: "/images/sell-step-laptop-clean.png",
     modelFamiliesHeading: "MSI LAPTOP FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "From high-FPS Katana and Raider gaming rigs to ultra-portable Prestige and Modern laptops, we review all MSI hardware.",
@@ -1256,7 +1256,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/samsung.svg",
     logoWidth: 7051,
     logoHeight: 1080,
-    heroImage: "/images/section02-thumb-ultrabooks.png",
+    heroImage: "/images/the-becho-way-hero-devices.png",
     modelFamiliesHeading: "SAMSUNG GALAXY BOOK FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "From ultra-slim Dynamic AMOLED Galaxy Book Pro convertibles to high-power Galaxy Book Ultra rigs, we review Samsung portable hardware.",
@@ -1415,7 +1415,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/microsoft.svg",
     logoWidth: 338,
     logoHeight: 72,
-    heroImage: "/images/section02-thumb-ultrabooks.png",
+    heroImage: "/images/tbw-sec02-hero-devices.png",
     modelFamiliesHeading: "MICROSOFT SURFACE DEVICES WE CONSIDER",
     modelFamiliesDesc:
       "From versatile Surface Pro tablets with Type Covers to sleek clamshell Surface Laptops, we evaluate Microsoft's signature hardware.",
@@ -1581,7 +1581,7 @@ export const BRANDS_DATA: Record<string, BrandConfig> = {
     logo: "/brands/lg.svg",
     logoWidth: 600,
     logoHeight: 275,
-    heroImage: "/images/section02-thumb-ultrabooks.png",
+    heroImage: "/images/what-we-buy-hero-devices.png",
     modelFamiliesHeading: "LG LAPTOP FAMILIES WE CONSIDER",
     modelFamiliesDesc:
       "Renowned for featherlight magnesium-alloy builds and massive battery capacities, we evaluate LG's complete laptop lineup.",

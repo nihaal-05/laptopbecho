@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { PremiumFooter } from "@/components/PremiumFooter";
@@ -58,6 +58,7 @@ function SellPageContent() {
     const rawDevice = searchParams.get("device") || searchParams.get("category");
     const rawBrand = searchParams.get("brand");
     const rawStep = searchParams.get("step");
+    const rawCondition = searchParams.get("condition");
 
     if (rawDevice) {
       const normalized = rawDevice.toLowerCase().replace(/s$/, "") as DeviceCategoryType;
@@ -68,7 +69,7 @@ function SellPageContent() {
     }
 
     if (rawBrand) {
-      const brandLower = rawBrand.toLowerCase();
+      const brandLower = rawBrand.toLowerCase().replace(/[-_]/g, " ").trim();
       const canonicalBrandMap: Record<string, string> = {
         apple: "Apple",
         dell: "Dell",
@@ -80,6 +81,7 @@ function SellPageContent() {
         samsung: "Samsung",
         microsoft: "Microsoft",
         lg: "LG",
+        "custom built": "Custom Built",
       };
       const formattedBrand =
         canonicalBrandMap[brandLower] ||
@@ -95,9 +97,39 @@ function SellPageContent() {
         brand: prev.brand || formattedBrand,
       }));
 
-      // If brand was passed from a brand landing page, auto-advance to Step 2 unless step 1 was explicitly specified
+      // If brand was passed, advance to Step 2 unless step 1 was explicitly specified
       if (!rawStep || rawStep === "2") {
         setCurrentStep(2);
+      }
+    }
+
+    // Condition Preselection Support from Quote Popup
+    if (rawCondition) {
+      const condLower = rawCondition.toLowerCase();
+      if (condLower === "excellent" || condLower === "like-new" || condLower === "flawless") {
+        setCondition((prev) => ({
+          ...prev,
+          workingStatus: prev.workingStatus || "fully-working",
+          physicalCondition: prev.physicalCondition || "excellent",
+        }));
+      } else if (condLower === "good" || condLower === "working") {
+        setCondition((prev) => ({
+          ...prev,
+          workingStatus: prev.workingStatus || "fully-working",
+          physicalCondition: prev.physicalCondition || "good",
+        }));
+      } else if (condLower === "flawed" || condLower === "fair" || condLower === "minor-issues") {
+        setCondition((prev) => ({
+          ...prev,
+          workingStatus: prev.workingStatus || "minor-issues",
+          physicalCondition: prev.physicalCondition || "fair",
+        }));
+      } else if (condLower === "dead" || condLower === "poor" || condLower === "not-working") {
+        setCondition((prev) => ({
+          ...prev,
+          workingStatus: prev.workingStatus || "not-working",
+          physicalCondition: prev.physicalCondition || "poor",
+        }));
       }
     }
 
@@ -105,6 +137,29 @@ function SellPageContent() {
       setCurrentStep(parseInt(rawStep, 10));
     }
   }, [searchParams]);
+
+  // Ref for the quotation form step container
+  const formContainerRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
+
+  // Smoothly scroll the next/previous step form into view after React renders the step
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    const timer = requestAnimationFrame(() => {
+      const formCard = document.getElementById("sell-form-card");
+      if (formCard) {
+        formCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (formContainerRef.current) {
+        formContainerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    return () => cancelAnimationFrame(timer);
+  }, [currentStep]);
 
   // Transition from Step 01 to Step 02
   const handleContinueFromStep01 = (deviceId: string, brand?: string) => {
@@ -121,49 +176,41 @@ function SellPageContent() {
     }
 
     setCurrentStep(2);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Back to Step 01 (preserving draft)
   const handleBackToStep01 = () => {
     setCurrentStep(1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Transition from Step 02 to Step 03
   const handleContinueToStep03 = () => {
     setCurrentStep(3);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Back to Step 02 (preserving draft)
   const handleBackToStep02 = () => {
     setCurrentStep(2);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Transition from Step 03 to Step 04
   const handleContinueToStep04 = () => {
     setCurrentStep(4);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Back to Step 03 (preserving draft)
   const handleBackToStep03 = () => {
     setCurrentStep(3);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Transition from Step 04 to Step 05
   const handleContinueToStep05 = () => {
     setCurrentStep(5);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   // Back to Step 04 (preserving draft)
   const handleBackToStep04 = () => {
     setCurrentStep(4);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const selectedCategoryObj =
@@ -176,13 +223,18 @@ function SellPageContent() {
 
       {/* Main Quotation Experience */}
       <main className="flex-1 w-full">
-        {/* Step 01: Choose Your Device */}
-        {currentStep === 1 && (
-          <ChooseYourDeviceSection
-            initialDeviceId={selectedDeviceId}
-            onContinueStep={handleContinueFromStep01}
-          />
-        )}
+        <div
+          ref={formContainerRef}
+          id="sell-step-container"
+          className="scroll-mt-20 md:scroll-mt-24"
+        >
+          {/* Step 01: Choose Your Device */}
+          {currentStep === 1 && (
+            <ChooseYourDeviceSection
+              initialDeviceId={selectedDeviceId}
+              onContinueStep={handleContinueFromStep01}
+            />
+          )}
 
         {/* Step 02: Device Details */}
         {currentStep === 2 && (
@@ -260,6 +312,7 @@ function SellPageContent() {
             onEditDevice={handleBackToStep01}
           />
         )}
+        </div>
       </main>
 
       {/* Global SEO Footer */}

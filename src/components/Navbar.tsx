@@ -15,8 +15,8 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
 
   const navLinks = [
     { name: "Home", href: "/", active: pathname === "/" },
-    { name: "Sell Yours", href: "/sell", active: pathname === "/sell" || pathname?.startsWith("/sell/") },
     { name: "What We Buy", href: "/what-we-buy", active: pathname?.startsWith("/what-we-buy") },
+    { name: "Sell Yours", href: "/sell", active: pathname === "/sell" || pathname?.startsWith("/sell/") },
     { name: "The Becho Way", href: "/the-becho-way", active: pathname === "/the-becho-way" },
     { name: "Help", href: "/help", active: pathname === "/help" },
   ];
@@ -53,7 +53,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
               >
                 {item.name}
               </Link>
-              {/* Subtle active state indicator under Sell Yours */}
+              {/* Subtle active state indicator */}
               {item.active && (
                 <span
                   className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-6 h-[2.5px] bg-[#42A0E7] rounded-full"

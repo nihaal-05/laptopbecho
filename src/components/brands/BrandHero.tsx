@@ -50,11 +50,11 @@ export function BrandHero({ brand }: { brand: BrandConfig }) {
           {/* ========================================================= */}
           <div className="w-full lg:w-[52%] flex flex-col justify-start text-left shrink-0">
             {/* Eyebrow with Brand Logo Indicator */}
-            <div className="flex items-center gap-3 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
+            <div className="flex items-center gap-2 mb-3 sm:mb-4 lg:mb-5">
+              <span className="font-mono text-xs font-bold text-[#2D92E2] tracking-wider uppercase">
+                01
+              </span>
+              <span className="text-[#A0CBEB]" aria-hidden="true">/</span>
               <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
                 {brand.eyebrow}
               </span>
@@ -125,15 +125,15 @@ export function BrandHero({ brand }: { brand: BrandConfig }) {
           {/* RIGHT COLUMN: Realistic Device Composition (~48%)          */}
           {/* ========================================================= */}
           <div className="w-full lg:w-[48%] flex flex-col items-center justify-center relative">
-            <div className="relative w-full max-w-[580px] lg:max-w-[640px] flex flex-col items-center justify-center py-6 sm:py-8 group">
+            <div className="relative w-full max-w-[580px] lg:max-w-[640px] flex flex-col items-center justify-center py-4 sm:py-6 group">
               {/* Soft Ice Blue Ambient Glow */}
               <div
-                className="absolute w-[420px] sm:w-[500px] h-[300px] sm:h-[350px] bg-[#A0CBEB]/30 rounded-full blur-3xl pointer-events-none top-4 left-1/2 -translate-x-1/2"
+                className="absolute w-[440px] sm:w-[520px] h-[320px] sm:h-[380px] bg-gradient-to-tr from-[#E3EDF7]/60 via-[#EBF3FB]/40 to-transparent rounded-full blur-3xl pointer-events-none top-2 left-1/2 -translate-x-1/2"
                 aria-hidden="true"
               />
 
               {/* Brand Logo Floating Badge */}
-              <div className="absolute top-2 right-4 z-20 px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-[#E3EDF7] shadow-xs flex items-center gap-2">
+              <div className="absolute top-0 right-2 sm:right-4 z-20 px-4 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-[#E3EDF7] shadow-xs flex items-center gap-2.5">
                 <Image
                   src={brand.logo}
                   alt={`${brand.displayName} logo`}
@@ -144,20 +144,20 @@ export function BrandHero({ brand }: { brand: BrandConfig }) {
               </div>
 
               {/* Realistic Hardware Product Photography */}
-              <div className="relative z-10 w-full flex flex-col items-center justify-center">
+              <div className="relative z-10 w-full flex flex-col items-center justify-center pt-8 sm:pt-6">
                 <Image
                   src={brand.heroImage}
                   alt={`Sell your used ${brand.displayName} laptop in Hyderabad`}
-                  width={560}
-                  height={360}
+                  width={640}
+                  height={480}
                   priority
                   unoptimized
-                  className="w-auto max-h-[340px] sm:max-h-[390px] object-contain select-none transition-transform duration-500 group-hover:scale-[1.02] drop-shadow-md"
+                  className="w-full max-w-[520px] h-auto object-contain select-none transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-                {/* Soft ground contact shadow */}
+                {/* Natural Ground Contact Shadow */}
                 <div
+                  className="w-[75%] h-3 bg-gradient-to-r from-transparent via-[#172337]/12 to-transparent blur-[5px] rounded-full mt-1.5 pointer-events-none"
                   aria-hidden="true"
-                  className="w-[80%] h-4 bg-gradient-to-r from-transparent via-[#172337]/12 to-transparent blur-md -mt-2 rounded-full pointer-events-none"
                 />
               </div>
             </div>

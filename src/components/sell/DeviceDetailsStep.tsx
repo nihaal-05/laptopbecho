@@ -179,7 +179,17 @@ export function DeviceDetailsStep({
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
-      window.scrollTo({ top: 300, behavior: "smooth" });
+      requestAnimationFrame(() => {
+        const firstInvalid = document.querySelector('[aria-invalid="true"], input:invalid, .border-[#E63946]');
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (firstInvalid instanceof HTMLElement && typeof firstInvalid.focus === "function") {
+            firstInvalid.focus();
+          }
+        } else {
+          document.getElementById("sell-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
       return;
     }
 
@@ -261,7 +271,10 @@ export function DeviceDetailsStep({
       {/* ============================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Device Details Form (67% width) */}
-        <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)]">
+        <div
+          id="sell-form-card"
+          className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)] scroll-mt-20 md:scroll-mt-24"
+        >
           {/* Form Header */}
           <div className="mb-7 pb-4 border-b border-[#EDF3F9]">
             <h2 className="text-2xl sm:text-[26px] font-[900] text-[#172337] tracking-tight">

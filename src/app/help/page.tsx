@@ -74,7 +74,7 @@ export default function HelpPage() {
       {/* Global Approved Navigation */}
       <Navbar />
 
-      {/* Main Help Center Body (All 6 Sections) */}
+      {/* Main Help Center Body (All 5 Sections) */}
       <main className="flex-1 w-full">
         <HelpPageContent />
       </main>

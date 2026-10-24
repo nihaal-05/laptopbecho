@@ -1,0 +1,67 @@
+
+  <svg width="520" height="220" viewBox="0 0 520 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Clean white / subtle Ice Blue background -->
+    <rect width="520" height="220" rx="14" fill="#FFFFFF" />
+    <rect x="1" y="1" width="518" height="218" rx="13" fill="#F8FBFE" stroke="#E3EDF7" stroke-width="1.5" />
+
+    <!-- Technical Grid Lines -->
+    <line x1="55" y1="45" x2="465" y2="45" stroke="#E3EDF7" stroke-width="1" stroke-dasharray="3 3" />
+    <line x1="55" y1="90" x2="465" y2="90" stroke="#E3EDF7" stroke-width="1" stroke-dasharray="3 3" />
+    <line x1="55" y1="135" x2="465" y2="135" stroke="#E3EDF7" stroke-width="1" stroke-dasharray="3 3" />
+    <line x1="55" y1="172" x2="465" y2="172" stroke="#CBD5E1" stroke-width="1.5" />
+
+    <!-- Vertical Grid markers -->
+    <line x1="120" y1="35" x2="120" y2="172" stroke="#F1F5F9" stroke-width="1" />
+    <line x1="220" y1="35" x2="220" y2="172" stroke="#F1F5F9" stroke-width="1" />
+    <line x1="320" y1="35" x2="320" y2="172" stroke="#F1F5F9" stroke-width="1" />
+    <line x1="420" y1="35" x2="420" y2="172" stroke="#F1F5F9" stroke-width="1" />
+
+    <!-- Gradient Fill below curve -->
+    <defs>
+      <linearGradient id="demandFill" x1="260" y1="50" x2="260" y2="172" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#2D92E2" stop-opacity="0.20" />
+        <stop offset="60%" stop-color="#A0CBEB" stop-opacity="0.08" />
+        <stop offset="100%" stop-color="#F8FBFE" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="curveStroke" x1="55" y1="155" x2="465" y2="52" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#A0CBEB" />
+        <stop offset="60%" stop-color="#2D92E2" />
+        <stop offset="100%" stop-color="#1E6CB3" />
+      </linearGradient>
+    </defs>
+
+    <!-- Shaded Area -->
+    <path d="M 75 160 C 150 155, 230 120, 320 85 C 370 65, 410 54, 445 50 L 445 172 L 75 172 Z" fill="url(#demandFill)" />
+
+    <!-- Main Resale Market Curve -->
+    <path d="M 75 160 C 150 155, 230 120, 320 85 C 370 65, 410 54, 445 50" stroke="url(#curveStroke)" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Stage 1 Node: Baseline -->
+    <circle cx="140" cy="150" r="4.5" fill="#FFFFFF" stroke="#2D92E2" stroke-width="2.5" />
+    <text x="140" y="193" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#64748B" letter-spacing="0.02em">Baseline</text>
+
+    <!-- Stage 2 Node: Specifications -->
+    <circle cx="270" cy="105" r="4.5" fill="#FFFFFF" stroke="#2D92E2" stroke-width="2.5" />
+    <text x="270" y="193" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#64748B" letter-spacing="0.02em">Specs &amp; Demand</text>
+
+    <!-- Stage 3 Node: Optimal Resale Point (Active Pulse) -->
+    <circle cx="400" cy="64" r="13" fill="#2D92E2" fill-opacity="0.14" />
+    <circle cx="400" cy="64" r="7.5" fill="#FFFFFF" stroke="#2D92E2" stroke-width="2.8" />
+    <circle cx="400" cy="64" r="3" fill="#2D92E2" />
+    <text x="400" y="193" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#172337" letter-spacing="0.02em">Market Value</text>
+
+    <!-- Top Left Header Tag -->
+    <g transform="translate(55, 16)">
+      <rect width="162" height="20" rx="10" fill="#EBF3FB" stroke="#2D92E2" stroke-opacity="0.25" stroke-width="1" />
+      <circle cx="11" cy="10" r="3" fill="#2D92E2" />
+      <text x="22" y="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#172337" letter-spacing="0.04em">RESALE MARKET INDEX</text>
+    </g>
+
+    <!-- Top Right Status Pill -->
+    <g transform="translate(365, 16)">
+      <rect width="100" height="20" rx="10" fill="#FFFFFF" stroke="#E3EDF7" stroke-width="1" />
+      <circle cx="11" cy="10" r="3" fill="#10B981" />
+      <text x="20" y="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="600" fill="#475569">Active Review</text>
+    </g>
+  </svg>
+  

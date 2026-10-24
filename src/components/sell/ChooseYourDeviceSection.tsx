@@ -93,8 +93,9 @@ export function ChooseYourDeviceSection({
 
   return (
     <section
+      id="sell-form-card"
       aria-labelledby="choose-device-heading"
-      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16"
+      className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pt-6 sm:pt-8 md:pt-10 pb-12 sm:pb-16 scroll-mt-20 md:scroll-mt-24"
     >
       {/* ============================================================== */}
       {/* UPPER SECTION: Headings + Progress (Left) & Composition (Right)*/}

@@ -139,7 +139,14 @@ export function DeviceConditionStep({
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
-      window.scrollTo({ top: 250, behavior: "smooth" });
+      requestAnimationFrame(() => {
+        const firstInvalid = document.querySelector('[aria-invalid="true"], .border-[#E63946]');
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          document.getElementById("sell-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
       return;
     }
 
@@ -269,7 +276,10 @@ export function DeviceConditionStep({
       {/* ============================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Device Condition Form (~67% width) */}
-        <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)]">
+        <div
+          id="sell-form-card"
+          className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)] scroll-mt-20 md:scroll-mt-24"
+        >
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -349,7 +359,7 @@ export function DeviceConditionStep({
             onEditDevice={onEditDevice}
             onEditDetails={onBackToDetails}
             onEditCondition={() => {
-              window.scrollTo({ top: 300, behavior: "smooth" });
+              document.getElementById("sell-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
           />
         </div>

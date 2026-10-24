@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -123,9 +122,9 @@ export const PROCESS_STAGES: ProcessStageItem[] = [
   {
     id: "step-01",
     stepNum: "01",
-    shortTitle: "1. Enquire",
-    fullTitle: "Share Your Details",
-    shortDesc: "Share your device details",
+    shortTitle: "01 — Enquire",
+    fullTitle: "01 — Enquire",
+    shortDesc: "Share your device details.",
     fullDesc:
       "Tell us about your device's brand, model, specifications and condition in a few simple steps.",
     icon: DocumentIcon,
@@ -134,9 +133,9 @@ export const PROCESS_STAGES: ProcessStageItem[] = [
   {
     id: "step-02",
     stepNum: "02",
-    shortTitle: "2. Evaluation",
-    fullTitle: "We Review",
-    shortDesc: "Our team reviews your device",
+    shortTitle: "02 — Evaluation",
+    fullTitle: "02 — Evaluation",
+    shortDesc: "Our team reviews your device.",
     fullDesc:
       "Our team reviews the information and evaluates your device based on hardware specs and condition.",
     icon: SearchIcon,
@@ -145,9 +144,9 @@ export const PROCESS_STAGES: ProcessStageItem[] = [
   {
     id: "step-03",
     stepNum: "03",
-    shortTitle: "3. Offer",
-    fullTitle: "Discuss Your Offer",
-    shortDesc: "Discuss an offer based on condition",
+    shortTitle: "03 — Offer",
+    fullTitle: "03 — Offer",
+    shortDesc: "Discuss a possible offer based on its condition.",
     fullDesc:
       "Receive and review an offer based on the device's specifications, condition and current market demand.",
     icon: PriceTagIcon,
@@ -156,9 +155,9 @@ export const PROCESS_STAGES: ProcessStageItem[] = [
   {
     id: "step-04",
     stepNum: "04",
-    shortTitle: "4. Payment",
-    fullTitle: "Complete the Sale",
-    shortDesc: "Payment follows agreed sale",
+    shortTitle: "04 — Payment",
+    fullTitle: "04 — Payment",
+    shortDesc: "Payment follows the agreed sale.",
     fullDesc:
       "Once the terms are agreed, we'll discuss handover and payment arrangements across Hyderabad.",
     icon: PaymentCardIcon,
@@ -259,7 +258,7 @@ export function TheBechoWayHero() {
                     Hyderabad-Wide
                   </span>
                   <span className="text-[11.5px] text-[#55657B] font-normal leading-tight mt-0.5">
-                    Doorstep enquiries across city
+                    Enquiries across Hyderabad
                   </span>
                 </div>
               </div>
@@ -303,139 +302,149 @@ export function TheBechoWayHero() {
           </div>
 
           {/* ========================================================================= */}
-          {/* RIGHT COLUMN: Process Arc Visualization + Product Composition (~55%)      */}
+          {/* RIGHT COLUMN: Clean Four-Stage Selling-Process Visualization (~55%)       */}
           {/* ========================================================================= */}
-          <div className="w-full lg:w-[55%] flex flex-col items-center justify-start relative pt-2 lg:pt-0">
-            {/* Subtle Pale-Blue Background Ambient Depth */}
+          <div className="w-full lg:w-[55%] flex flex-col justify-center relative pt-2 lg:pt-0">
+            {/* Ambient Soft Glow Backdrop */}
             <div
-              className="absolute w-[500px] h-[380px] bg-[#A0CBEB]/20 rounded-full blur-3xl pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+              className="absolute -inset-4 bg-gradient-to-tr from-[#2D92E2]/10 via-[#A0CBEB]/15 to-transparent rounded-3xl blur-2xl pointer-events-none -z-10"
               aria-hidden="true"
             />
 
-            {/* 1. Curved Process Arc Visualization (Desktop & Tablet) */}
-            <div className="w-full relative z-20 mb-2 sm:mb-4">
-              {/* Desktop Curved Layout */}
-              <div className="relative w-full h-[180px] sm:h-[195px] hidden sm:block select-none">
-                {/* SVG Connecting Arc */}
+            {/* Dedicated Clean Process Visual Container */}
+            <div className="w-full bg-gradient-to-b from-[#F2F8FD]/90 via-[#F7FAFD]/70 to-white border border-[#DCE9F6] rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 shadow-[0_12px_36px_-12px_rgba(23,35,55,0.06)] relative">
+              {/* Card Header Row */}
+              <div className="flex items-center justify-between pb-4 mb-4 sm:mb-6 border-b border-[#E3EDF7]/80">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#2D92E2] inline-block" />
+                  <span className="text-[11px] sm:text-[11.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
+                    4-Stage Selling Process
+                  </span>
+                </div>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EBF3FB] border border-[#2D92E2]/20 text-[#2D92E2] text-[11px] font-semibold tracking-tight">
+                  Simple &amp; Clear
+                </span>
+              </div>
+
+              {/* Desktop & Tablet Curved Arc Visualization (>=640px) */}
+              <div className="hidden sm:block relative w-full pt-1 pb-3">
+                {/* SVG Curved Blue Path */}
                 <svg
-                  className="absolute inset-0 w-full h-full pointer-events-none overflow-visible"
-                  viewBox="0 0 580 190"
+                  className="absolute left-0 top-[12px] w-full h-[58px] pointer-events-none overflow-visible"
+                  viewBox="0 0 600 58"
+                  preserveAspectRatio="none"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
                 >
+                  <defs>
+                    <linearGradient id="arcGlow" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#2D92E2" stopOpacity="0.15" />
+                      <stop offset="50%" stopColor="#2D92E2" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#2D92E2" stopOpacity="0.15" />
+                    </linearGradient>
+                  </defs>
                   {/* Subtle Background Glow Track */}
                   <path
-                    d="M 55 130 C 145 45, 270 20, 380 50 S 495 110, 525 135"
-                    stroke="#E3EDF7"
-                    strokeWidth="4"
+                    d="M 75 52 C 145 24, 180 24, 225 24 L 375 24 C 420 24, 455 24, 525 52"
+                    stroke="url(#arcGlow)"
+                    strokeWidth="6"
                     strokeLinecap="round"
                   />
-                  {/* Dotted Sky Blue Journey Path */}
+                  {/* Dashed Process Line */}
                   <path
-                    d="M 55 130 C 145 45, 270 20, 380 50 S 495 110, 525 135"
+                    d="M 75 52 C 145 24, 180 24, 225 24 L 375 24 C 420 24, 455 24, 525 52"
                     stroke="#2D92E2"
-                    strokeWidth="2"
-                    strokeDasharray="4 5"
+                    strokeWidth="2.2"
+                    strokeDasharray="5 5"
                     strokeLinecap="round"
                   />
-                  {/* Progress Node Markers */}
-                  <circle cx="160" cy="58" r="3.5" fill="#2D92E2" />
-                  <circle cx="310" cy="30" r="3.5" fill="#2D92E2" />
-                  <circle cx="450" cy="85" r="3.5" fill="#2D92E2" />
+                  {/* Mid-way guidance dots */}
+                  <circle cx="150" cy="34" r="2.5" fill="#2D92E2" opacity="0.75" />
+                  <circle cx="450" cy="34" r="2.5" fill="#2D92E2" opacity="0.75" />
                 </svg>
 
-                {/* Step 01: Enquire */}
-                <div className="absolute left-[3%] top-[85px] flex flex-col items-center text-center max-w-[125px]">
-                  <div className="w-10 h-10 rounded-full bg-white border border-[#2D92E2]/40 shadow-xs flex items-center justify-center text-[#2D92E2] mb-1.5 transition-transform hover:scale-105">
-                    <DocumentIcon className="w-4 h-4" />
-                  </div>
-                  <span className="text-[13px] font-bold text-[#172337] tracking-tight whitespace-nowrap">
-                    1. Enquire
-                  </span>
-                  <span className="text-[11px] text-[#55657B] leading-tight mt-0.5">
-                    Share your device details
-                  </span>
-                </div>
+                {/* 4 Process Nodes Grid Overlay */}
+                <div className="relative z-10 grid grid-cols-4 gap-2 sm:gap-3 lg:gap-4">
+                  {PROCESS_STAGES.map((stage, idx) => {
+                    const Icon = stage.icon;
+                    // Outer nodes (0, 3) sit slightly lower to match curve (center at y=52 vs y=24)
+                    const isOuter = idx === 0 || idx === 3;
+                    return (
+                      <div
+                        key={stage.id}
+                        className="flex flex-col items-center text-center group"
+                      >
+                        {/* Node Icon Circle */}
+                        <div
+                          className={`w-12 h-12 rounded-2xl bg-white border-2 border-[#2D92E2]/35 shadow-xs flex items-center justify-center text-[#2D92E2] group-hover:border-[#2D92E2] group-hover:bg-[#EBF3FB] group-hover:scale-105 transition-all duration-200 mb-3 ${
+                            isOuter ? "mt-7" : "mt-0"
+                          }`}
+                        >
+                          <Icon className="w-5 h-5 text-[#2D92E2] transition-transform duration-200 group-hover:scale-110" />
+                        </div>
 
-                {/* Step 02: Evaluation */}
-                <div className="absolute left-[28%] top-[5px] flex flex-col items-center text-center max-w-[130px]">
-                  <div className="w-10 h-10 rounded-full bg-white border border-[#2D92E2]/40 shadow-xs flex items-center justify-center text-[#2D92E2] mb-1.5 transition-transform hover:scale-105">
-                    <SearchIcon className="w-4 h-4" />
-                  </div>
-                  <span className="text-[13px] font-bold text-[#172337] tracking-tight whitespace-nowrap">
-                    2. Evaluation
-                  </span>
-                  <span className="text-[11px] text-[#55657B] leading-tight mt-0.5">
-                    Our team reviews your device
-                  </span>
-                </div>
+                        {/* Stage Heading */}
+                        <h3 className="text-[13px] sm:text-[13.5px] lg:text-[14px] font-bold text-[#172337] tracking-tight group-hover:text-[#2D92E2] transition-colors leading-tight mb-1">
+                          {stage.shortTitle}
+                        </h3>
 
-                {/* Step 03: Offer */}
-                <div className="absolute left-[58%] top-[25px] flex flex-col items-center text-center max-w-[135px]">
-                  <div className="w-10 h-10 rounded-full bg-white border border-[#2D92E2]/40 shadow-xs flex items-center justify-center text-[#2D92E2] mb-1.5 transition-transform hover:scale-105">
-                    <PriceTagIcon className="w-4 h-4" />
-                  </div>
-                  <span className="text-[13px] font-bold text-[#172337] tracking-tight whitespace-nowrap">
-                    3. Offer
-                  </span>
-                  <span className="text-[11px] text-[#55657B] leading-tight mt-0.5">
-                    Get a fair quote on condition
-                  </span>
-                </div>
-
-                {/* Step 04: Payment */}
-                <div className="absolute right-[2%] top-[95px] flex flex-col items-center text-center max-w-[130px]">
-                  <div className="w-10 h-10 rounded-full bg-white border border-[#2D92E2]/40 shadow-xs flex items-center justify-center text-[#2D92E2] mb-1.5 transition-transform hover:scale-105">
-                    <PaymentCardIcon className="w-4 h-4" />
-                  </div>
-                  <span className="text-[13px] font-bold text-[#172337] tracking-tight whitespace-nowrap">
-                    4. Payment
-                  </span>
-                  <span className="text-[11px] text-[#55657B] leading-tight mt-0.5">
-                    Payment follows agreed sale
-                  </span>
+                        {/* Stage Description */}
+                        <p className="text-[11px] sm:text-[11.5px] text-[#55657B] leading-snug font-normal max-w-[130px]">
+                          {stage.shortDesc}
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Mobile 4-Step Sequence (<640px) */}
-              <div className="grid grid-cols-2 gap-3 sm:hidden mb-4">
-                {PROCESS_STAGES.map((s) => {
-                  const Icon = s.icon;
-                  return (
-                    <div
-                      key={s.id}
-                      className="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-[#E3EDF7] shadow-2xs"
-                    >
-                      <div className="w-8 h-8 rounded-full bg-[#EBF3FB] text-[#2D92E2] flex items-center justify-center shrink-0">
-                        <Icon className="w-3.5 h-3.5" />
-                      </div>
-                      <div className="flex flex-col text-left">
-                        <span className="text-[12px] font-bold text-[#172337] tracking-tight">
-                          {s.shortTitle}
-                        </span>
-                        <span className="text-[10px] text-[#55657B] leading-tight">
-                          {s.shortDesc}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+              {/* Mobile Clean Vertical Timeline (<640px) */}
+              <div className="sm:hidden relative pl-2 my-1">
+                {/* Vertical connecting line */}
+                <div
+                  className="absolute left-[31px] top-6 bottom-6 w-[2px] border-l-2 border-dashed border-[#2D92E2]/60"
+                  aria-hidden="true"
+                />
 
-            {/* 2. Realistic Hardware Composition Below the Arc */}
-            <div className="relative z-10 w-full max-w-[550px] lg:max-w-none flex items-center justify-center group -mt-4 sm:-mt-8">
-              <Image
-                src="/images/the-becho-way-hero-devices.png"
-                alt="Laptops, smartphone showing quotation form, desktop tower, monitor and computer components representing The Becho Way"
-                width={550}
-                height={285}
-                priority
-                unoptimized
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 550px"
-                className="w-full h-auto object-contain select-none transition-transform duration-500 group-hover:scale-[1.01]"
-              />
+                <div className="flex flex-col gap-3">
+                  {PROCESS_STAGES.map((stage) => {
+                    const Icon = stage.icon;
+                    return (
+                      <div
+                        key={stage.id}
+                        className="relative flex items-start gap-3 bg-white p-3 rounded-xl border border-[#E3EDF7] shadow-2xs"
+                      >
+                        <div className="w-9 h-9 rounded-xl bg-[#EBF3FB] border border-[#2D92E2]/30 text-[#2D92E2] flex items-center justify-center shrink-0 z-10 shadow-2xs">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <div className="flex flex-col text-left">
+                          <h3 className="text-[13px] font-bold text-[#172337] tracking-tight">
+                            {stage.shortTitle}
+                          </h3>
+                          <p className="text-[11.5px] text-[#55657B] leading-snug mt-0.5">
+                            {stage.shortDesc}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Bottom Assurance Strip */}
+              <div className="pt-3.5 mt-5 border-t border-[#E3EDF7]/80 flex flex-wrap items-center justify-between gap-2.5 text-[11.5px] text-[#55657B]">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#2D92E2] shrink-0" aria-hidden="true" />
+                  <span className="font-semibold text-[#172337]">Transparent Steps</span>
+                  <span className="text-[#A0CBEB]">•</span>
+                  <span>No hidden deductions</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#2D92E2]">
+                  <MapPin className="w-3.5 h-3.5 text-[#2D92E2] shrink-0" aria-hidden="true" />
+                  <span>Enquiries across Hyderabad</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -49,7 +49,7 @@ export function HelpContactSection({ onSelectTopicCategory }: HelpContactSection
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="w-full bg-[#F6F9FC]/70 relative py-12 sm:py-16 md:py-20 lg:py-24 border-b border-[#E3EDF7]/80 scroll-mt-6"
+      className="w-full bg-[#F6F9FC]/70 relative pt-8 sm:pt-10 md:pt-12 lg:pt-14 pb-12 sm:py-16 md:py-20 lg:py-24 border-t border-b border-[#E3EDF7]/80 scroll-mt-6"
     >
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-14">
         {/* Section Header */}
@@ -64,13 +64,13 @@ export function HelpContactSection({ onSelectTopicCategory }: HelpContactSection
             </span>
           </div>
 
-          <h2
+          <h1
             id="contact-heading"
             className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#172337] tracking-tight leading-tight mb-3"
           >
             Real questions. <br className="sm:hidden" />
             <span className="text-[#2D92E2]">Real assistance.</span>
-          </h2>
+          </h1>
 
           <p className="text-[#55657B] text-[15px] sm:text-[16px] leading-relaxed">
             Prefer to speak with someone? Reach out to our team about your device or selling enquiry.

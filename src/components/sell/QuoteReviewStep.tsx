@@ -83,7 +83,7 @@ export function QuoteReviewStep({
     const errorMsg = validateDraft();
     if (errorMsg) {
       setSubmissionError(errorMsg);
-      window.scrollTo({ top: 200, behavior: "smooth" });
+      document.getElementById("sell-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
@@ -186,7 +186,7 @@ export function QuoteReviewStep({
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Your enquiry couldn't be submitted. Please try again.";
       setSubmissionError(message);
-      window.scrollTo({ top: 200, behavior: "smooth" });
+      document.getElementById("sell-form-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } finally {
       setIsSubmitting(false);
     }
@@ -314,7 +314,10 @@ export function QuoteReviewStep({
       {/* ============================================================== */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: 3 Review Cards (~66% width) */}
-        <div className="lg:col-span-8 space-y-6">
+        <div
+          id="sell-form-card"
+          className="lg:col-span-8 space-y-6 scroll-mt-20 md:scroll-mt-24"
+        >
           {/* Submission Error Alert */}
           {submissionError && (
             <div className="p-4 rounded-2xl bg-[#FFF5F5] border border-[#FED7D7] text-xs sm:text-[13px] text-[#C53030] flex items-center justify-between gap-3 animate-in fade-in duration-200">

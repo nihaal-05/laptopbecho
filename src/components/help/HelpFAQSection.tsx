@@ -6,14 +6,14 @@ import { Plus, Minus, ArrowUpRight, Search, X, Phone, HelpCircle } from "@/compo
 import { HELP_CATEGORIES, HELP_FAQS, HelpFAQItem, HelpCategory } from "@/data/helpData";
 
 interface HelpFAQSectionProps {
-  searchQuery: string;
-  onClearSearch: () => void;
+  searchQuery?: string;
+  onClearSearch?: () => void;
   activeCategory: string;
   onSelectCategory: (categoryId: string) => void;
 }
 
 export function HelpFAQSection({
-  searchQuery,
+  searchQuery = "",
   onClearSearch,
   activeCategory,
   onSelectCategory,
@@ -94,7 +94,7 @@ export function HelpFAQSection({
 
             <button
               type="button"
-              onClick={onClearSearch}
+              onClick={() => onClearSearch?.()}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F9FC] hover:bg-[#E3EDF7] text-xs font-bold text-[#172337] transition-colors self-start sm:self-auto shrink-0"
             >
               <X className="w-3.5 h-3.5" />
@@ -124,7 +124,7 @@ export function HelpFAQSection({
                       key={cat.id}
                       type="button"
                       onClick={() => {
-                        if (isSearching) onClearSearch();
+                        if (isSearching) onClearSearch?.();
                         onSelectCategory(cat.id);
                       }}
                       className={`w-full flex items-center justify-between p-3 rounded-xl text-left text-xs sm:text-[13.5px] font-bold transition-all ${
@@ -197,7 +197,7 @@ export function HelpFAQSection({
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <button
                     type="button"
-                    onClick={onClearSearch}
+                    onClick={() => onClearSearch?.()}
                     className="px-5 py-2.5 rounded-full bg-[#F6F9FC] hover:bg-[#E3EDF7] text-xs font-bold text-[#172337] transition-colors border border-[#E3EDF7]"
                   >
                     Clear Search

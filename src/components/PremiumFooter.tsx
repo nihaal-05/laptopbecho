@@ -85,8 +85,8 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
   // Quick Links
   const quickLinks = [
     { name: "Home", href: "/" },
-    { name: "Sell Yours", href: "/sell" },
     { name: "What We Buy", href: "/what-we-buy" },
+    { name: "Sell Yours", href: "/sell" },
     { name: "The Becho Way", href: "/the-becho-way" },
     { name: "Help", href: "/help" },
   ];
@@ -102,7 +102,7 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
         {/* 6-COLUMN FOOTER DIRECTORY GRID                                 */}
         {/* Proportions tuned for perfect text alignment without line breaks */}
         {/* ============================================================== */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.1fr_0.95fr_1.35fr_1.35fr_0.65fr_1.15fr] gap-10 md:gap-8 lg:gap-6 xl:gap-8 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[0.95fr_0.9fr_1fr_1.4fr_1.05fr_1.05fr] gap-10 md:gap-8 lg:gap-5 xl:gap-7 items-start">
           {/* ========================================================== */}
           {/* COLUMN 01: Brand Identity                                  */}
           {/* ========================================================== */}
@@ -230,7 +230,7 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
             </h3>
 
             {/* Two neat sub-columns of service areas with generous spacing */}
-            <div className="grid grid-cols-2 gap-x-6 sm:gap-x-5 gap-y-1 text-[12.5px] sm:text-[13px] text-[#5A687D]">
+            <div className="grid grid-cols-[auto_auto] gap-x-5 sm:gap-x-5 gap-y-1 text-[12.5px] sm:text-[13px] text-[#5A687D] max-w-fit">
               <div className="space-y-1">
                 {hyderabadAreasCol1.map((area) => (
                   <div
@@ -263,15 +263,15 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
           {/* COLUMN 05: Quick Links                                     */}
           {/* ========================================================== */}
           <div className="lg:pl-4 lg:border-l lg:border-[#EDF3F9]">
-            <h3 className="text-[#172337] font-bold text-[14.5px] sm:text-[15px] mb-3 tracking-tight">
+            <h3 className="text-[#172337] font-bold text-[14.5px] sm:text-[15px] mb-3.5 tracking-tight whitespace-nowrap">
               Quick Links
             </h3>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {quickLinks.map((item) => (
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="inline-block text-[13px] sm:text-[13.5px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5"
+                    className="inline-block text-[13px] sm:text-[13.5px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 whitespace-nowrap"
                   >
                     {item.name}
                   </Link>

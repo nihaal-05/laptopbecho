@@ -51,8 +51,8 @@ export const EVALUATION_FACTORS: EvaluationFactorItem[] = [
     description:
       "Different manufacturers, models and product generations can have different resale values.",
     image: "/images/tbw-sec02-card1-brands.png",
-    imageWidth: 195,
-    imageHeight: 84,
+    imageWidth: 260,
+    imageHeight: 110,
     supportingDetails: [
       "Manufacturer and model",
       "Product series and generation",
@@ -65,8 +65,8 @@ export const EVALUATION_FACTORS: EvaluationFactorItem[] = [
     description:
       "Hardware specifications help us understand a device's capabilities and potential resale value.",
     image: "/images/tbw-sec02-card2-specs.png",
-    imageWidth: 210,
-    imageHeight: 90,
+    imageWidth: 260,
+    imageHeight: 110,
     supportingDetails: [
       "Processor and performance",
       "RAM and storage capacity",
@@ -79,8 +79,8 @@ export const EVALUATION_FACTORS: EvaluationFactorItem[] = [
     description:
       "Both functional and physical condition influence the evaluation.",
     image: "/images/tbw-sec02-card3-condition.png",
-    imageWidth: 190,
-    imageHeight: 74,
+    imageWidth: 260,
+    imageHeight: 110,
     supportingDetails: [
       "Working or non-working status",
       "Cosmetic condition and reported faults",
@@ -93,8 +93,8 @@ export const EVALUATION_FACTORS: EvaluationFactorItem[] = [
     description:
       "Current resale demand and availability can influence the offer.",
     image: "/images/tbw-sec02-card4-demand.png",
-    imageWidth: 205,
-    imageHeight: 80,
+    imageWidth: 260,
+    imageHeight: 110,
     supportingDetails: [
       "Current resale demand",
       "Availability and model desirability",
@@ -232,14 +232,14 @@ export function DeviceEvaluationSection() {
                   </div>
 
                   {/* Hardware Visual */}
-                  <div className="w-full h-[95px] sm:h-[105px] relative flex items-center justify-center my-2 overflow-hidden">
+                  <div className="w-full h-[100px] sm:h-[112px] relative flex items-center justify-center my-2 select-none overflow-hidden">
                     <Image
                       src={factor.image}
-                      alt={`${factor.title} hardware evaluation factors Laptop Becho reviews`}
+                      alt={`${factor.title} hardware evaluation factor Laptop Becho reviews`}
                       width={factor.imageWidth}
                       height={factor.imageHeight}
                       unoptimized
-                      className="max-h-full w-auto object-contain select-none transition-transform duration-300 group-hover:scale-105"
+                      className="max-h-full max-w-full w-auto h-auto object-contain select-none transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
 
