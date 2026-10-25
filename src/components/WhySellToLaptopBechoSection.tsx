@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,6 +13,7 @@ import {
   MapPin,
   HeadsetIcon,
 } from "@/components/Icons";
+import { useInView, useReducedMotion, MOTION_TOKENS } from "@/lib/motion";
 
 export interface BenefitItem {
   id: string;
@@ -91,7 +92,10 @@ export function WhySellToLaptopBechoSection({
   benefits = DEFAULT_BENEFITS,
   trustItems = DEFAULT_TRUST_ITEMS,
 }: WhySellToLaptopBechoSectionProps) {
-  const trustStripRef = useRef<HTMLDivElement>(null);
+  const [benefitsRef, benefitsInView] = useInView<HTMLDivElement>({ threshold: 0.1 });
+  const [trustRef, trustInView] = useInView<HTMLDivElement>({ threshold: 0.15 });
+  const prefersReduced = useReducedMotion();
+
   return (
     <section
       id="why-sell-to-laptop-becho"
@@ -119,28 +123,40 @@ export function WhySellToLaptopBechoSection({
             </p>
 
             {/* ---------------------------------------------------------- */}
-            {/* 2x2 CORE BENEFITS GRID (Fine dividers, not heavy cards)    */}
+            {/* 2x2 CORE BENEFITS GRID (Staggered Scroll Entrance)         */}
             {/* ---------------------------------------------------------- */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 mb-8 sm:mb-10">
+            <div
+              ref={benefitsRef}
+              className="grid grid-cols-1 sm:grid-cols-2 mb-8 sm:mb-10"
+            >
               {benefits.map((benefit, index) => {
                 const IconComponent = benefit.icon;
                 const isFirstCol = index % 2 === 0;
                 const isFirstRow = index < 2;
+                const delay = index * 60;
 
                 return (
                   <div
                     key={benefit.id}
-                    className={`flex items-start gap-4 py-5 sm:py-6 ${
+                    className={`flex items-start gap-4 py-5 sm:py-6 transition-all duration-300 ${
                       isFirstCol ? "sm:pr-8 sm:border-r border-[#E2EDF7]" : "sm:pl-8"
                     } ${
                       isFirstRow ? "border-b border-[#E2EDF7]" : ""
                     } ${
-                      // On single column mobile, add bottom border to all except last
                       index < benefits.length - 1 ? "max-sm:border-b max-sm:border-[#E2EDF7]" : ""
                     }`}
+                    style={
+                      prefersReduced
+                        ? {}
+                        : {
+                            opacity: benefitsInView ? 1 : 0,
+                            transform: benefitsInView ? "translate3d(0, 0, 0)" : "translate3d(0, 12px, 0)",
+                            transition: `opacity ${MOTION_TOKENS.reveal}ms ${MOTION_TOKENS.ease} ${delay}ms, transform ${MOTION_TOKENS.reveal}ms ${MOTION_TOKENS.ease} ${delay}ms`,
+                          }
+                    }
                   >
                     {/* Soft circular Ice Blue icon container */}
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#E8F3FA] flex items-center justify-center flex-shrink-0 text-[#42A0E7] shadow-xs transition-colors duration-200">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#E8F3FA] flex items-center justify-center flex-shrink-0 text-[#42A0E7] shadow-xs group-hover:scale-105 transition-transform duration-200">
                       <IconComponent className="w-5 h-5" />
                     </div>
 
@@ -176,14 +192,14 @@ export function WhySellToLaptopBechoSection({
           {/* RIGHT COLUMN: Realistic Dell Laptop Photography              */}
           {/* ------------------------------------------------------------ */}
           <div className="lg:col-span-5 relative flex items-end justify-center lg:justify-end self-end">
-            <div className="relative w-full max-w-[560px] lg:max-w-[600px]">
+            <div className="relative w-full max-w-[560px] lg:max-w-[600px] group">
               <Image
                 src="/images/section04-laptop.png"
                 alt="Laptop Becho premium device evaluation on concrete stone plinth"
                 width={504}
                 height={472}
                 priority
-                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform duration-500 group-hover:scale-[1.01]"
               />
             </div>
           </div>
@@ -193,8 +209,17 @@ export function WhySellToLaptopBechoSection({
         {/* LOWER AREA: Full-Width 4-Column Trust Information Strip       */}
         {/* ============================================================== */}
         <div
-          ref={trustStripRef}
+          ref={trustRef}
           className="w-full bg-white rounded-2xl sm:rounded-3xl border border-[#DFEBF6] py-6 sm:py-7 px-4 sm:px-8 shadow-xs"
+          style={
+            prefersReduced
+              ? {}
+              : {
+                  opacity: trustInView ? 1 : 0,
+                  transform: trustInView ? "translate3d(0, 0, 0)" : "translate3d(0, 14px, 0)",
+                  transition: `opacity ${MOTION_TOKENS.reveal}ms ${MOTION_TOKENS.ease}, transform ${MOTION_TOKENS.reveal}ms ${MOTION_TOKENS.ease}`,
+                }
+          }
         >
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-0 lg:divide-x lg:divide-[#E2EDF7]">
             {trustItems.map((item) => {
@@ -228,4 +253,5 @@ export function WhySellToLaptopBechoSection({
     </section>
   );
 }
+
 export default WhySellToLaptopBechoSection;

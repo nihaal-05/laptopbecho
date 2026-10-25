@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { GlobalWhatsAppButton } from "@/components/GlobalWhatsAppButton";
+import { PageTransition } from "@/components/PageTransition";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -95,7 +96,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#F8FAFD] text-[#172337] antialiased relative">
-        {children}
+        <PageTransition>{children}</PageTransition>
         <GlobalWhatsAppButton />
       </body>
     </html>

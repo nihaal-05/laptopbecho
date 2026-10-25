@@ -54,25 +54,27 @@ body {
 }
 
 /* ============================================================== */
-/* MOTION DESIGN SYSTEM (Phase 07 Tokens)                         */
+/* MOTION DESIGN SYSTEM (Phase 02 Tokens & Easing)                */
 /* ============================================================== */
 :root {
-  --motion-micro: 180ms;
-  --motion-btn: 220ms;
-  --motion-card: 260ms;
-  --motion-reveal: 650ms;
-  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-micro: 140ms;
+  --motion-btn: 200ms;
+  --motion-hover: 220ms;
+  --motion-card: 240ms;
+  --motion-reveal: 600ms;
+  --motion-section: 700ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Subtle reveal animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -81,40 +83,76 @@ body {
 }
 
 .animate-fade-in-delay-1 {
-  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.1s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.08s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-2 {
-  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.2s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.16s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-3 {
-  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.3s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.24s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-4 {
-  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.4s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.32s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-5 {
-  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.5s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.40s forwards;
   opacity: 0;
 }
 
+/* Page Transition Entrance */
+@keyframes pageEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-transition-wrapper {
+  animation: pageEntrance 320ms var(--motion-ease) forwards;
+}
+
+/* Loading Bar Shimmer */
+@keyframes loadingSlide {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.motion-loading-bar {
+  animation: loadingSlide 1.2s ease-in-out infinite;
+  will-change: left;
+}
+
 /* Interactive Motion Utility Classes */
-.btn-motion {
+.btn-motion, .motion-btn {
   transition: all var(--motion-btn) var(--motion-ease);
 }
 
-.card-motion {
+.card-motion, .motion-card {
   transition: transform var(--motion-card) var(--motion-ease),
               box-shadow var(--motion-card) var(--motion-ease),
               border-color var(--motion-card) var(--motion-ease),
               background-color var(--motion-card) var(--motion-ease);
+}
+
+.motion-link {
+  transition: color var(--motion-hover) var(--motion-ease),
+              border-color var(--motion-hover) var(--motion-ease);
 }
 
 /* Accessibility: Strict Reduced-Motion compliance */
@@ -132,7 +170,9 @@ body {
   .animate-fade-in-delay-2,
   .animate-fade-in-delay-3,
   .animate-fade-in-delay-4,
-  .animate-fade-in-delay-5 {
+  .animate-fade-in-delay-5,
+  .page-transition-wrapper,
+  .motion-loading-bar {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

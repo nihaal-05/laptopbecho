@@ -237,7 +237,7 @@ function SellPageContent() {
 
       {/* Main Quotation Experience */}
       <main className="flex-1 w-full">
-        <div className="w-full">
+        <div key={currentStep} className="w-full animate-fade-in">
           {/* Step 01: Choose Your Device */}
           {currentStep === 1 && (
             <ChooseYourDeviceSection

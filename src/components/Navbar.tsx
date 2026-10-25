@@ -148,7 +148,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
             <div className="flex-1 hidden md:flex items-center justify-end">
               <Link
                 href="/sell"
-                className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 h-[42px] sm:h-[44px] rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-[14px] sm:text-[14.5px] font-semibold tracking-tight transition-all duration-200 shadow-xs hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172337]/40 cursor-pointer"
+                className="group inline-flex items-center justify-center gap-2 px-6 sm:px-7 h-[42px] sm:h-[44px] rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-[14px] sm:text-[14.5px] font-semibold tracking-tight transition-all duration-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172337]/40 cursor-pointer"
               >
                 <span>Get My Quote</span>
                 <ArrowUpRight
