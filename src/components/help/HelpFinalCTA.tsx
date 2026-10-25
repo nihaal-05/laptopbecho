@@ -21,13 +21,6 @@ export function HelpFinalCTA() {
           />
 
           <div className="relative z-10 max-w-[820px] mx-auto flex flex-col items-center">
-            {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-[#E3EDF7] mb-5 sm:mb-6 shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-[#2D92E2]" />
-              <span className="text-xs font-bold text-[#172337] tracking-wider uppercase">
-                DIRECT CUSTOMER ASSISTANCE
-              </span>
-            </div>
 
             {/* Headline */}
             <h2

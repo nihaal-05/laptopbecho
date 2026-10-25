@@ -27,7 +27,6 @@ export interface BottomInfoItem {
 }
 
 interface HyderabadCoverageSectionProps {
-  onOpenQuote?: () => void;
   benefits?: ServiceBenefit[];
   bottomItems?: BottomInfoItem[];
 }
@@ -83,7 +82,6 @@ export const DEFAULT_BOTTOM_ITEMS: BottomInfoItem[] = [
 ];
 
 export function HyderabadCoverageSection({
-  onOpenQuote,
   benefits = DEFAULT_SERVICE_BENEFITS,
   bottomItems = DEFAULT_BOTTOM_ITEMS,
 }: HyderabadCoverageSectionProps) {
@@ -108,17 +106,6 @@ export function HyderabadCoverageSection({
           {/* LEFT COLUMN: Eyebrow, H2, Copy, 2x2 Benefits, Actions        */}
           {/* ------------------------------------------------------------ */}
           <div className="lg:col-span-6 flex flex-col justify-center lg:pr-6 lg:border-r lg:border-[#223652]/70">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3.5 sm:mb-4">
-              <span
-                className="w-7 sm:w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.16em] text-[#A0CBEB] uppercase font-sans">
-                HYDERABAD SERVICE
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h2 className="text-[38px] sm:text-[50px] md:text-[58px] lg:text-[62px] xl:text-[66px] font-[900] tracking-[-0.04em] leading-[1.05] mb-4 sm:mb-5">
               <span className="block text-white">Across Hyderabad,</span>
@@ -162,14 +149,13 @@ export function HyderabadCoverageSection({
             {/* CONVERSION ACTIONS (Primary Pill Button + Secondary Link)  */}
             {/* ---------------------------------------------------------- */}
             <div className="flex flex-wrap items-center gap-5 sm:gap-7">
-              <button
-                type="button"
-                onClick={onOpenQuote}
+              <Link
+                href="/sell"
                 className="group inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#82BCED] text-[#172337] text-[15px] sm:text-[16px] font-bold hover:bg-[#A3D2F7] transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#82BCED]"
               >
                 <span>Get My Quote</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-              </button>
+              </Link>
 
               <Link
                 href="/help"

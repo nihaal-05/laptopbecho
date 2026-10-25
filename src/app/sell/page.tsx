@@ -138,31 +138,41 @@ function SellPageContent() {
     }
   }, [searchParams]);
 
-  // Ref for the quotation form step container
-  const formContainerRef = useRef<HTMLDivElement>(null);
+  // Stable reference to track initial render
   const isFirstRender = useRef(true);
 
-  // Smoothly scroll the quotation step container into view after step advancement/back
+  // Position the quotation form step comfortably below the sticky navbar upon step change
   useEffect(() => {
+    // Skip on initial page load so user starts naturally at top of /sell or preselected route
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
 
-    const timer = setTimeout(() => {
-      const container = document.getElementById("sell-step-container") || formContainerRef.current;
-      if (container) {
-        const navOffset = 80; // offset for navbar
-        const elementPosition = container.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-        window.scrollTo({
-          top: Math.max(0, offsetPosition),
-          behavior: "smooth",
-        });
-      }
-    }, 60);
+    const frameId = requestAnimationFrame(() => {
+      // Find the active step's form card
+      const formCard = document.getElementById("sell-form-card");
+      if (!formCard) return;
 
-    return () => clearTimeout(timer);
+      // Sticky navbar height is ~75-85px; 105px provides comfortable breathing room below it
+      const navOffset = 105;
+      const rect = formCard.getBoundingClientRect();
+
+      // If the form card top is already comfortably positioned below the navbar, avoid redundant scroll
+      const isComfortablyVisible = rect.top >= navOffset - 25 && rect.top <= navOffset + 140;
+      if (isComfortablyVisible) {
+        return;
+      }
+
+      // Calculate target position so the form card heading aligns comfortably below the sticky navbar
+      const targetY = rect.top + window.pageYOffset - navOffset;
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: "smooth",
+      });
+    });
+
+    return () => cancelAnimationFrame(frameId);
   }, [currentStep]);
 
   // Transition from Step 01 to Step 02
@@ -227,11 +237,7 @@ function SellPageContent() {
 
       {/* Main Quotation Experience */}
       <main className="flex-1 w-full">
-        <div
-          ref={formContainerRef}
-          id="sell-step-container"
-          className="scroll-mt-20 md:scroll-mt-24"
-        >
+        <div className="w-full">
           {/* Step 01: Choose Your Device */}
           {currentStep === 1 && (
             <ChooseYourDeviceSection

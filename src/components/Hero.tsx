@@ -39,28 +39,20 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
       {/* ============================================================== */}
       <div className="max-w-[1360px] w-full mx-auto px-4 sm:px-6 md:px-10 lg:px-12 relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between">
-          {/* Left Hero Content: ~42-45% Editorial Balance */}
-          <div className="w-full lg:max-w-[480px] xl:max-w-[520px] flex flex-col justify-center py-2 sm:py-4">
-            {/* Eyebrow badge */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-              <span className="w-7 sm:w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block" />
-              <span className="text-[11px] sm:text-[12px] md:text-[13px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-                SELL YOUR USED LAPTOP IN HYDERABAD
-              </span>
-            </div>
-
-            {/* Main Display Headline */}
-            <h1 className="text-[36px] sm:text-[44px] md:text-[50px] lg:text-[54px] xl:text-[64px] 2xl:text-[70px] font-[900] tracking-[-0.04em] leading-[1.04] mb-4 sm:mb-6">
-              <span className="block text-[#172337]">
+          {/* Left Hero Content: Shifted ~28px left on desktop, perfectly left-aligned */}
+          <div className="w-full lg:max-w-[490px] xl:max-w-[530px] 2xl:max-w-[580px] flex flex-col justify-center py-2 sm:py-4 lg:-translate-x-[28px]">
+            {/* Main Display Headline: ~10-14% larger on desktop (60px lg, 68px xl, 76px 2xl) */}
+            <h1 className="text-[36px] sm:text-[44px] md:text-[50px] lg:text-[60px] xl:text-[68px] 2xl:text-[76px] font-[900] tracking-[-0.04em] leading-[1.03] mb-4 sm:mb-6">
+              <span className="block text-[#172337] sm:whitespace-nowrap">
                 Purana laptop?
               </span>
-              <span className="block text-[#42A0E7]">
+              <span className="block text-[#42A0E7] sm:whitespace-nowrap">
                 Becho smart.
               </span>
             </h1>
 
-            {/* Supporting Paragraph */}
-            <p className="max-w-[460px] mb-6 sm:mb-8 text-[#55657B] text-[14px] sm:text-[15px] md:text-[15.5px] lg:text-[16px] leading-[1.58] font-normal">
+            {/* Supporting Paragraph: ~1px larger on desktop for enhanced readability */}
+            <p className="max-w-[480px] mb-6 sm:mb-8 text-[#55657B] text-[14px] sm:text-[15px] md:text-[16px] lg:text-[17px] leading-[1.62] font-normal">
               Your old laptop, desktop or parts still have value. Tell us about your device and get an offer based on its condition.
             </p>
 

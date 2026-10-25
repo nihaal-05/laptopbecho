@@ -132,17 +132,6 @@ export const SALE_STAGES: SaleStageItem[] = [
 export function SaleHandoverVisual() {
   return (
     <div className="w-full lg:w-[48%] flex flex-col justify-start text-left shrink-0">
-      {/* Section Eyebrow */}
-      <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-        <span
-          className="w-6 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-          aria-hidden="true"
-        />
-        <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-          COMPLETING THE SALE
-        </span>
-      </div>
-
       {/* Main Headline: Completing the sale. */}
       <h2
         id="completing-the-sale-heading"
@@ -259,22 +248,6 @@ export function SaleStage({
 export function SaleCompletionTimeline() {
   return (
     <div className="w-full lg:w-[52%] flex flex-col justify-start flex-1">
-      {/* Top Directory Bar */}
-      <div className="flex items-center justify-between w-full mb-4 sm:mb-5">
-        <div className="flex items-center gap-2.5">
-          <span
-            className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-            aria-hidden="true"
-          />
-          <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-            HOW WE COMPLETE THE PROCESS
-          </span>
-        </div>
-
-        <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#EBF3FB] text-[#2D92E2] text-[11px] font-bold tracking-tight select-none font-sans">
-          04 STEPS
-        </span>
-      </div>
 
       {/* Four Vertically Aligned Stages */}
       <div className="flex flex-col space-y-3.5 sm:space-y-4">

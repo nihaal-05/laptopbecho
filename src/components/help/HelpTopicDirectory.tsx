@@ -56,15 +56,6 @@ export function HelpTopicDirectory({
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-14">
         {/* Section Header */}
         <div className="flex flex-col items-start text-left mb-10 sm:mb-12 lg:mb-14 max-w-[850px]">
-          <div className="flex items-center gap-2.5 mb-3">
-            <span
-              className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-              EXPLORE SUPPORT
-            </span>
-          </div>
 
           <h2
             id="topics-heading"

@@ -11,7 +11,9 @@ import {
   UsersIcon,
   ShieldCheck,
   MapPin,
+  WhatsAppIcon,
 } from "@/components/Icons";
+import { CONTACT_CONFIG, getWhatsAppChatUrl } from "@/config/contact";
 
 interface HelpContactSectionProps {
   onSelectTopicCategory?: (categoryId: string) => void;
@@ -54,15 +56,6 @@ export function HelpContactSection({ onSelectTopicCategory }: HelpContactSection
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-14">
         {/* Section Header */}
         <div className="flex flex-col items-start text-left mb-10 sm:mb-12 lg:mb-14 max-w-[850px]">
-          <div className="flex items-center gap-2.5 mb-3">
-            <span
-              className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-              DIRECT SUPPORT
-            </span>
-          </div>
 
           <h1
             id="contact-heading"
@@ -115,16 +108,31 @@ export function HelpContactSection({ onSelectTopicCategory }: HelpContactSection
               </div>
             </div>
 
-            {/* Restrained CTA Button */}
+            {/* Aligned Contact Action Buttons (Prompt Section 9.E) */}
             <div>
-              <a
-                href="tel:+919763436459"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#172337] hover:bg-[#1E2E48] text-white font-bold text-sm sm:text-[15px] transition-all shadow-xs hover:shadow mb-4"
-              >
-                <Phone className="w-4 h-4" />
-                <span>Call Our Team</span>
-                <ArrowUpRight className="w-4 h-4 text-[#A0CBEB]" />
-              </a>
+              <div className="space-y-3 mb-4">
+                <a
+                  href={CONTACT_CONFIG.telephoneHref}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#172337] hover:bg-[#1E2E48] text-white font-bold text-sm sm:text-[15px] transition-all shadow-xs hover:shadow group"
+                  aria-label="Call Laptop Becho at 097634 36459"
+                >
+                  <Phone className="w-4 h-4 text-[#A0CBEB]" />
+                  <span>Call Our Team</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#A0CBEB] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+
+                <a
+                  href={getWhatsAppChatUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white font-bold text-sm sm:text-[15px] transition-all shadow-xs hover:shadow group"
+                  aria-label="Chat with Laptop Becho on WhatsApp"
+                >
+                  <WhatsAppIcon className="w-4 h-4 fill-white" />
+                  <span>Chat on WhatsApp</span>
+                  <ArrowUpRight className="w-4 h-4 text-white/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
 
               <div className="flex items-center gap-2 text-xs text-[#55657B] font-medium justify-center sm:justify-start">
                 <MapPin className="w-3.5 h-3.5 text-[#2D92E2] shrink-0" />

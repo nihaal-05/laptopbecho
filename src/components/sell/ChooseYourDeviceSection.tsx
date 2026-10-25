@@ -103,16 +103,6 @@ export function ChooseYourDeviceSection({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
         {/* Left Column: Eyebrow, Heading, Supporting Copy, Progress */}
         <div className="lg:col-span-7 flex flex-col justify-center">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-            <span
-              className="w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-              SELL YOURS / STEP 01 OF 05
-            </span>
-          </div>
 
           {/* Main Display Headline */}
           <h1

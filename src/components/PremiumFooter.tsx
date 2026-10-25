@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, PhoneIcon, MapPin, HeadsetIcon } from "@/components/Icons";
+import { ArrowUpRight, PhoneIcon, MapPin, HeadsetIcon, WhatsAppIcon } from "@/components/Icons";
+import { CONTACT_CONFIG, getWhatsAppChatUrl } from "@/config/contact";
 
 interface PremiumFooterProps {
   onOpenQuote?: (category?: string) => void;
@@ -289,16 +290,33 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
             </h3>
 
             {/* Phone Call Area */}
-            <div className="flex items-center gap-3 mb-4 group">
+            <div className="flex items-center gap-3 mb-3 group">
               <div className="w-8 h-8 rounded-full bg-[#EBF4FA] text-[#1880E6] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-150">
                 <PhoneIcon className="w-4 h-4" />
               </div>
               <a
-                href="tel:+919763436459"
+                href={CONTACT_CONFIG.telephoneHref}
                 className="text-[16px] sm:text-[17px] font-bold text-[#172337] hover:text-[#1880E6] tracking-tight transition-colors whitespace-nowrap"
                 aria-label="Call Laptop Becho at 097634 36459"
               >
-                097634 36459
+                {CONTACT_CONFIG.displayPhone}
+              </a>
+            </div>
+
+            {/* Compact WhatsApp Action (Prompt Section 9.G) */}
+            <div className="flex items-center gap-3 mb-4 group">
+              <div className="w-8 h-8 rounded-full bg-[#E7F9EE] text-[#25D366] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-150">
+                <WhatsAppIcon className="w-4 h-4 fill-current" />
+              </div>
+              <a
+                href={getWhatsAppChatUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[13px] sm:text-[13.5px] font-semibold text-[#172337] hover:text-[#25D366] tracking-tight transition-colors whitespace-nowrap inline-flex items-center gap-1"
+                aria-label="Chat with Laptop Becho on WhatsApp"
+              >
+                <span>Chat on WhatsApp</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#25D366]" />
               </a>
             </div>
 

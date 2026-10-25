@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, ShieldCheck } from "@/components/Icons";
+import { ArrowUpRight } from "@/components/Icons";
 
 export function WhatWeBuyHeroSection() {
   const handleExploreClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -28,17 +28,6 @@ export function WhatWeBuyHeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center min-h-[auto] lg:min-h-[540px]">
           {/* LEFT COLUMN: ~48-50% on desktop */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center z-10 py-1 sm:py-2 text-left">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5 animate-fade-in">
-              <span
-                className="w-6 h-[2px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                WHAT WE BUY
-              </span>
-            </div>
-
             {/* Main Hero Headline: Responsive two-line composition */}
             <h1
               id="what-we-buy-heading"
@@ -97,34 +86,7 @@ export function WhatWeBuyHeroSection() {
               </Link>
             </div>
 
-            {/* Bottom Service Indicators: responsive wrap */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5 pt-1 animate-fade-in-delay-5">
-              {/* Indicator 01: Location */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#E3EDF7] flex items-center justify-center shrink-0 shadow-xs">
-                  <MapPin className="w-3.5 h-3.5 text-[#172337]" aria-hidden="true" />
-                </div>
-                <span className="text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.08em] sm:tracking-[0.1em] text-[#172337] uppercase font-sans">
-                  HYDERABAD-WIDE ENQUIRIES
-                </span>
-              </div>
 
-              {/* Vertical Divider */}
-              <div
-                className="hidden sm:block w-[1px] h-5 sm:h-6 bg-[#CBD5E1]"
-                aria-hidden="true"
-              />
-
-              {/* Indicator 02: Review */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#E3EDF7] flex items-center justify-center shrink-0 shadow-xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#172337]" aria-hidden="true" />
-                </div>
-                <span className="text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.08em] sm:tracking-[0.1em] text-[#172337] uppercase font-sans">
-                  DEVICE-SPECIFIC REVIEW
-                </span>
-              </div>
-            </div>
           </div>
 
           {/* RIGHT COLUMN: ~50-52% on desktop */}

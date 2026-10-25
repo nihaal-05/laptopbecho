@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { GlobalWhatsAppButton } from "@/components/GlobalWhatsAppButton";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -73,8 +74,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F8FAFD] text-[#172337] antialiased">
+      <body className="min-h-full flex flex-col bg-[#F8FAFD] text-[#172337] antialiased relative">
         {children}
+        <GlobalWhatsAppButton />
       </body>
     </html>
   );

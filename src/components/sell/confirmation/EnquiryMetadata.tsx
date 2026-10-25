@@ -46,14 +46,10 @@ export function EnquiryMetadata({
       ? `${contact.serviceArea}, Hyderabad`
       : "Hyderabad";
 
-  // Formatted Contact Method
+  // Formatted Contact Method: WhatsApp or Phone Call
   const contactMethodDisplay =
-    contact.preferredContactMethod === "phone"
-      ? "Phone Call"
-      : contact.preferredContactMethod === "whatsapp"
+    contact.contactPreference === "whatsapp" || contact.preferredContactMethod === "whatsapp"
       ? "WhatsApp"
-      : contact.preferredContactMethod === "email"
-      ? "Email"
       : "Phone Call";
 
   return (

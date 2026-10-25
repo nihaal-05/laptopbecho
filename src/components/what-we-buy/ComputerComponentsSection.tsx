@@ -119,16 +119,6 @@ export function ComputerComponentsSection() {
           {/* LEFT COLUMN: Editorial copy + Components group photography */}
           {/* ========================================================================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-start text-left">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                COMPONENTS & STORAGE
-              </span>
-            </div>
 
             {/* Main Section Heading: Computer components we buy. */}
             <h2
@@ -168,16 +158,6 @@ export function ComputerComponentsSection() {
               </Link>
             </div>
 
-            {/* Supporting Microcopy */}
-            <div className="flex items-center gap-2.5 mb-6 sm:mb-8 lg:mb-10">
-              <span
-                className="w-5 h-[1.5px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.12em] text-[#55657B] uppercase font-sans">
-                EVERY COMPONENT REVIEWED INDIVIDUALLY
-              </span>
-            </div>
 
             {/* Left-Side Realistic Hardware Group Photography */}
             <div className="relative w-full max-w-[495px] group">
@@ -206,22 +186,10 @@ export function ComputerComponentsSection() {
           {/* ========================================================================= */}
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-start">
             {/* Directory Header */}
-            <div className="flex items-center justify-between pb-4 sm:pb-5 mb-4 sm:mb-5 border-b border-[#E3EDF7]">
-              {/* Left Title */}
-              <div className="flex items-center gap-2.5">
-                <span
-                  className="w-6 h-[2px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                  aria-hidden="true"
-                />
-                <h3 className="text-[12px] sm:text-[13px] md:text-[13.5px] font-bold tracking-[0.12em] text-[#172337] uppercase font-sans">
-                  THE COMPONENT DIRECTORY
-                </h3>
-              </div>
-
-              {/* Right Count Badge */}
-              <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-[#E3EDF7] text-[#058EFE] text-[11px] sm:text-[11.5px] font-bold tracking-wide uppercase font-sans">
-                03 CATEGORIES
-              </span>
+            <div className="flex items-center justify-between pb-3.5 sm:pb-4 mb-4 sm:mb-5 border-b border-[#E3EDF7]">
+              <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#172337] tracking-tight">
+                The Component Directory
+              </h3>
             </div>
 
             {/* Stack of 3 Component Cards */}

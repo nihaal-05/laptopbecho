@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   ShieldCheck,
@@ -28,7 +29,6 @@ export interface TrustItem {
 }
 
 interface WhySellToLaptopBechoSectionProps {
-  onOpenQuote?: () => void;
   benefits?: BenefitItem[];
   trustItems?: TrustItem[];
 }
@@ -88,7 +88,6 @@ const DEFAULT_TRUST_ITEMS: TrustItem[] = [
 ];
 
 export function WhySellToLaptopBechoSection({
-  onOpenQuote,
   benefits = DEFAULT_BENEFITS,
   trustItems = DEFAULT_TRUST_ITEMS,
 }: WhySellToLaptopBechoSectionProps) {
@@ -108,17 +107,6 @@ export function WhySellToLaptopBechoSection({
           {/* LEFT COLUMN: Eyebrow, Heading, Copy, 2x2 Benefits, CTA       */}
           {/* ------------------------------------------------------------ */}
           <div className="lg:col-span-7 flex flex-col justify-center pb-2">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3.5 sm:mb-4">
-              <span
-                className="w-7 sm:w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.16em] text-[#172337]/90 uppercase font-sans">
-                WHY SELL TO LAPTOP BECHO
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h2 className="text-[40px] sm:text-[52px] md:text-[62px] lg:text-[66px] xl:text-[72px] font-[900] tracking-[-0.04em] leading-[1.04] mb-4 sm:mb-5">
               <span className="block text-[#172337]">A better way</span>
@@ -174,14 +162,13 @@ export function WhySellToLaptopBechoSection({
             {/* PRIMARY CALL-TO-ACTION                                     */}
             {/* ---------------------------------------------------------- */}
             <div className="flex items-center pt-2">
-              <button
-                type="button"
-                onClick={onOpenQuote}
+              <Link
+                href="/sell"
                 className="group inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#172337] text-white text-[15px] sm:text-[16px] font-bold hover:bg-[#1E2E48] transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172337]"
               >
                 <span>Get My Quote</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
+              </Link>
             </div>
           </div>
 

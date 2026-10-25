@@ -142,8 +142,8 @@ export function QuoteReviewStep({
           contact: {
             fullName: contact.fullName,
             phoneNumber: contact.phoneNumber,
-            email: contact.email,
-            preferredContactMethod: contact.preferredContactMethod,
+            contactPreference: contact.contactPreference || (contact.preferredContactMethod === "call" || contact.preferredContactMethod === "phone" ? "call" : "whatsapp"),
+            preferredContactMethod: contact.contactPreference || (contact.preferredContactMethod === "call" || contact.preferredContactMethod === "phone" ? "call" : "whatsapp"),
             serviceArea: contact.serviceArea,
             customServiceArea: contact.customServiceArea,
             additionalAddressDetails: contact.additionalAddressDetails,
@@ -213,16 +213,6 @@ export function QuoteReviewStep({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center mb-8 sm:mb-12">
         {/* Left Column */}
         <div className="lg:col-span-7 flex flex-col justify-center">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-            <span
-              className="w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-              REVIEW & CONFIRM
-            </span>
-          </div>
 
           {/* Main Display Headline */}
           <h1
@@ -280,21 +270,6 @@ export function QuoteReviewStep({
               </svg>
             </div>
 
-            {/* Side Watermark */}
-            <div
-              className="absolute right-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2 pointer-events-none select-none pr-1"
-              aria-hidden="true"
-            >
-              <span className="text-[9px] font-black tracking-[0.25em] text-[#A0CBEB]/50 uppercase">
-                SELL
-              </span>
-              <span className="text-[9px] font-black tracking-[0.25em] text-[#A0CBEB]/50 uppercase">
-                REUSE
-              </span>
-              <span className="text-[9px] font-black tracking-[0.25em] text-[#A0CBEB]/50 uppercase">
-                UPGRADE
-              </span>
-            </div>
 
             <Image
               src="/images/sell-step-laptop-clean.png"
@@ -316,7 +291,7 @@ export function QuoteReviewStep({
         {/* Left Column: 3 Review Cards (~66% width) */}
         <div
           id="sell-form-card"
-          className="lg:col-span-8 space-y-6 scroll-mt-20 md:scroll-mt-24"
+          className="lg:col-span-8 space-y-6 scroll-mt-[105px] md:scroll-mt-[110px]"
         >
           {/* Submission Error Alert */}
           {submissionError && (

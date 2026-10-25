@@ -118,17 +118,6 @@ export function DeviceEvaluationSection() {
           {/* LEFT COLUMN: Editorial copy + CTA + Device Photography (~48%)             */}
           {/* ========================================================================= */}
           <div className="w-full lg:w-[48%] flex flex-col justify-start text-left shrink-0">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                EVALUATION FACTORS
-              </span>
-            </div>
-
             {/* Main Section Heading: How we evaluate your device. */}
             <h2
               id="device-evaluation-heading"
@@ -190,22 +179,6 @@ export function DeviceEvaluationSection() {
           {/* RIGHT COLUMN: 2x2 Grid of Four Evaluation Panels (~52%)                   */}
           {/* ========================================================================= */}
           <div className="w-full lg:w-[52%] flex flex-col justify-start flex-1">
-            {/* Top Directory Bar */}
-            <div className="flex items-center justify-between w-full mb-4 sm:mb-5">
-              <div className="flex items-center gap-2.5">
-                <span
-                  className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                  aria-hidden="true"
-                />
-                <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                  KEY FACTORS WE CONSIDER
-                </span>
-              </div>
-
-              <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#EBF3FB] text-[#2D92E2] text-[11px] font-bold tracking-tight select-none font-sans">
-                04 MAIN FACTORS
-              </span>
-            </div>
 
             {/* 2x2 Panels Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">

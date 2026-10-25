@@ -213,16 +213,6 @@ export function DeviceDetailsStep({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center mb-8 sm:mb-12">
         {/* Left Column */}
         <div className="lg:col-span-7 flex flex-col justify-center">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-            <span
-              className="w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-              DEVICE DETAILS
-            </span>
-          </div>
 
           {/* Main Display Headline */}
           <h1
@@ -273,7 +263,7 @@ export function DeviceDetailsStep({
         {/* Left Column: Device Details Form (67% width) */}
         <div
           id="sell-form-card"
-          className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)] scroll-mt-20 md:scroll-mt-24"
+          className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)] scroll-mt-[105px] md:scroll-mt-[110px]"
         >
           {/* Form Header */}
           <div className="mb-7 pb-4 border-b border-[#EDF3F9]">
@@ -347,7 +337,8 @@ export function DeviceDetailsStep({
 
               {/* Continue to Condition Button */}
               <button
-                type="submit"
+                type="button"
+                onClick={handleValidateAndContinue}
                 className="inline-flex items-center justify-center gap-2 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#172337] hover:bg-[#233550] text-white text-[15px] sm:text-[16px] font-bold tracking-tight shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172337]/40"
               >
                 <span>Continue to Condition</span>

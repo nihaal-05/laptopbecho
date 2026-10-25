@@ -33,7 +33,7 @@ body {
   padding: 0;
   background-color: #F8FAFD;
   color: #172337;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -172,9 +172,22 @@ body {
   .brand-strip-asus { height: 22px !important; }
   .brand-strip-acer { height: 22px !important; }
   .brand-strip-msi { height: 23px !important; }
-  .brand-strip-samsung { height: 19px !important; }
+  .brand-strip-samsung { height: 18px !important; }
   .brand-strip-microsoft { height: 24px !important; }
   .brand-strip-lg { height: 30px !important; }
+}
+
+@media (min-width: 1024px) {
+  .brand-strip-apple { height: 36px !important; }
+  .brand-strip-dell { height: 38px !important; }
+  .brand-strip-hp { height: 38px !important; }
+  .brand-strip-lenovo { height: 27px !important; }
+  .brand-strip-asus { height: 26px !important; }
+  .brand-strip-acer { height: 26px !important; }
+  .brand-strip-msi { height: 26px !important; }
+  .brand-strip-samsung { height: 22px !important; }
+  .brand-strip-microsoft { height: 27px !important; }
+  .brand-strip-lg { height: 34px !important; }
 }
 
 /* Main Manufacturer Card Grid Logos */

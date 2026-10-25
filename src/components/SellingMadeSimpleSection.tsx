@@ -1,13 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "./Icons";
-
-interface SellingMadeSimpleSectionProps {
-  onStartSelling?: (stepId?: string) => void;
-}
 
 interface StepItem {
   number: string;
@@ -19,9 +15,7 @@ interface StepItem {
   height: number;
 }
 
-export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSectionProps) {
-  const [activeStep, setActiveStep] = useState<number | null>(null);
-
+export function SellingMadeSimpleSection() {
   const steps: StepItem[] = [
     {
       number: "01",
@@ -74,14 +68,6 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-14 sm:mb-18 md:mb-20">
           {/* Left Column: Eyebrow & Display Heading */}
           <div className="lg:col-span-7 flex flex-col justify-end">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-              <span className="w-7 sm:w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block" />
-              <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-                HOW IT WORKS
-              </span>
-            </div>
-
             {/* Heading */}
             <h2 className="text-[40px] sm:text-[52px] md:text-[62px] lg:text-[66px] font-[900] tracking-[-0.04em] leading-[1.04]">
               <span className="block text-[#172337]">Selling made</span>
@@ -99,9 +85,9 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
         </div>
 
         {/* ============================================================== */}
-        {/* 2. FOUR-STEP CONNECTED TIMELINE (Desktop & Tablet)            */}
+        {/* 2. FOUR-STEP CONNECTED TIMELINE (Desktop & Tablet - STATIC)  */}
         {/* ============================================================== */}
-        <div className="hidden md:block relative mb-14 sm:mb-16">
+        <div className="hidden md:block relative mb-14 sm:mb-16 select-text">
           {/* Connecting Horizontal Line across the 4 steps */}
           <div
             className="absolute top-[39px] left-[12.5%] right-[12.5%] h-[1.5px] bg-[#BFDCF4]/80 -z-0"
@@ -109,32 +95,19 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
           />
 
           <div className="grid grid-cols-4 gap-4 lg:gap-6 relative z-10">
-            {steps.map((step, idx) => (
+            {steps.map((step) => (
               <div
                 key={step.number}
-                onMouseEnter={() => setActiveStep(idx)}
-                onMouseLeave={() => setActiveStep(null)}
-                className="group flex flex-col items-center text-center cursor-pointer transition-all duration-200"
-                onClick={() => onStartSelling?.(step.number)}
+                className="flex flex-col items-center text-center cursor-default select-text"
               >
                 {/* Step Number Above Marker */}
-                <span
-                  className={`text-[14px] lg:text-[15px] font-bold tracking-tight mb-2.5 transition-colors duration-200 ${
-                    activeStep === idx ? "text-[#172337]" : "text-[#42A0E7]"
-                  }`}
-                >
+                <span className="text-[14px] lg:text-[15px] font-bold tracking-tight mb-2.5 text-[#42A0E7]">
                   {step.number}
                 </span>
 
                 {/* Circular Timeline Marker Node */}
                 <div className="relative flex items-center justify-center mb-6">
-                  <div
-                    className={`w-3.5 h-3.5 rounded-full bg-[#42A0E7] ring-4 transition-all duration-300 ${
-                      activeStep === idx
-                        ? "ring-[#BCE0F8] scale-125 bg-[#172337]"
-                        : "ring-[#E3EDF7] group-hover:ring-[#BCE0F8]"
-                    }`}
-                  />
+                  <div className="w-3.5 h-3.5 rounded-full bg-[#42A0E7] ring-4 ring-[#E3EDF7]" />
                 </div>
 
                 {/* Carefully composed product/process illustration */}
@@ -144,13 +117,13 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
                     alt={step.imageAlt}
                     width={step.width}
                     height={step.height}
-                    className="max-h-[145px] w-auto object-contain transform group-hover:scale-105 transition-transform duration-300 drop-shadow-xs"
+                    className="max-h-[145px] w-auto object-contain drop-shadow-xs pointer-events-none select-none"
                     unoptimized
                   />
                 </div>
 
                 {/* Bold Step Title */}
-                <h3 className="text-[17px] lg:text-[18px] font-[800] text-[#172337] tracking-tight mb-1.5 group-hover:text-[#42A0E7] transition-colors duration-200">
+                <h3 className="text-[17px] lg:text-[18px] font-[800] text-[#172337] tracking-tight mb-1.5">
                   {step.title}
                 </h3>
 
@@ -164,9 +137,9 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
         </div>
 
         {/* ============================================================== */}
-        {/* 3. MOBILE VERTICAL TIMELINE (< 768px)                         */}
+        {/* 3. MOBILE VERTICAL TIMELINE (< 768px - STATIC)                */}
         {/* ============================================================== */}
-        <div className="block md:hidden relative pl-6 mb-12">
+        <div className="block md:hidden relative pl-6 mb-12 select-text">
           {/* Vertical Connecting Line */}
           <div
             className="absolute top-4 bottom-10 left-[11px] w-[1.5px] bg-[#BFDCF4]"
@@ -177,12 +150,11 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
             {steps.map((step) => (
               <div
                 key={step.number}
-                onClick={() => onStartSelling?.(step.number)}
-                className="relative pl-7 flex flex-col cursor-pointer group"
+                className="relative pl-7 flex flex-col cursor-default select-text"
               >
                 {/* Marker Node along the vertical line */}
                 <div className="absolute -left-[18px] top-1 flex items-center justify-center">
-                  <div className="w-3.5 h-3.5 rounded-full bg-[#42A0E7] ring-4 ring-[#E3EDF7] group-hover:ring-[#BCE0F8] group-hover:bg-[#172337] transition-all" />
+                  <div className="w-3.5 h-3.5 rounded-full bg-[#42A0E7] ring-4 ring-[#E3EDF7]" />
                 </div>
 
                 {/* Step number badge */}
@@ -191,7 +163,7 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
                 </span>
 
                 {/* Title */}
-                <h3 className="text-[18px] font-[800] text-[#172337] tracking-tight mb-1 group-hover:text-[#42A0E7] transition-colors">
+                <h3 className="text-[18px] font-[800] text-[#172337] tracking-tight mb-1">
                   {step.title}
                 </h3>
 
@@ -207,7 +179,7 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
                     alt={step.imageAlt}
                     width={step.width}
                     height={step.height}
-                    className="max-h-[110px] w-auto object-contain"
+                    className="max-h-[110px] w-auto object-contain pointer-events-none select-none"
                     unoptimized
                   />
                 </div>

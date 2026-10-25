@@ -63,16 +63,6 @@ export function FinalCTASection({ onOpenQuote }: FinalCTASectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Eyebrow, Main Headline, Paragraph, Actions */}
           <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-center">
-            {/* Eyebrow with Sky Blue horizontal line */}
-            <div className="inline-flex items-center gap-3 mb-5 sm:mb-6">
-              <span
-                className="w-7 sm:w-8 h-[2.5px] bg-[#42A0E7] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[12px] sm:text-[13px] font-bold tracking-[0.2em] text-[#172337] uppercase select-none">
-                YOUR NEXT MOVE
-              </span>
-            </div>
 
             {/* Main Headline */}
             <h2 className="text-[40px] sm:text-[54px] md:text-[64px] lg:text-[70px] xl:text-[78px] font-[900] tracking-[-0.04em] leading-[1.02] text-[#172337] mb-5 sm:mb-6">

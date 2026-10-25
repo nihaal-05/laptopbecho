@@ -151,18 +151,6 @@ export function EnquiryHandoffVisual() {
           aria-hidden="true"
         />
 
-        {/* Panel Eyebrow */}
-        <div className="relative z-10 flex items-center mb-4 sm:mb-5">
-          <div className="flex items-center gap-2">
-            <span
-              className="w-2 h-2 rounded-full bg-[#2D92E2] inline-block shrink-0 animate-pulse"
-              aria-hidden="true"
-            />
-            <span className="text-[11px] sm:text-[11.5px] font-bold tracking-[0.16em] text-[#A0CBEB] uppercase font-sans">
-              THE ENQUIRY HANDOFF
-            </span>
-          </div>
-        </div>
 
         {/* Panel Heading */}
         <h3 className="relative z-10 text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight mb-2 leading-tight">
@@ -303,26 +291,15 @@ export function EnquiryReviewTimeline() {
                     !isLast ? "pb-8 sm:pb-10" : "pb-2"
                   }`}
                 >
-                  {/* Stage Eyebrow */}
-                  <span className="block text-[11px] font-bold tracking-[0.14em] text-[#2D92E2] uppercase font-sans mb-1">
-                    {stage.stageLabel}
-                  </span>
-
                   {/* Stage Heading */}
                   <h3 className="text-[19px] sm:text-[21px] md:text-[22px] font-extrabold text-[#172337] tracking-tight mb-2 group-hover:text-[#2D92E2] transition-colors duration-200">
                     {stage.title}
                   </h3>
 
                   {/* Stage Description */}
-                  <p className="text-[#55657B] text-[14px] sm:text-[15px] leading-relaxed mb-3 font-normal max-w-[560px]">
+                  <p className="text-[#55657B] text-[14px] sm:text-[15px] leading-relaxed font-normal max-w-[560px]">
                     {stage.description}
                   </p>
-
-                  {/* Supporting Detail Highlight Pill */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F6F9FC] border border-[#E3EDF7] text-[#475569] text-[11.5px] sm:text-[12px] font-medium tracking-tight">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2D92E2] shrink-0" />
-                    <span>{stage.highlightDetail}</span>
-                  </div>
 
                   {/* Subtle Horizontal Separator between stages */}
                   {!isLast && (
@@ -413,17 +390,6 @@ export function AfterSubmissionSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-12 sm:mb-16 lg:mb-20">
           {/* Headline & Eyebrow on the left */}
           <div className="flex flex-col text-left max-w-[820px]">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                AFTER SUBMISSION
-              </span>
-            </div>
-
             {/* Headline */}
             <h2
               id="after-submission-heading"

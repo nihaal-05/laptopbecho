@@ -189,17 +189,6 @@ export function TheBechoWayHero() {
           {/* LEFT COLUMN: Editorial Hero Content (~45%)                                */}
           {/* ========================================================================= */}
           <div className="w-full lg:w-[45%] flex flex-col justify-start text-left shrink-0">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                HOW WE OPERATE
-              </span>
-            </div>
-
             {/* Main H1 Heading: A simple way to sell your tech. */}
             <h1
               id="the-becho-way-heading"
@@ -237,12 +226,12 @@ export function TheBechoWayHero() {
               <button
                 type="button"
                 onClick={handleScrollToProcess}
-                className="group relative inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-white hover:bg-[#F6F9FC] border border-[#A0CBEB] hover:border-[#2D92E2] text-[#172337] text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight shadow-xs hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#2D92E2]/20 cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-[10px] whitespace-nowrap h-12 px-6 sm:px-7 rounded-full bg-white hover:bg-[#F6F9FC] border border-[#A0CBEB] hover:border-[#2D92E2] text-[#172337] text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight shadow-xs hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#2D92E2]/20 cursor-pointer"
               >
                 <span>See How It Works</span>
-                <div className="w-5 h-5 rounded-full bg-[#2D92E2] flex items-center justify-center text-white shrink-0 group-hover:scale-105 transition-transform">
-                  <Play className="w-2.5 h-2.5 fill-current ml-0.5" aria-hidden="true" />
-                </div>
+                <span className="inline-flex items-center justify-center shrink-0 w-6 h-6 rounded-full bg-[#2D92E2] text-white group-hover:scale-105 transition-transform">
+                  <Play className="w-[10px] h-[10px] fill-current" aria-hidden="true" />
+                </span>
               </button>
             </div>
 
@@ -313,18 +302,6 @@ export function TheBechoWayHero() {
 
             {/* Dedicated Clean Process Visual Container */}
             <div className="w-full bg-gradient-to-b from-[#F2F8FD]/90 via-[#F7FAFD]/70 to-white border border-[#DCE9F6] rounded-2xl sm:rounded-3xl p-5 sm:p-7 md:p-8 shadow-[0_12px_36px_-12px_rgba(23,35,55,0.06)] relative">
-              {/* Card Header Row */}
-              <div className="flex items-center justify-between pb-4 mb-4 sm:mb-6 border-b border-[#E3EDF7]/80">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#2D92E2] inline-block" />
-                  <span className="text-[11px] sm:text-[11.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                    4-Stage Selling Process
-                  </span>
-                </div>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EBF3FB] border border-[#2D92E2]/20 text-[#2D92E2] text-[11px] font-semibold tracking-tight">
-                  Simple &amp; Clear
-                </span>
-              </div>
 
               {/* Desktop & Tablet Curved Arc Visualization (>=640px) */}
               <div className="hidden sm:block relative w-full pt-1 pb-3">

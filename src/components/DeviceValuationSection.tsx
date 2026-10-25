@@ -76,14 +76,6 @@ export function DeviceValuationSection({ onOpenQuote }: DeviceValuationSectionPr
           {/* LEFT & CENTER: Heading, Copy, 3x2 Card Grid, and CTA           */}
           {/* ============================================================== */}
           <div className="lg:col-span-8 flex flex-col justify-center z-10">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-              <span className="w-7 sm:w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block" />
-              <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-                WHAT DETERMINES THE VALUE
-              </span>
-            </div>
-
             {/* Main Headline */}
             <h2 className="text-[38px] sm:text-[48px] md:text-[56px] lg:text-[60px] xl:text-[64px] font-[900] tracking-[-0.04em] leading-[1.06] mb-4 sm:mb-5">
               <span className="block text-[#172337]">Get a fair price</span>

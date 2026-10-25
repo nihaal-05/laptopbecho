@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  MapPin,
-  ShieldCheck,
   LaptopIcon,
   FileTextIcon,
   UsersIcon,
@@ -26,20 +24,9 @@ export function WhatWeBuyFinalCTASection() {
         {/* ========================================================================= */}
         <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 sm:gap-12 lg:gap-10 xl:gap-14 mb-12 sm:mb-16 lg:mb-20">
           {/* ========================================================================= */}
-          {/* LEFT COLUMN: Eyebrow + Heading + Description + CTAs + Supporting Info     */}
+          {/* LEFT COLUMN: Heading + Description + CTAs                                */}
           {/* ========================================================================= */}
           <div className="w-full lg:w-[48%] flex flex-col justify-start text-left shrink-0">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                START YOUR ENQUIRY
-              </span>
-            </div>
-
             {/* Main Section Heading: Ready to sell your device? */}
             <h2
               id="final-cta-heading"
@@ -62,7 +49,7 @@ export function WhatWeBuyFinalCTASection() {
             </p>
 
             {/* Action Buttons: Primary (Get My Quote) & Secondary (Contact Our Team) */}
-            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-7 sm:mb-9 lg:mb-10">
+            <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
               <Link
                 href="/sell"
                 className="group relative inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full bg-[#172337] hover:bg-[#233550] text-[#F6F9FC] text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#172337]/30 cursor-pointer"
@@ -84,32 +71,6 @@ export function WhatWeBuyFinalCTASection() {
                   aria-hidden="true"
                 />
               </Link>
-            </div>
-
-            {/* Supporting Information Beneath CTAs: Two Compact Verified Highlights */}
-            <div className="flex items-center gap-4 sm:gap-6 pt-1 text-left">
-              {/* Highlight 01: Hyderabad-Wide Enquiries */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#EBF3FB] flex items-center justify-center shrink-0">
-                  <MapPin className="w-3.5 h-3.5 text-[#172337]" aria-hidden="true" />
-                </div>
-                <span className="text-[11px] sm:text-[11.5px] font-bold tracking-[0.08em] text-[#172337] uppercase font-sans">
-                  HYDERABAD-WIDE ENQUIRIES
-                </span>
-              </div>
-
-              {/* Thin Vertical Separator */}
-              <div className="h-5 w-[1px] bg-[#E3EDF7]" aria-hidden="true" />
-
-              {/* Highlight 02: Device-Specific Evaluation */}
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#EBF3FB] flex items-center justify-center shrink-0">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#172337]" aria-hidden="true" />
-                </div>
-                <span className="text-[11px] sm:text-[11.5px] font-bold tracking-[0.08em] text-[#172337] uppercase font-sans">
-                  DEVICE-SPECIFIC EVALUATION
-                </span>
-              </div>
             </div>
           </div>
 

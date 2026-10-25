@@ -316,22 +316,13 @@ export function DeviceSummaryPanel({
         value: `+91 ${contact.phoneNumber}`,
       });
     }
-    if (contact.email) {
-      contactItems.push({
-        iconType: "email",
-        label: "Email",
-        value: contact.email,
-      });
-    }
-    if (contact.preferredContactMethod) {
+    if (contact.contactPreference || contact.preferredContactMethod) {
       const pMethod =
-        contact.preferredContactMethod === "phone"
-          ? "Phone Call"
-          : contact.preferredContactMethod === "whatsapp"
+        contact.contactPreference === "whatsapp" || contact.preferredContactMethod === "whatsapp"
           ? "WhatsApp"
-          : "Email";
+          : "Phone Call";
       contactItems.push({
-        iconType: "user",
+        iconType: "phone",
         label: "Preferred Method",
         value: pMethod,
       });

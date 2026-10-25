@@ -23,15 +23,6 @@ export function BrandFAQ({ brand }: { brand: BrandConfig }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Column: Heading & Help Reference */}
           <div className="lg:col-span-5 flex flex-col items-start text-left lg:sticky lg:top-24">
-            <div className="flex items-center gap-2.5 mb-3">
-              <span
-                className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-xs font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                QUESTIONS &amp; ANSWERS
-              </span>
-            </div>
 
             <h2
               id="faq-heading"

@@ -76,11 +76,6 @@ export function HomepageFAQSection({
           {/* LEFT COLUMN: Eyebrow, H2 Headline, Copy, Help Link          */}
           {/* ------------------------------------------------------------ */}
           <div className="lg:col-span-5 flex flex-col justify-start">
-            {/* Eyebrow */}
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.16em] text-[#5A687D] uppercase font-sans mb-3 sm:mb-4">
-              07 / FREQUENTLY ASKED QUESTIONS
-            </span>
-
             {/* Main Headline */}
             <h2 className="text-[38px] sm:text-[48px] md:text-[54px] lg:text-[58px] font-[900] tracking-[-0.04em] leading-[1.06] mb-4 sm:mb-5">
               <span className="block text-[#172337]">Questions?</span>

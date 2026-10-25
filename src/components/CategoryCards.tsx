@@ -16,7 +16,7 @@ export function CategoryCards({ onSelectCategory }: CategoryCardsProps) {
       title: "Laptops",
       subtitle: "All Major Brands",
       image: "/images/cat-laptop.png",
-      href: "/what-we-buy/laptops",
+      href: "/sell?device=laptop",
       imgWidth: 64,
       imgHeight: 46,
     },
@@ -25,7 +25,7 @@ export function CategoryCards({ onSelectCategory }: CategoryCardsProps) {
       title: "Desktops",
       subtitle: "Work | Gaming",
       image: "/images/cat-desktop.png",
-      href: "/what-we-buy/desktops",
+      href: "/sell?device=desktop",
       imgWidth: 44,
       imgHeight: 48,
     },
@@ -34,7 +34,7 @@ export function CategoryCards({ onSelectCategory }: CategoryCardsProps) {
       title: "RAM",
       subtitle: "DDR3 / DDR4 / DDR5",
       image: "/images/cat-ram.png",
-      href: "/what-we-buy/ram",
+      href: "/sell?device=ram",
       imgWidth: 54,
       imgHeight: 44,
     },
@@ -43,7 +43,7 @@ export function CategoryCards({ onSelectCategory }: CategoryCardsProps) {
       title: "SSD",
       subtitle: "SATA / NVMe",
       image: "/images/cat-ssd.png",
-      href: "/what-we-buy/ssd",
+      href: "/sell?device=ssd",
       imgWidth: 52,
       imgHeight: 44,
     },
@@ -52,7 +52,7 @@ export function CategoryCards({ onSelectCategory }: CategoryCardsProps) {
       title: "HDD",
       subtitle: "All Capacities",
       image: "/images/cat-hdd.png",
-      href: "/what-we-buy/hdd",
+      href: "/sell?device=hdd",
       imgWidth: 48,
       imgHeight: 46,
     },
@@ -66,12 +66,6 @@ export function CategoryCards({ onSelectCategory }: CategoryCardsProps) {
             <Link
               key={cat.id}
               href={cat.href}
-              onClick={(e) => {
-                if (onSelectCategory) {
-                  e.preventDefault();
-                  onSelectCategory(cat.id);
-                }
-              }}
               className="group relative flex items-center justify-between px-3.5 py-3 rounded-2xl bg-[#EEF5FB]/75 hover:bg-white border border-[#DFEBF6] hover:border-[#BFDBFE] hover:shadow-[0_4px_20px_-4px_rgba(23,35,55,0.08)] transition-all duration-200 cursor-pointer overflow-hidden"
             >
               {/* Left: Device Thumbnail */}

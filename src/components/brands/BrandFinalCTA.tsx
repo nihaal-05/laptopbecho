@@ -22,13 +22,6 @@ export function BrandFinalCTA({ brand }: { brand: BrandConfig }) {
           />
 
           <div className="relative z-10 max-w-[820px] mx-auto flex flex-col items-center">
-            {/* Monospace Eyebrow */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6 backdrop-blur-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A0CBEB]" />
-              <span className="text-[11px] font-mono font-bold text-[#A0CBEB] tracking-widest uppercase">
-                REQUEST YOUR {brand.displayName.toUpperCase()} OFFER
-              </span>
-            </div>
 
             {/* Manufacturer-Specific Headline */}
             <h2

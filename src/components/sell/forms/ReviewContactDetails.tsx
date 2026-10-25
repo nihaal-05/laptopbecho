@@ -12,14 +12,10 @@ export function ReviewContactDetails({
   contact,
   onEdit,
 }: ReviewContactDetailsProps) {
-  // Format preferred contact method display label
+  // Format preferred contact method display label: WhatsApp or Phone Call
   const methodLabel =
-    contact.preferredContactMethod === "phone"
-      ? "Phone Call"
-      : contact.preferredContactMethod === "whatsapp"
+    contact.contactPreference === "whatsapp" || contact.preferredContactMethod === "whatsapp"
       ? "WhatsApp"
-      : contact.preferredContactMethod === "email"
-      ? "Email"
       : "Phone Call";
 
   // Hyderabad area display
@@ -72,10 +68,10 @@ export function ReviewContactDetails({
         </button>
       </div>
 
-      {/* Content Body */}
-      <div className="pt-5 sm:pt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-xs sm:text-[13px]">
+      {/* Content Body: Customer Name, Phone Number, Preferred Contact, Hyderabad Area, Additional Details */}
+      <div className="pt-5 sm:pt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-xs sm:text-[13px]">
         {/* Column 1 */}
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <div className="flex justify-between items-baseline gap-2">
             <span className="text-[#64748B] font-medium">Full Name</span>
             <span className="font-bold text-[#172337] text-right">{contact.fullName || "-"}</span>
@@ -87,19 +83,13 @@ export function ReviewContactDetails({
             </span>
           </div>
           <div className="flex justify-between items-baseline gap-2">
-            <span className="text-[#64748B] font-medium">Email Address</span>
-            <span className="font-bold text-[#172337] text-right max-w-[60%] truncate">
-              {contact.email || "-"}
-            </span>
-          </div>
-          <div className="flex justify-between items-baseline gap-2">
             <span className="text-[#64748B] font-medium">Preferred Contact</span>
-            <span className="font-bold text-[#172337] text-right">{methodLabel}</span>
+            <span className="font-bold text-[#1880E6] text-right">{methodLabel}</span>
           </div>
         </div>
 
         {/* Column 2 */}
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <div className="flex justify-between items-baseline gap-2">
             <span className="text-[#64748B] font-medium">Hyderabad Area</span>
             <span className="font-bold text-[#172337] text-right">{areaDisplay}</span>

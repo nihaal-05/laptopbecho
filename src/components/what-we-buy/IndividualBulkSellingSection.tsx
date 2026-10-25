@@ -127,16 +127,6 @@ export function IndividualBulkSellingSection() {
           {/* LEFT COLUMN: Editorial copy + Actions + Device Group Photography         */}
           {/* ========================================================================= */}
           <div className="w-full lg:w-[47%] xl:w-[48%] flex flex-col justify-start text-left shrink-0">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                INDIVIDUAL & BULK ENQUIRIES
-              </span>
-            </div>
 
             {/* Main Section Heading: Individual & bulk selling made simple. */}
             <h2
@@ -218,12 +208,6 @@ export function IndividualBulkSellingSection() {
                   className="group flex flex-col justify-between p-5 sm:p-6 bg-white border border-[#E3EDF7] hover:border-[#2D92E2]/50 hover:bg-[#F8FAFD]/70 active:bg-[#F1F6FB] transition-all duration-200 rounded-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#2D92E2]/20 shadow-2xs hover:shadow-xs hover:-translate-y-0.5 min-h-[355px] sm:min-h-[375px]"
                   aria-label={category.actionAriaLabel}
                 >
-                  {/* Top Bar: Number Badge Only */}
-                  <div className="flex items-center justify-start w-full mb-3">
-                    <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#EBF3FB] text-[#2D92E2] text-[11px] sm:text-[11.5px] font-bold tracking-tight select-none font-sans">
-                      {category.id}
-                    </span>
-                  </div>
 
                   {/* Title & Description */}
                   <div className="flex flex-col text-left mb-2">

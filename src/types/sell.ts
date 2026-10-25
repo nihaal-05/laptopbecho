@@ -76,12 +76,13 @@ export const initialConditionDraft: DeviceConditionDraft = {
   photos: [],
 };
 
-export type PreferredContactMethod = "phone" | "whatsapp" | "email";
+export type PreferredContactMethod = "whatsapp" | "call" | "phone" | "email";
 
 export interface ContactDraft {
   fullName: string;
   phoneNumber: string;
-  email: string;
+  email?: string;
+  contactPreference?: "whatsapp" | "call";
   preferredContactMethod: PreferredContactMethod;
   serviceArea: string;
   customServiceArea: string;
@@ -93,7 +94,8 @@ export const initialContactDraft: ContactDraft = {
   fullName: "",
   phoneNumber: "",
   email: "",
-  preferredContactMethod: "phone",
+  contactPreference: "whatsapp",
+  preferredContactMethod: "whatsapp",
   serviceArea: "",
   customServiceArea: "",
   additionalAddressDetails: "",

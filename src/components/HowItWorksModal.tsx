@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Link from "next/link";
 import { X, LaptopIcon, MapPin, Banknote } from "./Icons";
 
 interface HowItWorksModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onOpenQuote?: () => void;
 }
 
-export function HowItWorksModal({ isOpen, onClose, onOpenQuote }: HowItWorksModalProps) {
+export function HowItWorksModal({ isOpen, onClose }: HowItWorksModalProps) {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -99,16 +99,13 @@ export function HowItWorksModal({ isOpen, onClose, onOpenQuote }: HowItWorksModa
         </div>
 
         <div className="flex items-center justify-end pt-3 border-t border-[#EDF2F7]">
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onOpenQuote?.();
-            }}
-            className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-[13px] font-bold shadow-sm hover:shadow transition-all"
+          <Link
+            href="/sell"
+            onClick={onClose}
+            className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-[13px] font-bold shadow-sm hover:shadow transition-all text-center"
           >
             Get My Quote Now
-          </button>
+          </Link>
         </div>
       </div>
     </div>

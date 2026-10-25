@@ -20,10 +20,7 @@ export default function PrivacyPage() {
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-[#E2EDF7] shadow-xs">
           <div className="mb-8 pb-6 border-b border-[#E2EDF7]">
-            <span className="text-[12px] font-bold text-[#42A0E7] uppercase tracking-wider">
-              Legal Information
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172337] tracking-tight mt-1 mb-3">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#172337] tracking-tight mb-3">
               Privacy Policy
             </h1>
             <p className="text-[#5A687D] text-sm">

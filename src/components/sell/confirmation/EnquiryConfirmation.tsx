@@ -146,7 +146,7 @@ export function EnquiryConfirmation({ initialReceipt }: EnquiryConfirmationProps
         </div>
 
         {/* 5. Main Confirmation Actions */}
-        <ConfirmationActions />
+        <ConfirmationActions receipt={receipt} />
 
         {/* 6. Process Timeline: "What happens next?" */}
         <NextStepsTimeline />

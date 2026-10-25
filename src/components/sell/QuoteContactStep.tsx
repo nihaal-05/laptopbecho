@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "@/components/Icons";
@@ -55,7 +55,6 @@ export function QuoteContactStep({
   onContinueToReview,
 }: QuoteContactStepProps) {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const emailInputRef = useRef<HTMLInputElement>(null);
 
   const currentCategory =
     DEVICE_CATEGORIES.find((d) => d.id === deviceType) || DEVICE_CATEGORIES[0];
@@ -91,26 +90,12 @@ export function QuoteContactStep({
     }
   };
 
-  // Email handler
-  const handleEmailChange = (val: string) => {
-    onUpdateContact({
-      ...contact,
-      email: val,
-    });
-    if (errors.email) {
-      setErrors((prev) => {
-        const next = { ...prev };
-        delete next.email;
-        return next;
-      });
-    }
-  };
-
-  // Preferred contact method handler
-  const handleContactMethodChange = (method: PreferredContactMethod) => {
+  // Preferred contact method handler (WhatsApp or Phone Call)
+  const handleContactMethodChange = (method: "whatsapp" | "call") => {
     onUpdateContact({
       ...contact,
       preferredContactMethod: method,
+      contactPreference: method,
     });
   };
 
@@ -119,7 +104,6 @@ export function QuoteContactStep({
     onUpdateContact({
       ...contact,
       serviceArea: area,
-      // If moving away from Other, clear custom area
       customServiceArea: area === "Other Hyderabad Area" ? contact.customServiceArea : "",
     });
     if (errors.serviceArea) {
@@ -162,15 +146,6 @@ export function QuoteContactStep({
     });
   };
 
-  // Notice when Email is selected without an email entered
-  const handleRequireEmailNotice = () => {
-    setErrors((prev) => ({
-      ...prev,
-      email: "Please enter your email address to select email contact preference",
-    }));
-    emailInputRef.current?.focus();
-  };
-
   // Validate form on submit
   const handleValidateAndContinue = () => {
     const newErrors: Record<string, string> = {};
@@ -191,17 +166,7 @@ export function QuoteContactStep({
       newErrors.phoneNumber = "Please enter a valid Indian mobile number starting with 6, 7, 8 or 9";
     }
 
-    // 3. Email validation (only if provided)
-    if (contact.email.trim()) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(contact.email.trim())) {
-        newErrors.email = "Please enter a valid email address";
-      }
-    } else if (contact.preferredContactMethod === "email") {
-      newErrors.email = "Email is required when Preferred Contact Method is Email";
-    }
-
-    // 4. Service area validation
+    // 3. Service area validation
     if (!contact.serviceArea) {
       newErrors.serviceArea = "Please select your Hyderabad pickup area";
     } else if (contact.serviceArea === "Other Hyderabad Area" && !contact.customServiceArea.trim()) {
@@ -238,16 +203,6 @@ export function QuoteContactStep({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center mb-8 sm:mb-12">
         {/* Left Column */}
         <div className="lg:col-span-7 flex flex-col justify-center">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
-            <span
-              className="w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-              CONTACT & LOCALITY
-            </span>
-          </div>
 
           {/* Main Display Headline */}
           <h1
@@ -315,21 +270,6 @@ export function QuoteContactStep({
               </svg>
             </div>
 
-            {/* Side Watermark */}
-            <div
-              className="absolute right-0 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2 pointer-events-none select-none pr-1"
-              aria-hidden="true"
-            >
-              <span className="text-[9px] font-black tracking-[0.25em] text-[#A0CBEB]/50 uppercase">
-                SELL
-              </span>
-              <span className="text-[9px] font-black tracking-[0.25em] text-[#A0CBEB]/50 uppercase">
-                REUSE
-              </span>
-              <span className="text-[9px] font-black tracking-[0.25em] text-[#A0CBEB]/50 uppercase">
-                UPGRADE
-              </span>
-            </div>
 
             <Image
               src="/images/sell-step04-hero.png"
@@ -351,7 +291,7 @@ export function QuoteContactStep({
         {/* Left Column: Contact Details Form (~67% width) */}
         <div
           id="sell-form-card"
-          className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)] scroll-mt-20 md:scroll-mt-24"
+          className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-[#DFEBF6] shadow-[0_12px_40px_-10px_rgba(23,35,55,0.06)] scroll-mt-[105px] md:scroll-mt-[110px]"
         >
           <form
             onSubmit={(e) => {
@@ -443,48 +383,12 @@ export function QuoteContactStep({
                 </div>
               </div>
 
-              {/* Row 2: Email Address & Preferred Contact Method */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
-                {/* Email Address (Optional) */}
-                <div>
-                  <label
-                    htmlFor="email-address"
-                    className="block text-xs sm:text-[13px] font-bold text-[#172337] mb-1.5 tracking-tight"
-                  >
-                    Email Address <span className="text-[#8CA0B4] font-normal">(Optional)</span>
-                  </label>
-                  <input
-                    ref={emailInputRef}
-                    id="email-address"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    value={contact.email}
-                    onChange={(e) => handleEmailChange(e.target.value)}
-                    placeholder="Enter your email address"
-                    maxLength={80}
-                    className={`w-full px-3.5 sm:px-4 py-3 rounded-xl border bg-white text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none ${
-                      errors.email
-                        ? "border-[#E53E3E] ring-2 ring-[#E53E3E]/10"
-                        : "border-[#DFEBF6] focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15 shadow-sm"
-                    }`}
-                  />
-                  {errors.email && (
-                    <p className="text-[11.5px] font-semibold text-[#E53E3E] mt-1.5">
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-
-                {/* Preferred Contact Method */}
-                <div>
-                  <PreferredContactMethodSelector
-                    value={contact.preferredContactMethod}
-                    onChange={handleContactMethodChange}
-                    hasEmail={contact.email.trim().length > 0}
-                    onRequireEmailNotice={handleRequireEmailNotice}
-                  />
-                </div>
+              {/* Row 2: Preferred Contact Method (WhatsApp or Phone Call) */}
+              <div className="pt-1">
+                <PreferredContactMethodSelector
+                  value={contact.contactPreference || (contact.preferredContactMethod === "call" || contact.preferredContactMethod === "phone" ? "call" : "whatsapp")}
+                  onChange={handleContactMethodChange}
+                />
               </div>
 
               {/* Row 3: Pickup Location (Hyderabad) & Additional Address Details */}
@@ -585,7 +489,8 @@ export function QuoteContactStep({
 
               {/* Continue to Review Button */}
               <button
-                type="submit"
+                type="button"
+                onClick={handleValidateAndContinue}
                 className="inline-flex items-center justify-center gap-2 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#172337] hover:bg-[#233550] text-white text-[15px] sm:text-[16px] font-bold tracking-tight shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172337]/40"
               >
                 <span>Continue to Review</span>

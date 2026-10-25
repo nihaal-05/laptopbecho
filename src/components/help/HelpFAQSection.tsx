@@ -52,15 +52,6 @@ export function HelpFAQSection({
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-14">
         {/* Section Header */}
         <div className="flex flex-col items-start text-left mb-10 sm:mb-12 lg:mb-14 max-w-[850px]">
-          <div className="flex items-center gap-2.5 mb-3">
-            <span
-              className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-              COMMON QUESTIONS
-            </span>
-          </div>
 
           <h2
             id="faq-section-heading"
@@ -169,10 +160,8 @@ export function HelpFAQSection({
           <div className="lg:col-span-8 flex flex-col gap-3.5 w-full">
             {/* Active Category Header (when not searching) */}
             {!isSearching && activeCategoryObj && (
+
               <div className="mb-2 text-left">
-                <span className="text-[11px] font-bold tracking-wider uppercase text-[#2D92E2] block mb-1">
-                  Active Category
-                </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-[#172337] tracking-tight">
                   {activeCategoryObj.name}
                 </h3>

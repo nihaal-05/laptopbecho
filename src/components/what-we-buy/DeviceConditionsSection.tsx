@@ -112,16 +112,6 @@ export function DeviceConditionsSection() {
           {/* LEFT COLUMN: Editorial copy + Multi-device condition photography */}
           {/* ========================================================================= */}
           <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-start text-left">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                DEVICE CONDITIONS
-              </span>
-            </div>
 
             {/* Main Section Heading: Device conditions we consider. */}
             <h2
@@ -192,12 +182,8 @@ export function DeviceConditionsSection() {
                   className="group flex flex-col justify-between p-5 sm:p-6 bg-white border border-[#E3EDF7] hover:border-[#058EFE]/40 hover:bg-[#F8FAFD]/70 active:bg-[#F1F6FB] transition-all duration-200 rounded-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#058EFE]/20 shadow-2xs hover:shadow-xs min-h-[260px] sm:min-h-[275px]"
                   aria-label={`${category.title} - ${category.description}`}
                 >
-                  {/* Top Bar: Number Pill + Circular Arrow */}
-                  <div className="flex items-center justify-between w-full mb-3">
-                    <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-[#EBF3FB] text-[#058EFE] text-[11px] sm:text-[11.5px] font-bold tracking-tight select-none font-sans">
-                      {category.id}
-                    </span>
-
+                  {/* Top Bar: Circular Arrow */}
+                  <div className="flex items-center justify-end w-full mb-3">
                     <div className="w-8 h-8 rounded-full border border-[#058EFE]/40 group-hover:border-[#058EFE] group-hover:bg-[#058EFE] flex items-center justify-center text-[#058EFE] group-hover:text-white transition-all duration-200 shadow-2xs">
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
                     </div>

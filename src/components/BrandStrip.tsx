@@ -8,50 +8,46 @@ import { MANUFACTURER_DIRECTORY } from "@/data/brandsData";
 export function BrandStrip() {
   return (
     <section
-      className="w-full relative z-10 pt-5 pb-8 sm:pb-12"
+      className="w-full relative z-10 my-4 sm:my-6 bg-white border-y border-[#E3EDF7] shadow-[0_1px_3px_rgba(23,35,55,0.02)]"
       aria-label="Supported Laptop and Desktop Brands"
     >
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12">
-        {/* Responsive Brand Strip Container */}
-        <div className="w-full flex items-center justify-start lg:justify-between gap-3 sm:gap-4 md:gap-5 lg:gap-5.5 xl:gap-6 overflow-x-auto py-3 no-scrollbar scroll-smooth">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+        {/* Full-width unified horizontal brand strip */}
+        <div className="w-full flex items-center justify-start lg:justify-between gap-6 sm:gap-7 md:gap-8 lg:gap-0 overflow-x-auto no-scrollbar scroll-smooth py-4 sm:py-5 lg:py-6">
           {MANUFACTURER_DIRECTORY.map((brand) => (
             <Link
               key={brand.id}
               href={brand.route}
               title={`Sell your ${brand.name} laptop in Hyderabad`}
               aria-label={`Sell your ${brand.name} laptop in Hyderabad`}
-              className="flex-shrink-0 min-h-[44px] px-1 sm:px-1.5 flex items-center justify-center transition-all duration-200 hover:opacity-80 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#42A0E7] focus-visible:ring-offset-2 rounded-lg group cursor-pointer"
+              className="flex-shrink-0 flex items-center justify-center min-h-[44px] px-1 sm:px-1.5 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#42A0E7] focus-visible:ring-offset-2 rounded-md motion-reduce:transition-none motion-reduce:hover:translate-y-0 group cursor-pointer"
             >
-              <Image
-                src={brand.logo}
-                alt={`${brand.name} logo`}
-                width={brand.width}
-                height={brand.height}
-                style={{
-                  height: `${brand.stripHeight}px`,
-                  width: "auto",
-                  maxWidth: "none",
-                  objectFit: "contain",
-                }}
-                className={`${brand.stripLogoClass} object-contain pointer-events-none select-none transition-opacity duration-200`}
-                unoptimized
-                priority
-              />
+              <div className="h-10 flex items-center justify-center">
+                <Image
+                  src={brand.logo}
+                  alt={`${brand.name} logo`}
+                  width={brand.width}
+                  height={brand.height}
+                  className={`${brand.stripLogoClass} object-contain pointer-events-none select-none transition-opacity duration-200`}
+                  unoptimized
+                  priority
+                />
+              </div>
             </Link>
           ))}
 
-          {/* Thin Vertical Divider */}
+          {/* Subtle Vertical Separator */}
           <div
-            className="h-6 sm:h-7 w-[1.5px] bg-[#CFDCE8] flex-shrink-0 mx-0.5 sm:mx-1"
+            className="h-6 sm:h-7 w-px bg-[#E3EDF7] flex-shrink-0 mx-2 lg:mx-3"
             aria-hidden="true"
           />
 
           {/* And More (Static informational text label only - strictly non-clickable) */}
-          <div className="flex-shrink-0 flex items-center min-h-[44px] px-1 select-none">
-            <span
-              className="text-[13px] sm:text-[14px] font-semibold text-[#55657B] tracking-tight whitespace-nowrap cursor-default"
-              aria-label="And More brands considered"
-            >
+          <div
+            className="flex-shrink-0 flex items-center justify-center min-h-[44px] px-1 select-none cursor-default"
+            aria-hidden="true"
+          >
+            <span className="text-[13px] sm:text-[14px] font-semibold text-[#55657B] tracking-tight whitespace-nowrap">
               And More
             </span>
           </div>
@@ -62,3 +58,4 @@ export function BrandStrip() {
 }
 
 export default BrandStrip;
+

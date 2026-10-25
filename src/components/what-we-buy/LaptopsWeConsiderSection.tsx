@@ -78,17 +78,6 @@ export function LaptopsWeConsiderSection() {
           {/* LEFT COLUMN: ~46% on desktop */}
           {/* ========================================================================= */}
           <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-start text-left">
-            {/* Section Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-6 h-[2px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                LAPTOPS WE BUY
-              </span>
-            </div>
-
             {/* Main Section Heading: Laptops we consider. */}
             <h2
               id="laptops-we-consider-heading"
@@ -124,16 +113,6 @@ export function LaptopsWeConsiderSection() {
               </Link>
             </div>
 
-            {/* Supporting Microcopy */}
-            <div className="flex items-center gap-2.5 mb-8 sm:mb-10 lg:mb-12">
-              <span
-                className="w-5 h-[1.5px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[10.5px] sm:text-[11.5px] font-bold tracking-[0.12em] text-[#55657B] uppercase font-sans">
-                EVERY DEVICE REVIEWED INDIVIDUALLY
-              </span>
-            </div>
 
             {/* Left-Side Realistic Laptop Composition */}
             <div className="relative w-full max-w-[485px] group">
@@ -162,22 +141,10 @@ export function LaptopsWeConsiderSection() {
           {/* ========================================================================= */}
           <div className="lg:col-span-7 xl:col-span-7 flex flex-col justify-start">
             {/* Directory Header */}
-            <div className="flex items-center justify-between pb-4 sm:pb-5 border-b border-[#E3EDF7]">
-              {/* Left Title */}
-              <div className="flex items-center gap-2.5">
-                <span
-                  className="w-6 h-[2px] bg-[#058EFE] rounded-full inline-block shrink-0"
-                  aria-hidden="true"
-                />
-                <h3 className="text-[12px] sm:text-[13px] md:text-[13.5px] font-bold tracking-[0.12em] text-[#172337] uppercase font-sans">
-                  THE LAPTOP DIRECTORY
-                </h3>
-              </div>
-
-              {/* Right Count Badge */}
-              <span className="inline-flex items-center justify-center px-3 py-1 rounded-full bg-[#E3EDF7] text-[#058EFE] text-[11px] sm:text-[11.5px] font-bold tracking-wide uppercase font-sans">
-                06 CATEGORIES
-              </span>
+            <div className="pb-4 sm:pb-5 border-b border-[#E3EDF7]">
+              <h3 className="text-[14px] sm:text-[15px] font-bold text-[#172337] tracking-tight">
+                The Laptop Directory
+              </h3>
             </div>
 
             {/* Stacked Directory Rows */}

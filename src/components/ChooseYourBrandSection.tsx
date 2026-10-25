@@ -14,14 +14,12 @@ export type BrandDirectoryItem = ManufacturerItem;
 export const DEFAULT_BRANDS = MANUFACTURER_DIRECTORY;
 
 interface ChooseYourBrandSectionProps {
-  onOpenQuote?: () => void;
   brands?: ManufacturerItem[];
   // Kept for type compatibility if passed from older consumers, but navigation is handled directly by Link
   onSelectBrand?: (brandId: string) => void;
 }
 
 export function ChooseYourBrandSection({
-  onOpenQuote,
   brands = MANUFACTURER_DIRECTORY,
 }: ChooseYourBrandSectionProps) {
   return (
@@ -35,17 +33,6 @@ export function ChooseYourBrandSection({
         {/* SECTION HEADER: Eyebrow, Display H2, Supporting Copy           */}
         {/* ============================================================== */}
         <div className="max-w-3xl mb-10 sm:mb-12 lg:mb-14">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-2.5 mb-3.5 sm:mb-4">
-            <span
-              className="w-7 sm:w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block"
-              aria-hidden="true"
-            />
-            <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.16em] text-[#172337]/90 uppercase font-sans">
-              CHOOSE YOUR BRAND
-            </span>
-          </div>
-
           {/* Main Headline */}
           <h2 className="text-[38px] sm:text-[50px] md:text-[58px] lg:text-[64px] font-[900] tracking-[-0.04em] leading-[1.05] mb-4 sm:mb-5">
             <span className="block text-[#172337]">Find your laptop brand</span>
@@ -134,14 +121,13 @@ export function ChooseYourBrandSection({
         {/* BOTTOM CONVERSION AREA: Centered Primary CTA & Support Note    */}
         {/* ============================================================== */}
         <div className="flex flex-col items-center justify-center text-center">
-          <button
-            type="button"
-            onClick={onOpenQuote}
+          <Link
+            href="/sell"
             className="group inline-flex items-center justify-center gap-2 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#172337] text-white text-[15px] sm:text-[16px] font-bold hover:bg-[#1E2E48] transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172337] mb-3.5 sm:mb-4 cursor-pointer"
           >
             <span>Get My Quote</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          </Link>
 
           <p className="text-[13px] sm:text-[13.5px] text-[#64748B] font-medium">
             Can&apos;t find your brand?{" "}

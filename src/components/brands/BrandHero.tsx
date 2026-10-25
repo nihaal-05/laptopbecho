@@ -49,16 +49,6 @@ export function BrandHero({ brand }: { brand: BrandConfig }) {
           {/* LEFT COLUMN: Editorial Copy & CTAs (~52%)                  */}
           {/* ========================================================= */}
           <div className="w-full lg:w-[52%] flex flex-col justify-start text-left shrink-0">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
-              <span
-                className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                {brand.eyebrow}
-              </span>
-            </div>
 
             {/* Main H1 Headline */}
             <h1
