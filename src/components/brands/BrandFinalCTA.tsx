@@ -26,7 +26,7 @@ export function BrandFinalCTA({ brand }: { brand: BrandConfig }) {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6 backdrop-blur-xs">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A0CBEB]" />
               <span className="text-[11px] font-mono font-bold text-[#A0CBEB] tracking-widest uppercase">
-                07 / GET YOUR {brand.displayName.toUpperCase()} QUOTE
+                REQUEST YOUR {brand.displayName.toUpperCase()} OFFER
               </span>
             </div>
 

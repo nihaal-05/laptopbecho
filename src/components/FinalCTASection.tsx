@@ -53,7 +53,7 @@ export function FinalCTASection({ onOpenQuote }: FinalCTASectionProps) {
   return (
     <section
       id="final-cta"
-      aria-label="Section 08 - Your Next Move"
+      aria-label="Get My Quote - Laptop Becho"
       className="w-full bg-white relative pt-16 sm:pt-20 md:pt-24 pb-14 sm:pb-18 overflow-hidden select-text"
     >
       <div className="max-w-[1480px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
@@ -70,7 +70,7 @@ export function FinalCTASection({ onOpenQuote }: FinalCTASectionProps) {
                 aria-hidden="true"
               />
               <span className="text-[12px] sm:text-[13px] font-bold tracking-[0.2em] text-[#172337] uppercase select-none">
-                08 / YOUR NEXT MOVE
+                YOUR NEXT MOVE
               </span>
             </div>
 
@@ -141,18 +141,6 @@ export function FinalCTASection({ onOpenQuote }: FinalCTASectionProps) {
                   priority
                   unoptimized
                 />
-              </div>
-
-              {/* Right Vertical Tagline (SELL / REUSE / UPGRADE) */}
-              <div
-                className="hidden xl:flex absolute -right-2 top-1/2 -translate-y-1/2 items-center gap-3 pl-4 border-l border-[#DCE7F2] select-none"
-                aria-hidden="true"
-              >
-                <div className="flex flex-col space-y-2.5 text-[10.5px] tracking-[0.24em] font-bold text-[#8FA3B7] uppercase leading-none">
-                  <span>SELL</span>
-                  <span>REUSE</span>
-                  <span>UPGRADE</span>
-                </div>
               </div>
             </div>
           </div>

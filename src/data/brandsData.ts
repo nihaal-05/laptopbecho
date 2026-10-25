@@ -1742,3 +1742,151 @@ export function getBrandConfig(key: string): BrandConfig {
   }
   return config;
 }
+
+export interface ManufacturerItem {
+  id: string;
+  name: string;
+  sublabel: string;
+  route: string;
+  logo: string;
+  width: number;
+  height: number;
+  cardHeight: number;
+  stripHeight: number;
+  cardLogoClass: string;
+  stripLogoClass: string;
+}
+
+export const MANUFACTURER_DIRECTORY: ManufacturerItem[] = [
+  {
+    id: "apple",
+    name: "Apple",
+    sublabel: "MacBook & more",
+    route: "/what-we-buy/macbooks",
+    logo: "/brands/apple.svg",
+    width: 814,
+    height: 1000,
+    cardHeight: 40,
+    stripHeight: 32,
+    cardLogoClass: "brand-card-apple",
+    stripLogoClass: "brand-strip-apple",
+  },
+  {
+    id: "dell",
+    name: "Dell",
+    sublabel: "Laptops & Desktops",
+    route: "/what-we-buy/dell-laptops",
+    logo: "/brands/dell.svg",
+    width: 300,
+    height: 300,
+    cardHeight: 40,
+    stripHeight: 34,
+    cardLogoClass: "brand-card-dell",
+    stripLogoClass: "brand-strip-dell",
+  },
+  {
+    id: "hp",
+    name: "HP",
+    sublabel: "Laptops & Desktops",
+    route: "/what-we-buy/hp-laptops",
+    logo: "/brands/hp.svg",
+    width: 100,
+    height: 100,
+    cardHeight: 40,
+    stripHeight: 34,
+    cardLogoClass: "brand-card-hp",
+    stripLogoClass: "brand-strip-hp",
+  },
+  {
+    id: "lenovo",
+    name: "Lenovo",
+    sublabel: "ThinkPad & more",
+    route: "/what-we-buy/lenovo-laptops",
+    logo: "/brands/lenovo.svg",
+    width: 500,
+    height: 105,
+    cardHeight: 25,
+    stripHeight: 23,
+    cardLogoClass: "brand-card-lenovo",
+    stripLogoClass: "brand-strip-lenovo",
+  },
+  {
+    id: "asus",
+    name: "ASUS",
+    sublabel: "Laptops & Gaming",
+    route: "/what-we-buy/asus-laptops",
+    logo: "/brands/asus.svg",
+    width: 501,
+    height: 107,
+    cardHeight: 24,
+    stripHeight: 22,
+    cardLogoClass: "brand-card-asus",
+    stripLogoClass: "brand-strip-asus",
+  },
+  {
+    id: "acer",
+    name: "Acer",
+    sublabel: "Laptops & Desktops",
+    route: "/what-we-buy/acer-laptops",
+    logo: "/brands/acer.svg",
+    width: 4151,
+    height: 1000,
+    cardHeight: 24,
+    stripHeight: 22,
+    cardLogoClass: "brand-card-acer",
+    stripLogoClass: "brand-strip-acer",
+  },
+  {
+    id: "msi",
+    name: "MSI",
+    sublabel: "Gaming Laptops",
+    route: "/what-we-buy/msi-laptops",
+    logo: "/brands/msi.svg",
+    width: 473,
+    height: 119,
+    cardHeight: 25,
+    stripHeight: 23,
+    cardLogoClass: "brand-card-msi",
+    stripLogoClass: "brand-strip-msi",
+  },
+  {
+    id: "samsung",
+    name: "Samsung",
+    sublabel: "Laptops & Notebooks",
+    route: "/what-we-buy/samsung-laptops",
+    logo: "/brands/samsung.svg",
+    width: 7051,
+    height: 1080,
+    cardHeight: 18,
+    stripHeight: 18,
+    cardLogoClass: "brand-card-samsung",
+    stripLogoClass: "brand-strip-samsung",
+  },
+  {
+    id: "microsoft",
+    name: "Microsoft",
+    sublabel: "Surface & Laptops",
+    route: "/what-we-buy/microsoft-surface",
+    logo: "/brands/microsoft.svg",
+    width: 338,
+    height: 72,
+    cardHeight: 24,
+    stripHeight: 23,
+    cardLogoClass: "brand-card-microsoft",
+    stripLogoClass: "brand-strip-microsoft",
+  },
+  {
+    id: "lg",
+    name: "LG",
+    sublabel: "Laptops & more",
+    route: "/what-we-buy/lg-laptops",
+    logo: "/brands/lg.svg",
+    width: 600,
+    height: 275,
+    cardHeight: 34,
+    stripHeight: 30,
+    cardLogoClass: "brand-card-lg",
+    stripLogoClass: "brand-strip-lg",
+  },
+];
+

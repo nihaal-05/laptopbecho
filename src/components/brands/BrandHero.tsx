@@ -49,12 +49,12 @@ export function BrandHero({ brand }: { brand: BrandConfig }) {
           {/* LEFT COLUMN: Editorial Copy & CTAs (~52%)                  */}
           {/* ========================================================= */}
           <div className="w-full lg:w-[52%] flex flex-col justify-start text-left shrink-0">
-            {/* Eyebrow with Brand Logo Indicator */}
-            <div className="flex items-center gap-2 mb-3 sm:mb-4 lg:mb-5">
-              <span className="font-mono text-xs font-bold text-[#2D92E2] tracking-wider uppercase">
-                01
-              </span>
-              <span className="text-[#A0CBEB]" aria-hidden="true">/</span>
+            {/* Eyebrow */}
+            <div className="flex items-center gap-2.5 mb-3 sm:mb-4 lg:mb-5">
+              <span
+                className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
+                aria-hidden="true"
+              />
               <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
                 {brand.eyebrow}
               </span>
@@ -108,7 +108,7 @@ export function BrandHero({ brand }: { brand: BrandConfig }) {
             <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-[#E3EDF7]/70 text-[12px] sm:text-[12.5px] text-[#475569] font-medium">
               <div className="flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#2D92E2] shrink-0" />
-                <span>Verified Valuation</span>
+                <span>Device-Specific Review</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-[#2D92E2] shrink-0" />

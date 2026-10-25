@@ -94,7 +94,7 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
   return (
     <footer
       id="footer"
-      aria-label="Section 09 - Laptop Becho Footer & Directory"
+      aria-label="Laptop Becho Footer & Directory"
       className="w-full bg-white border-t border-[#E3EDF7] relative z-20 text-[#172337]"
     >
       <div className="max-w-[1480px] mx-auto px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-16 sm:pt-20 pb-8">

@@ -12,30 +12,22 @@ interface HeroProps {
 
 export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
   return (
-    <section className="w-full relative overflow-hidden pt-4 sm:pt-6 md:pt-8 lg:pt-6 pb-6 sm:pb-8 lg:pb-8 min-h-[500px] lg:min-h-[560px] xl:min-h-[600px] flex flex-col justify-center bg-gradient-to-b from-[#E7F2FA] via-[#F0F6FC] to-[#F8FAFD]">
+    <section className="w-full relative overflow-hidden pt-4 sm:pt-6 md:pt-8 lg:pt-6 pb-6 sm:pb-8 lg:pb-8 min-h-[500px] lg:min-h-[580px] xl:min-h-[620px] 2xl:min-h-[660px] flex flex-col justify-center bg-gradient-to-b from-[#E7F2FA] via-[#F0F6FC] to-[#F8FAFD]">
       {/* ============================================================== */}
-      {/* LAYER 01: Full-Height Dedicated Desktop Hardware Layer (~55-60%)*/}
+      {/* LAYER 01: Dedicated Desktop Hardware Visual Layer (~55-58%)     */}
       {/* ============================================================== */}
       <div
-        className="hidden lg:block absolute right-0 top-0 bottom-0 w-[58vw] max-w-[940px] pointer-events-none select-none overflow-hidden z-0"
+        className="hidden lg:flex absolute right-0 top-0 bottom-0 w-[58vw] max-w-[880px] xl:w-[62vw] xl:max-w-[980px] 2xl:max-w-[1100px] items-center justify-end pointer-events-none select-none z-0 pr-4 sm:pr-6 md:pr-8 lg:pr-8 xl:pr-10 2xl:pr-14"
         aria-hidden="true"
-        style={{
-          maskImage:
-            "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 10%, black 34%, black 95%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 10%, black 34%, black 95%, transparent 100%)",
-        }}
       >
-        <div
-          className="absolute right-2 xl:right-6 top-0 bottom-0 w-[136%] h-full"
-        >
+        <div className="relative w-full aspect-[615/278] flex items-center justify-end -translate-y-2 xl:-translate-y-3.5">
           <Image
-            src="/images/hero-bg-seamless.png"
+            src="/images/hero-hardware-composition.png"
             alt="Laptop Becho - Sell Used Laptops, Desktops, RAM, SSD, and HDD in Hyderabad"
             fill
             priority
             quality={100}
-            sizes="(max-width: 1440px) 60vw, 940px"
+            sizes="(max-width: 1280px) 58vw, (max-width: 1536px) 62vw, 1020px"
             className="object-contain object-right"
             unoptimized
           />
@@ -68,14 +60,9 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
             </h1>
 
             {/* Supporting Paragraph */}
-            <div className="max-w-[460px] mb-6 sm:mb-8 text-[#55657B] text-[14px] sm:text-[15px] md:text-[15.5px] lg:text-[16px] leading-[1.58] font-normal">
-              <p>
-                Your old laptop, desktop or parts still have value. Tell us about your device and get an offer based on its condition.
-              </p>
-              <p className="mt-1 font-medium text-[#415167]">
-                Simple, clear and straightforward.
-              </p>
-            </div>
+            <p className="max-w-[460px] mb-6 sm:mb-8 text-[#55657B] text-[14px] sm:text-[15px] md:text-[15.5px] lg:text-[16px] leading-[1.58] font-normal">
+              Your old laptop, desktop or parts still have value. Tell us about your device and get an offer based on its condition.
+            </p>
 
             {/* CTA Action Row */}
             <div className="flex items-center flex-wrap gap-4 sm:gap-6">
@@ -105,35 +92,18 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
           </div>
 
           {/* Mobile & Tablet Product Area (< 1024px) */}
-          <div className="lg:hidden relative w-full mt-6 sm:mt-8 max-w-[640px] mx-auto overflow-hidden pointer-events-none select-none">
-            <div
-              className="relative w-full aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center overflow-hidden"
-              style={{
-                maskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 6%, black 18%, black 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 6%, black 16%, black 86%, transparent 100%)",
-                WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.2) 6%, black 18%, black 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 6%, black 16%, black 86%, transparent 100%)",
-                maskComposite: "intersect",
-                WebkitMaskComposite: "source-in",
-              }}
-            >
-              <div
-                className="relative w-[150%] h-[150%] flex items-center justify-center"
-                style={{
-                  transform: "translate(-15%, 0%)",
-                }}
-              >
-                <Image
-                  src="/images/hero-bg-seamless.png"
-                  alt="Laptop Becho - Sell Used Laptops, Desktops, RAM, SSD, and HDD in Hyderabad"
-                  fill
-                  priority
-                  quality={100}
-                  sizes="(max-width: 1024px) 100vw, 640px"
-                  className="object-contain object-center"
-                  unoptimized
-                />
-              </div>
+          <div className="lg:hidden relative w-full mt-6 sm:mt-8 max-w-[560px] sm:max-w-[620px] mx-auto pointer-events-none select-none px-2">
+            <div className="relative w-full aspect-[615/278] flex items-center justify-center">
+              <Image
+                src="/images/hero-hardware-composition.png"
+                alt="Laptop Becho - Sell Used Laptops, Desktops, RAM, SSD, and HDD in Hyderabad"
+                fill
+                priority
+                quality={100}
+                sizes="(max-width: 640px) 96vw, (max-width: 1024px) 640px, 640px"
+                className="object-contain object-center"
+                unoptimized
+              />
             </div>
           </div>
         </div>

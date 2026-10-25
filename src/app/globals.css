@@ -53,11 +53,22 @@ body {
   background: #94A3B8;
 }
 
+/* ============================================================== */
+/* MOTION DESIGN SYSTEM (Phase 07 Tokens)                         */
+/* ============================================================== */
+:root {
+  --motion-micro: 180ms;
+  --motion-btn: 220ms;
+  --motion-card: 260ms;
+  --motion-reveal: 650ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Subtle reveal animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -66,35 +77,56 @@ body {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) forwards;
 }
 
 .animate-fade-in-delay-1 {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.1s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-2 {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.2s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-3 {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.3s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-4 {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.4s forwards;
   opacity: 0;
 }
 
 .animate-fade-in-delay-5 {
-  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  animation: fadeIn var(--motion-reveal) var(--motion-ease) 0.5s forwards;
   opacity: 0;
 }
 
+/* Interactive Motion Utility Classes */
+.btn-motion {
+  transition: all var(--motion-btn) var(--motion-ease);
+}
+
+.card-motion {
+  transition: transform var(--motion-card) var(--motion-ease),
+              box-shadow var(--motion-card) var(--motion-ease),
+              border-color var(--motion-card) var(--motion-ease),
+              background-color var(--motion-card) var(--motion-ease);
+}
+
+/* Accessibility: Strict Reduced-Motion compliance */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   .animate-fade-in,
   .animate-fade-in-delay-1,
   .animate-fade-in-delay-2,
@@ -115,3 +147,58 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ============================================================== */
+/* MANUFACTURER LOGO OPTICAL SIZING                               */
+/* ============================================================== */
+
+/* Horizontal Brand Strip Logos */
+.brand-strip-apple { height: 28px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-dell { height: 30px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-hp { height: 30px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-lenovo { height: 21px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-asus { height: 20px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-acer { height: 20px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-msi { height: 20px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-samsung { height: 16px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-microsoft { height: 21px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-strip-lg { height: 27px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+
+@media (min-width: 640px) {
+  .brand-strip-apple { height: 32px !important; }
+  .brand-strip-dell { height: 34px !important; }
+  .brand-strip-hp { height: 34px !important; }
+  .brand-strip-lenovo { height: 24px !important; }
+  .brand-strip-asus { height: 22px !important; }
+  .brand-strip-acer { height: 22px !important; }
+  .brand-strip-msi { height: 23px !important; }
+  .brand-strip-samsung { height: 19px !important; }
+  .brand-strip-microsoft { height: 24px !important; }
+  .brand-strip-lg { height: 30px !important; }
+}
+
+/* Main Manufacturer Card Grid Logos */
+.brand-card-apple { height: 36px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-dell { height: 36px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-hp { height: 36px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-lenovo { height: 22px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-asus { height: 21px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-acer { height: 21px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-msi { height: 22px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-samsung { height: 16px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-microsoft { height: 22px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+.brand-card-lg { height: 30px !important; width: auto !important; max-width: 100% !important; object-fit: contain !important; }
+
+@media (min-width: 640px) {
+  .brand-card-apple { height: 40px !important; }
+  .brand-card-dell { height: 40px !important; }
+  .brand-card-hp { height: 40px !important; }
+  .brand-card-lenovo { height: 25px !important; }
+  .brand-card-asus { height: 24px !important; }
+  .brand-card-acer { height: 24px !important; }
+  .brand-card-msi { height: 25px !important; }
+  .brand-card-samsung { height: 18px !important; }
+  .brand-card-microsoft { height: 25px !important; }
+  .brand-card-lg { height: 34px !important; }
+}
+

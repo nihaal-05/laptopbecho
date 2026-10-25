@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { X, Sparkles, MapPin, Banknote, ShieldCheck } from "./Icons";
+import { X, LaptopIcon, MapPin, Banknote } from "./Icons";
 
 interface HowItWorksModalProps {
   isOpen: boolean;
@@ -33,7 +33,7 @@ export function HowItWorksModal({ isOpen, onClose, onOpenQuote }: HowItWorksModa
       step: "01",
       title: "Tell Us What You Have",
       description: "Select your laptop, desktop, RAM, SSD, or HDD and let us know its brand and running condition.",
-      icon: Sparkles,
+      icon: LaptopIcon,
     },
     {
       step: "02",
@@ -43,8 +43,8 @@ export function HowItWorksModal({ isOpen, onClose, onOpenQuote }: HowItWorksModa
     },
     {
       step: "03",
-      title: "Doorstep Pickup & Spot Payment",
-      description: "Our verified executive visits your home or office in Hyderabad, tests the device, and transfers payment on the spot.",
+      title: "Inspection & Direct Payment",
+      description: "Our team coordinates device inspection across Hyderabad and completes direct payment upon physical verification.",
       icon: MapPin,
     },
   ];
@@ -69,7 +69,7 @@ export function HowItWorksModal({ isOpen, onClose, onOpenQuote }: HowItWorksModa
             How Laptop Becho Works
           </h2>
           <p className="text-sm text-[#55657B] mt-1">
-            Simple, transparent, and built for Hyderabad residents.
+            A clear 4-step process for selling your device in Hyderabad.
           </p>
         </div>
 
@@ -98,19 +98,14 @@ export function HowItWorksModal({ isOpen, onClose, onOpenQuote }: HowItWorksModa
           })}
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-[#EDF2F7]">
-          <div className="flex items-center gap-1.5 text-xs text-[#64748B]">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>100% Data Safe & Verified</span>
-          </div>
-
+        <div className="flex items-center justify-end pt-3 border-t border-[#EDF2F7]">
           <button
             type="button"
             onClick={() => {
               onClose();
               onOpenQuote?.();
             }}
-            className="px-6 py-2.5 rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-xs font-semibold shadow transition"
+            className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-[13px] font-bold shadow-sm hover:shadow transition-all"
           >
             Get My Quote Now
           </button>

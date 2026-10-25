@@ -180,7 +180,7 @@ export function DeviceDetailsStep({
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       requestAnimationFrame(() => {
-        const firstInvalid = document.querySelector('[aria-invalid="true"], input:invalid, .border-[#E63946]');
+        const firstInvalid = document.querySelector('[aria-invalid="true"], input:invalid');
         if (firstInvalid) {
           firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
           if (firstInvalid instanceof HTMLElement && typeof firstInvalid.focus === "function") {
@@ -220,7 +220,7 @@ export function DeviceDetailsStep({
               aria-hidden="true"
             />
             <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-              SELL YOURS / STEP 02 OF 05
+              DEVICE DETAILS
             </span>
           </div>
 

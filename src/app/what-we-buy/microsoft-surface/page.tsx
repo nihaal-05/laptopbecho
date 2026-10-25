@@ -9,12 +9,12 @@ export const metadata: Metadata = {
   title: brand.seoTitle,
   description: brand.seoDesc,
   alternates: {
-    canonical: `https://laptopbecho.in${brand.canonical}`,
+    canonical: brand.canonical,
   },
   openGraph: {
     title: brand.seoTitle,
     description: brand.seoDesc,
-    url: `https://laptopbecho.in${brand.canonical}`,
+    url: brand.canonical,
     siteName: "Laptop Becho",
     type: "website",
   },

@@ -9,29 +9,54 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Laptop Becho | Sell Your Used Laptop in Hyderabad - Purana Laptop? Becho Smart",
+  title: "Sell Used Laptop in Hyderabad | Laptop Becho",
   description:
-    "Sell your used laptop, desktop, RAM, SSD, or HDD in Hyderabad. Get an instant quote based on condition with free doorstep pickup and immediate cash payment. Transparent, trustworthy Indian consumer-tech.",
+    "Looking to sell your old laptop, desktop or computer components in Hyderabad? Share your device details with Laptop Becho and request an offer.",
   keywords: [
     "sell used laptop hyderabad",
     "laptop becho",
-    "sell old laptop",
+    "sell old laptop in hyderabad",
+    "used laptop buyers hyderabad",
     "sell desktop hyderabad",
-    "sell computer parts",
-    "sell ram ssd hdd hyderabad",
-    "cash for laptops hyderabad",
+    "sell used ram ssd hdd hyderabad",
+    "old laptop buyers hyderabad",
   ],
   metadataBase: new URL("https://laptopbecho.in"),
   alternates: {
     canonical: "https://laptopbecho.in",
   },
   openGraph: {
-    title: "Laptop Becho | Sell Your Used Laptop in Hyderabad",
-    description: "Purana laptop? Becho smart. Instant quote, doorstep inspection & spot payment in Hyderabad.",
+    title: "Sell Used Laptop in Hyderabad | Laptop Becho",
+    description:
+      "Purana Laptop? Becho Smart. Looking to sell your old laptop, desktop or computer components in Hyderabad? Share your device details with Laptop Becho and request an offer.",
     url: "https://laptopbecho.in",
     siteName: "Laptop Becho",
     locale: "en_IN",
     type: "website",
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Laptop Becho",
+  url: "https://laptopbecho.in",
+  slogan: "Purana Laptop? Becho Smart.",
+  description:
+    "Helping customers across Hyderabad enquire about selling used laptops, desktop computers, RAM, SSD, and HDD.",
+  telephone: "+91-97634-36459",
+  areaServed: {
+    "@type": "City",
+    name: "Hyderabad",
+    addressRegion: "Telangana",
+    addressCountry: "IN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-97634-36459",
+    contactType: "customer service",
+    areaServed: "IN",
+    availableLanguage: ["English", "Hindi", "Telugu"],
   },
 };
 
@@ -42,6 +67,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[#F8FAFD] text-[#172337] antialiased">
         {children}
       </body>

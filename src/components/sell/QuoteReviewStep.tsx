@@ -220,7 +220,7 @@ export function QuoteReviewStep({
               aria-hidden="true"
             />
             <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-              SELL YOURS / STEP 05 OF 05
+              REVIEW & CONFIRM
             </span>
           </div>
 

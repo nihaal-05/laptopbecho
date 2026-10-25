@@ -121,7 +121,7 @@ export function HDDDetailsFields({
       </div>
 
       {/* Contextual Guidance */}
-      <InfoCallout message="Have multiple internal drives from an old desktop? You can sell them together in one doorstep inspection with instant spot payment." />
+      <InfoCallout message="Have multiple internal drives from an old desktop? You can submit them together for a combined evaluation." />
     </div>
   );
 }

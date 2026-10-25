@@ -73,7 +73,6 @@ export default function Home() {
       {/* SECTION 05: Choose Your Laptop Brand                          */}
       {/* ============================================================== */}
       <ChooseYourBrandSection
-        onSelectBrand={() => handleOpenQuote("laptops")}
         onOpenQuote={() => handleOpenQuote("laptops")}
       />
 

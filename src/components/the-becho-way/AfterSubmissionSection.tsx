@@ -94,22 +94,6 @@ function ChipIcon({
   );
 }
 
-function SparkleDotIcon({
-  className = "w-3.5 h-3.5",
-  ...props
-}: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      {...props}
-    >
-      <circle cx="12" cy="12" r="4" />
-    </svg>
-  );
-}
-
 /* ============================================================== */
 /* Type Definitions & Data                                        */
 /* ============================================================== */
@@ -167,8 +151,8 @@ export function EnquiryHandoffVisual() {
           aria-hidden="true"
         />
 
-        {/* Panel Eyebrow & Live Status Indicator */}
-        <div className="relative z-10 flex items-center justify-between mb-4 sm:mb-5">
+        {/* Panel Eyebrow */}
+        <div className="relative z-10 flex items-center mb-4 sm:mb-5">
           <div className="flex items-center gap-2">
             <span
               className="w-2 h-2 rounded-full bg-[#2D92E2] inline-block shrink-0 animate-pulse"
@@ -178,11 +162,6 @@ export function EnquiryHandoffVisual() {
               THE ENQUIRY HANDOFF
             </span>
           </div>
-
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#1D2B42] border border-[#2D4160] text-[#A0CBEB] text-[10.5px] font-semibold tracking-tight">
-            <SparkleDotIcon className="w-2.5 h-2.5 text-[#2D92E2]" />
-            Direct Intake
-          </span>
         </div>
 
         {/* Panel Heading */}
@@ -441,7 +420,7 @@ export function AfterSubmissionSection() {
                 aria-hidden="true"
               />
               <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                THE BECHO WAY / SECTION 03
+                AFTER SUBMISSION
               </span>
             </div>
 

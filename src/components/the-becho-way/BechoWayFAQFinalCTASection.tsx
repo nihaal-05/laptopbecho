@@ -356,17 +356,17 @@ export function BechoWayClosingCTA() {
 
         {/* Right Column: 2x2 Trust Highlights (Cols 9-12) */}
         <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-4.5 text-left lg:border-l lg:border-[#E3EDF7] lg:pl-8">
-          {/* Highlight 1: Simple Process */}
+          {/* Highlight 1: Clear Steps */}
           <div className="flex items-start gap-3">
             <div className="w-8 h-8 rounded-full bg-[#EBF3FB] flex items-center justify-center text-[#2D92E2] shrink-0">
               <FileTextIcon className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
               <span className="text-[12.5px] font-bold text-[#172337] tracking-tight">
-                Simple Process
+                Clear Steps
               </span>
               <span className="text-[11.5px] text-[#55657B]">
-                Easy and transparent
+                Step-by-step guidance
               </span>
             </div>
           </div>
@@ -448,7 +448,7 @@ export function BechoWayFAQFinalCTASection() {
                 aria-hidden="true"
               />
               <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                THE BECHO WAY / SECTION 05
+                COMMON QUESTIONS
               </span>
             </div>
 

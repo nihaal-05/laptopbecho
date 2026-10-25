@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { X, ArrowRight, Sparkles } from "./Icons";
+import { X, ArrowRight } from "./Icons";
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -151,13 +151,6 @@ export function QuoteModal({ isOpen, onClose, initialCategory = "laptop" }: Quot
 
         {/* Modal Header */}
         <div className="mb-6 text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5F1FA] text-[#172337] text-xs font-semibold mb-2.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#2D92E2]" />
-            <span className="font-mono uppercase tracking-wider text-[11px] font-bold">
-              QUICK QUOTE START • HYDERABAD
-            </span>
-          </div>
-
           <h2
             id="quote-modal-heading"
             className="text-2xl sm:text-3xl font-[900] text-[#172337] tracking-tight"

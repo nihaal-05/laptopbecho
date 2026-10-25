@@ -142,23 +142,27 @@ function SellPageContent() {
   const formContainerRef = useRef<HTMLDivElement>(null);
   const isFirstRender = useRef(true);
 
-  // Smoothly scroll the next/previous step form into view after React renders the step
+  // Smoothly scroll the quotation step container into view after step advancement/back
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
 
-    const timer = requestAnimationFrame(() => {
-      const formCard = document.getElementById("sell-form-card");
-      if (formCard) {
-        formCard.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (formContainerRef.current) {
-        formContainerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    const timer = setTimeout(() => {
+      const container = document.getElementById("sell-step-container") || formContainerRef.current;
+      if (container) {
+        const navOffset = 80; // offset for navbar
+        const elementPosition = container.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+        window.scrollTo({
+          top: Math.max(0, offsetPosition),
+          behavior: "smooth",
+        });
       }
-    });
+    }, 60);
 
-    return () => cancelAnimationFrame(timer);
+    return () => clearTimeout(timer);
   }, [currentStep]);
 
   // Transition from Step 01 to Step 02

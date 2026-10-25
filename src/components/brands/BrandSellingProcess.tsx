@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, Laptop, CheckCircle, ShieldCheck } from "@/components/Icons";
+import { ArrowUpRight, ArrowRight, Laptop } from "@/components/Icons";
 import { BrandConfig } from "@/data/brandsData";
 
 export function BrandSellingProcess({ brand }: { brand: BrandConfig }) {
@@ -51,11 +51,11 @@ export function BrandSellingProcess({ brand }: { brand: BrandConfig }) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14 lg:mb-16">
           <div className="flex flex-col items-start text-left max-w-[750px]">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="font-mono text-xs font-bold text-[#2D92E2] tracking-wider uppercase">
-                05
-              </span>
-              <span className="text-[#A0CBEB]" aria-hidden="true">/</span>
+            <div className="flex items-center gap-2.5 mb-3">
+              <span
+                className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
+                aria-hidden="true"
+              />
               <span className="text-xs font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
                 HOW TO SELL
               </span>
@@ -119,16 +119,6 @@ export function BrandSellingProcess({ brand }: { brand: BrandConfig }) {
                   <p className="text-xs sm:text-[13.5px] text-[#55657B] leading-relaxed">
                     {step.desc}
                   </p>
-                </div>
-
-                <div className="mt-6 pt-3.5 border-t border-[#E3EDF7] flex items-center justify-between text-xs text-[#55657B]">
-                  <span className="inline-flex items-center gap-1.5 text-[#2D92E2] font-medium">
-                    <CheckCircle className="w-3.5 h-3.5" />
-                    Verified step
-                  </span>
-                  <span className="font-mono text-[11px] text-[#A0CBEB]">
-                    {step.time}
-                  </span>
                 </div>
               </div>
             ))}

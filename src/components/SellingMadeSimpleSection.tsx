@@ -55,7 +55,7 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
       title: "Complete the sale",
       description: "Agree on the terms, then arrange handover and payment.",
       imageSrc: "/images/step-04-handover.png",
-      imageAlt: "Safe laptop handover and spot payment",
+      imageAlt: "Safe laptop handover and direct verified payment",
       width: 225,
       height: 165,
     },
@@ -78,7 +78,7 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
             <div className="flex items-center gap-2.5 mb-3 sm:mb-4">
               <span className="w-7 sm:w-8 h-[2px] bg-[#42A0E7] rounded-full inline-block" />
               <span className="text-[11.5px] sm:text-[12.5px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-                THE BECHO WAY / 01—04
+                HOW IT WORKS
               </span>
             </div>
 
@@ -227,11 +227,6 @@ export function SellingMadeSimpleSection({ onStartSelling }: SellingMadeSimpleSe
             <span>Start Selling</span>
             <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </Link>
-
-          {/* Understated bottom subline */}
-          <p className="mt-3.5 text-[13px] sm:text-[14px] text-[#64748B] tracking-tight font-medium">
-            A clear process. No unnecessary complications.
-          </p>
         </div>
       </div>
     </section>

@@ -11,7 +11,6 @@ import {
   BarChartIcon,
   SlidersIcon,
   TagIcon,
-  LockIcon,
 } from "./Icons";
 
 interface DeviceValuationSectionProps {
@@ -125,7 +124,7 @@ export function DeviceValuationSection({ onOpenQuote }: DeviceValuationSectionPr
             </div>
 
             {/* Primary CTA Row */}
-            <div className="flex items-center flex-wrap gap-4 sm:gap-6">
+            <div className="flex items-center">
               <Link
                 href="/sell"
                 className="group relative inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 rounded-full bg-[#172337] text-white text-[14.5px] sm:text-[15px] font-semibold tracking-tight shadow-md hover:bg-[#233550] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#172337]/30"
@@ -133,14 +132,6 @@ export function DeviceValuationSection({ onOpenQuote }: DeviceValuationSectionPr
                 <span>Get My Quote</span>
                 <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </Link>
-
-              {/* Supporting Security/Transparency Badge */}
-              <div className="inline-flex items-center gap-2 text-[#55657B] text-[13.5px] font-medium">
-                <div className="w-7 h-7 rounded-full bg-[#EBF4FA] border border-[#D8E8F5] flex items-center justify-center text-[#172337]">
-                  <LockIcon className="w-3.5 h-3.5 text-[#172337]" />
-                </div>
-                <span>Transparent. Fair. No hidden charges.</span>
-              </div>
             </div>
           </div>
 

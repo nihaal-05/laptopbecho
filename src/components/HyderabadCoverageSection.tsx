@@ -183,7 +183,7 @@ export function HyderabadCoverageSection({
           {/* ------------------------------------------------------------ */}
           {/* RIGHT COLUMN: Hyderabad Service Network Connectivity Visual  */}
           {/* ------------------------------------------------------------ */}
-          <div className="lg:col-span-6 flex items-center justify-center lg:pl-4">
+          <div className="lg:col-span-6 flex items-center justify-center w-full lg:pl-2">
             <HyderabadCoverageNetwork />
           </div>
         </div>

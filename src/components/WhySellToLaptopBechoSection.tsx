@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -11,7 +11,6 @@ import {
   UsersIcon,
   MapPin,
   HeadsetIcon,
-  LockIcon,
 } from "@/components/Icons";
 
 export interface BenefitItem {
@@ -30,7 +29,6 @@ export interface TrustItem {
 
 interface WhySellToLaptopBechoSectionProps {
   onOpenQuote?: () => void;
-  privacyNote?: string;
   benefits?: BenefitItem[];
   trustItems?: TrustItem[];
 }
@@ -38,157 +36,63 @@ interface WhySellToLaptopBechoSectionProps {
 const DEFAULT_BENEFITS: BenefitItem[] = [
   {
     id: "transparent-process",
-    title: "Transparent Process",
-    description: "Clear evaluation with no hidden charges.",
+    title: "Clear Evaluation",
+    description: "Quotes calculated from your device's actual specifications and condition.",
     icon: ShieldCheck,
   },
   {
     id: "fair-market-value",
-    title: "Fair Market Value",
-    description: "Based on real market demand and device condition.",
+    title: "Market-Based Value",
+    description: "Pricing aligned with current hardware demand in Hyderabad.",
     icon: RupeeIcon,
   },
   {
-    id: "quick-easy",
-    title: "Quick & Easy",
-    description: "Simple steps, minimal documentation.",
+    id: "straightforward-process",
+    title: "Straightforward Steps",
+    description: "Quick 5-step form with no unnecessary paperwork.",
     icon: ClockIcon,
   },
   {
-    id: "safe-secure",
-    title: "Safe & Secure",
-    description: "Hassle-free handover with secure payment.",
+    id: "doorstep-collection",
+    title: "Doorstep Collection",
+    description: "Direct device pickup and verified payment across Hyderabad.",
     icon: TruckIcon,
   },
 ];
 
 const DEFAULT_TRUST_ITEMS: TrustItem[] = [
   {
-    id: "happy-customers",
-    title: "1000+",
-    subtitle: "Happy Customers",
+    id: "device-coverage",
+    title: "All Major Brands",
+    subtitle: "Laptops, Desktops & Parts",
     icon: UsersIcon,
   },
   {
-    id: "average-rating",
-    title: "4.8★",
-    subtitle: "Average Rating",
+    id: "valuation-transparency",
+    title: "Direct Evaluation",
+    subtitle: "Clear & Fair Assessments",
     icon: ShieldCheck,
   },
   {
     id: "location",
     title: "Hyderabad",
-    subtitle: "Local & Trusted",
+    subtitle: "All Localities Served",
     icon: MapPin,
   },
   {
     id: "support",
     title: "Dedicated Support",
-    subtitle: "Here to Help",
+    subtitle: "Personal Desk Assistance",
     icon: HeadsetIcon,
   },
 ];
 
 export function WhySellToLaptopBechoSection({
   onOpenQuote,
-  privacyNote = "Your data is safe with us.",
   benefits = DEFAULT_BENEFITS,
   trustItems = DEFAULT_TRUST_ITEMS,
 }: WhySellToLaptopBechoSectionProps) {
-  // Trust statistics count-up state
-  const [customerDisplay, setCustomerDisplay] = useState("0");
-  const [ratingDisplay, setRatingDisplay] = useState("0.0★");
   const trustStripRef = useRef<HTMLDivElement>(null);
-  const hasAnimatedRef = useRef(false);
-  const rafIdRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    // Respect user's preference for reduced motion
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReducedMotion) {
-      setCustomerDisplay("1000+");
-      setRatingDisplay("4.8★");
-      hasAnimatedRef.current = true;
-      return;
-    }
-
-    if (hasAnimatedRef.current) return;
-
-    const el = trustStripRef.current;
-    if (!el) return;
-
-    // Cubic ease-out: 1 - Math.pow(1 - progress, 3)
-    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-
-    const startCountAnimation = () => {
-      if (hasAnimatedRef.current) return;
-      hasAnimatedRef.current = true;
-
-      const startTime = performance.now();
-      const customerDuration = 1800; // 1.8 seconds
-      const ratingDuration = 1500;   // 1.5 seconds
-      const totalDuration = Math.max(customerDuration, ratingDuration);
-
-      const step = (now: number) => {
-        const elapsed = now - startTime;
-
-        // Animate Happy Customers: 0 -> 1000+
-        if (elapsed < customerDuration) {
-          const progress = elapsed / customerDuration;
-          const eased = easeOutCubic(progress);
-          const currentCount = Math.round(eased * 1000);
-          setCustomerDisplay(`${currentCount}`);
-        } else {
-          setCustomerDisplay("1000+");
-        }
-
-        // Animate Average Rating: 0.0★ -> 4.8★
-        if (elapsed < ratingDuration) {
-          const progress = elapsed / ratingDuration;
-          const eased = easeOutCubic(progress);
-          const currentRating = (eased * 4.8).toFixed(1);
-          setRatingDisplay(`${currentRating}★`);
-        } else {
-          setRatingDisplay("4.8★");
-        }
-
-        if (elapsed < totalDuration) {
-          rafIdRef.current = requestAnimationFrame(step);
-        } else {
-          setCustomerDisplay("1000+");
-          setRatingDisplay("4.8★");
-        }
-      };
-
-      rafIdRef.current = requestAnimationFrame(step);
-    };
-
-    // Trigger when ~30% of the trust statistics section is visible
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry && entry.isIntersecting) {
-          startCountAnimation();
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.3,
-      }
-    );
-
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current);
-      }
-    };
-  }, []);
   return (
     <section
       id="why-sell-to-laptop-becho"
@@ -223,8 +127,7 @@ export function WhySellToLaptopBechoSection({
 
             {/* Supporting Paragraph */}
             <p className="text-[#55657B] text-[15.5px] sm:text-[16.5px] leading-[1.62] max-w-xl font-normal mb-8 sm:mb-10">
-              We make the entire process simple, transparent and reliable
-              <br className="hidden sm:inline" /> so you get a fair value without any hassle.
+              Share your device specifications and condition to receive a fair evaluation from our Hyderabad technical team.
             </p>
 
             {/* ---------------------------------------------------------- */}
@@ -268,9 +171,9 @@ export function WhySellToLaptopBechoSection({
             </div>
 
             {/* ---------------------------------------------------------- */}
-            {/* PRIMARY CALL-TO-ACTION & PRIVACY NOTE                      */}
+            {/* PRIMARY CALL-TO-ACTION                                     */}
             {/* ---------------------------------------------------------- */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
+            <div className="flex items-center pt-2">
               <button
                 type="button"
                 onClick={onOpenQuote}
@@ -279,11 +182,6 @@ export function WhySellToLaptopBechoSection({
                 <span>Get My Quote</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
-
-              <div className="flex items-center gap-2 text-[13.5px] sm:text-[14px] text-[#55657B] font-medium">
-                <LockIcon className="w-4 h-4 text-[#172337]" />
-                <span>{privacyNote}</span>
-              </div>
             </div>
           </div>
 
@@ -314,15 +212,6 @@ export function WhySellToLaptopBechoSection({
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-0 lg:divide-x lg:divide-[#E2EDF7]">
             {trustItems.map((item) => {
               const IconComp = item.icon;
-              const isCustomerStat = item.id === "happy-customers";
-              const isRatingStat = item.id === "average-rating";
-              const isAnimated = isCustomerStat || isRatingStat;
-
-              const displayValue = isCustomerStat
-                ? customerDisplay
-                : isRatingStat
-                ? ratingDisplay
-                : item.title;
 
               return (
                 <div
@@ -336,13 +225,8 @@ export function WhySellToLaptopBechoSection({
 
                   {/* Stat & Label */}
                   <div className="flex flex-col">
-                    <span className="text-[17px] sm:text-[20px] font-black tracking-tight text-[#172337] leading-none mb-1 tabular-nums inline-block">
-                      <span aria-hidden={isAnimated ? "true" : undefined}>
-                        {displayValue}
-                      </span>
-                      {isAnimated && (
-                        <span className="sr-only">{item.title}</span>
-                      )}
+                    <span className="text-[17px] sm:text-[19px] font-black tracking-tight text-[#172337] leading-none mb-1 inline-block">
+                      {item.title}
                     </span>
                     <span className="text-[12px] sm:text-[13px] text-[#64748B] font-medium leading-tight">
                       {item.subtitle}

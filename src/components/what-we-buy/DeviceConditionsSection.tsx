@@ -119,7 +119,7 @@ export function DeviceConditionsSection() {
                 aria-hidden="true"
               />
               <span className="text-[11.5px] sm:text-[12px] md:text-[12.5px] font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
-                WHAT WE BUY / SECTION 05
+                DEVICE CONDITIONS
               </span>
             </div>
 

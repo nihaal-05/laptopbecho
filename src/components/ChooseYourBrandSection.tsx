@@ -4,149 +4,26 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus } from "@/components/Icons";
+import {
+  MANUFACTURER_DIRECTORY,
+  ManufacturerItem,
+} from "@/data/brandsData";
 
-export interface BrandDirectoryItem {
-  id: string;
-  name: string;
-  sublabel: string;
-  modelsDescription?: string;
-  logoUrl: string;
-  logoWidth: number;
-  logoHeight: number;
-  opticalClass?: string;
-  route: string;
-}
+// Backward-compatible type export
+export type BrandDirectoryItem = ManufacturerItem;
+export const DEFAULT_BRANDS = MANUFACTURER_DIRECTORY;
 
 interface ChooseYourBrandSectionProps {
-  onSelectBrand?: (brandId: string) => void;
   onOpenQuote?: () => void;
-  brands?: BrandDirectoryItem[];
+  brands?: ManufacturerItem[];
+  // Kept for type compatibility if passed from older consumers, but navigation is handled directly by Link
+  onSelectBrand?: (brandId: string) => void;
 }
 
-export const DEFAULT_BRANDS: BrandDirectoryItem[] = [
-  {
-    id: "apple",
-    name: "Apple",
-    sublabel: "MacBook & more",
-    modelsDescription: "MacBook Air, MacBook Pro & Mac mini",
-    logoUrl: "/brands/apple.svg",
-    logoWidth: 814,
-    logoHeight: 1000,
-    opticalClass: "h-[33px] w-auto",
-    route: "/what-we-buy/macbooks",
-  },
-  {
-    id: "dell",
-    name: "Dell",
-    sublabel: "Laptops & Desktops",
-    modelsDescription: "Inspiron, XPS, Latitude & Alienware",
-    logoUrl: "/brands/dell.svg",
-    logoWidth: 300,
-    logoHeight: 300,
-    opticalClass: "h-[35px] w-auto",
-    route: "/what-we-buy/dell-laptops",
-  },
-  {
-    id: "hp",
-    name: "HP",
-    sublabel: "Laptops & Desktops",
-    modelsDescription: "Pavilion, Envy, Spectre, EliteBook & OMEN",
-    logoUrl: "/brands/hp.svg",
-    logoWidth: 100,
-    logoHeight: 100,
-    opticalClass: "h-[35px] w-auto",
-    route: "/what-we-buy/hp-laptops",
-  },
-  {
-    id: "lenovo",
-    name: "Lenovo",
-    sublabel: "ThinkPad & more",
-    modelsDescription: "ThinkPad, IdeaPad, Yoga & Legion",
-    logoUrl: "/brands/lenovo.svg",
-    logoWidth: 500,
-    logoHeight: 105,
-    opticalClass: "h-[20px] w-auto",
-    route: "/what-we-buy/lenovo-laptops",
-  },
-  {
-    id: "asus",
-    name: "ASUS",
-    sublabel: "Laptops & Gaming",
-    modelsDescription: "Zenbook, Vivobook, TUF Gaming & ROG",
-    logoUrl: "/brands/asus.svg",
-    logoWidth: 501,
-    logoHeight: 107,
-    opticalClass: "h-[19px] w-auto",
-    route: "/what-we-buy/asus-laptops",
-  },
-  {
-    id: "acer",
-    name: "Acer",
-    sublabel: "Laptops & Desktops",
-    modelsDescription: "Aspire, Swift, Spin, Predator & Nitro",
-    logoUrl: "/brands/acer.svg",
-    logoWidth: 4151,
-    logoHeight: 1000,
-    opticalClass: "h-[19px] w-auto",
-    route: "/what-we-buy/acer-laptops",
-  },
-  {
-    id: "msi",
-    name: "MSI",
-    sublabel: "Gaming Laptops",
-    modelsDescription: "Modern, Stealth, Raider & Katana Series",
-    logoUrl: "/brands/msi.svg",
-    logoWidth: 473,
-    logoHeight: 118,
-    opticalClass: "h-[21px] w-auto",
-    route: "/what-we-buy/msi-laptops",
-  },
-  {
-    id: "samsung",
-    name: "Samsung",
-    sublabel: "Laptops & Notebooks",
-    modelsDescription: "Galaxy Book, Book Pro & Notebook Series",
-    logoUrl: "/brands/samsung.svg",
-    logoWidth: 7051,
-    logoHeight: 1080,
-    opticalClass: "h-[15px] w-auto",
-    route: "/what-we-buy/samsung-laptops",
-  },
-  {
-    id: "microsoft",
-    name: "Microsoft",
-    sublabel: "Surface & Laptops",
-    modelsDescription: "Surface Pro, Surface Laptop & Surface Studio",
-    logoUrl: "/brands/microsoft.svg",
-    logoWidth: 338,
-    logoHeight: 72,
-    opticalClass: "h-[20px] w-auto",
-    route: "/what-we-buy/microsoft-surface",
-  },
-  {
-    id: "lg",
-    name: "LG",
-    sublabel: "Laptops & more",
-    modelsDescription: "LG gram, Ultra & UltraGear Series",
-    logoUrl: "/brands/lg.svg",
-    logoWidth: 600,
-    logoHeight: 275,
-    opticalClass: "h-[26px] w-auto",
-    route: "/what-we-buy/lg-laptops",
-  },
-];
-
 export function ChooseYourBrandSection({
-  onSelectBrand,
   onOpenQuote,
-  brands = DEFAULT_BRANDS,
+  brands = MANUFACTURER_DIRECTORY,
 }: ChooseYourBrandSectionProps) {
-  const handleCardClick = (brand: BrandDirectoryItem) => {
-    if (onSelectBrand) {
-      onSelectBrand(brand.id);
-    }
-  };
-
   return (
     <section
       id="choose-your-brand"
@@ -190,25 +67,31 @@ export function ChooseYourBrandSection({
             <Link
               key={brand.id}
               href={brand.route}
-              onClick={() => handleCardClick(brand)}
-              className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white border border-[#DFEBF6] hover:border-[#2D92E2]/50 hover:bg-[#F9FBFE] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs min-h-[148px] sm:min-h-[156px] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D92E2] focus-visible:ring-offset-2"
-              aria-label={`View ${brand.name} laptop valuation and get a quote`}
+              className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white border border-[#DFEBF6] hover:border-[#2D92E2]/60 hover:bg-[#F9FBFE] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs min-h-[160px] sm:min-h-[168px] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D92E2] focus-visible:ring-offset-2 cursor-pointer"
+              aria-label={`View ${brand.name} laptop valuation and get an offer`}
             >
               {/* Top row: Brand Logo + Interactive circular Arrow badge */}
               <div className="flex items-center justify-between gap-2 mb-4 sm:mb-5">
-                {/* Brand Logo Container with Optical Alignment */}
-                <div className="h-11 sm:h-12 w-full flex items-center justify-start overflow-hidden">
+                {/* Brand Logo Container with Optical Alignment (48-56px height) */}
+                <div className="h-12 sm:h-14 w-full flex items-center justify-start">
                   <Image
-                    src={brand.logoUrl}
+                    src={brand.logo}
                     alt={`${brand.name} logo`}
-                    width={brand.logoWidth}
-                    height={brand.logoHeight}
+                    width={brand.width}
+                    height={brand.height}
+                    style={{
+                      height: `${brand.cardHeight}px`,
+                      width: "auto",
+                      maxWidth: "100%",
+                      objectFit: "contain",
+                    }}
+                    unoptimized
                     priority={false}
-                    className={`${brand.opticalClass || "h-7 w-auto"} object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]`}
+                    className={`${brand.cardLogoClass} object-contain select-none transition-transform duration-200 group-hover:scale-[1.03]`}
                   />
                 </div>
 
-                {/* Soft circular Ice Blue arrow button */}
+                {/* Soft circular Ice Blue arrow visual indicator (pure visual element inside Link) */}
                 <div
                   className="w-8 h-8 rounded-full bg-[#EBF4FA] group-hover:bg-[#2D92E2] flex items-center justify-center text-[#2D92E2] group-hover:text-white transition-all duration-200 shrink-0"
                   aria-hidden="true"

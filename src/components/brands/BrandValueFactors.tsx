@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, CpuChip, ShieldCheck, Scale, Sparkles } from "@/components/Icons";
+import { ArrowUpRight, CpuChip, ShieldCheck, Scale, SlidersIcon } from "@/components/Icons";
 import { BrandConfig } from "@/data/brandsData";
 
 export function BrandValueFactors({ brand }: { brand: BrandConfig }) {
@@ -14,7 +14,7 @@ export function BrandValueFactors({ brand }: { brand: BrandConfig }) {
       case 1:
         return <CpuChip className="w-4 h-4 text-[#2D92E2]" />;
       case 2:
-        return <Sparkles className="w-4 h-4 text-[#2D92E2]" />;
+        return <SlidersIcon className="w-4 h-4 text-[#2D92E2]" />;
       case 3:
       default:
         return <ShieldCheck className="w-4 h-4 text-[#2D92E2]" />;
@@ -30,11 +30,11 @@ export function BrandValueFactors({ brand }: { brand: BrandConfig }) {
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 xl:px-14">
         {/* Section Header */}
         <div className="flex flex-col items-start text-left mb-10 sm:mb-12 lg:mb-14 max-w-[850px]">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="font-mono text-xs font-bold text-[#2D92E2] tracking-wider uppercase">
-              03
-            </span>
-            <span className="text-[#A0CBEB]" aria-hidden="true">/</span>
+          <div className="flex items-center gap-2.5 mb-3">
+            <span
+              className="w-5 h-[2px] bg-[#2D92E2] rounded-full inline-block shrink-0"
+              aria-hidden="true"
+            />
             <span className="text-xs font-bold tracking-[0.14em] text-[#172337] uppercase font-sans">
               VALUATION CRITERIA
             </span>

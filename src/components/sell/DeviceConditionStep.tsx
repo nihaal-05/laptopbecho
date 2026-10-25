@@ -140,7 +140,7 @@ export function DeviceConditionStep({
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       requestAnimationFrame(() => {
-        const firstInvalid = document.querySelector('[aria-invalid="true"], .border-[#E63946]');
+        const firstInvalid = document.querySelector('[aria-invalid="true"]');
         if (firstInvalid) {
           firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
         } else {
@@ -181,7 +181,7 @@ export function DeviceConditionStep({
               aria-hidden="true"
             />
             <span className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.14em] text-[#172337]/90 uppercase font-sans">
-              SELL YOURS / STEP 03 OF 05
+              DEVICE CONDITION
             </span>
           </div>
 
