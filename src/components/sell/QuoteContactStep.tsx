@@ -331,7 +331,7 @@ export function QuoteContactStep({
                     onChange={(e) => handleFullNameChange(e.target.value)}
                     placeholder="Enter your full name"
                     maxLength={60}
-                    className={`w-full px-3.5 sm:px-4 py-3 rounded-xl border bg-white text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none ${
+                    className={`w-full px-3.5 sm:px-4 py-3 rounded-xl border bg-white text-[16px] sm:text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none ${
                       errors.fullName
                         ? "border-[#E53E3E] ring-2 ring-[#E53E3E]/10"
                         : "border-[#DFEBF6] focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15 shadow-sm"
@@ -368,7 +368,7 @@ export function QuoteContactStep({
                       onChange={(e) => handlePhoneChange(e.target.value)}
                       placeholder="93926 09751"
                       maxLength={10}
-                      className={`flex-1 min-w-0 px-3.5 sm:px-4 py-3 border rounded-r-xl bg-white text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none ${
+                      className={`flex-1 min-w-0 px-3.5 sm:px-4 py-3 border rounded-r-xl bg-white text-[16px] sm:text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none ${
                         errors.phoneNumber
                           ? "border-[#E53E3E] ring-2 ring-[#E53E3E]/10"
                           : "border-[#DFEBF6] focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15"
@@ -421,7 +421,7 @@ export function QuoteContactStep({
                     onChange={(e) => handleAddressDetailsChange(e.target.value)}
                     placeholder="Apartment, landmark or other details"
                     maxLength={100}
-                    className="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-[#DFEBF6] bg-white text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15 shadow-sm"
+                    className="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-[#DFEBF6] bg-white text-[16px] sm:text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15 shadow-sm"
                   />
                 </div>
               </div>
@@ -447,7 +447,7 @@ export function QuoteContactStep({
                   onChange={(e) => handleNotesChange(e.target.value)}
                   placeholder="Tell us anything else about your device, pickup timing or special instructions."
                   maxLength={300}
-                  className="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-[#DFEBF6] bg-white text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15 resize-none shadow-sm"
+                  className="w-full px-3.5 sm:px-4 py-3 rounded-xl border border-[#DFEBF6] bg-white text-[16px] sm:text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15 resize-none shadow-sm"
                 />
               </div>
 
@@ -475,13 +475,13 @@ export function QuoteContactStep({
               </div>
             </div>
 
-            {/* Navigation Buttons Row */}
-            <div className="flex items-center justify-between pt-8 sm:pt-10 mt-8 border-t border-[#EDF3F9]">
+            {/* Navigation Buttons Row with Safe Mobile Spacing */}
+            <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 pt-8 sm:pt-10 mt-8 border-t border-[#EDF3F9] pb-4 sm:pb-0">
               {/* Back to Step 03 Button */}
               <button
                 type="button"
                 onClick={onBackToCondition}
-                className="inline-flex items-center gap-2 text-[14.5px] font-bold text-[#1880E6] hover:text-[#172337] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1880E6] rounded px-2 py-1"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 py-3 sm:py-1 text-[14.5px] font-bold text-[#1880E6] hover:text-[#172337] transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1880E6] rounded px-4"
               >
                 <ArrowLeft className="w-4 h-4 stroke-[2.5]" />
                 <span>Back</span>
@@ -491,7 +491,7 @@ export function QuoteContactStep({
               <button
                 type="button"
                 onClick={handleValidateAndContinue}
-                className="inline-flex items-center justify-center gap-2 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#172337] hover:bg-[#233550] text-white text-[15px] sm:text-[16px] font-bold tracking-tight shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172337]/40"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#172337] hover:bg-[#233550] text-white text-[15px] sm:text-[16px] font-bold tracking-tight shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#172337]/40"
               >
                 <span>Continue to Review</span>
                 <ArrowRight className="w-4 h-4 text-white stroke-[2.5]" />

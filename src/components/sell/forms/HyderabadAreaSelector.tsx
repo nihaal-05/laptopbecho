@@ -112,7 +112,7 @@ export function HyderabadAreaSelector({
               setTimeout(() => searchInputRef.current?.focus(), 50);
             }
           }}
-          className={`w-full flex items-center justify-between px-3.5 sm:px-4 py-3 rounded-xl border bg-white text-left text-sm transition-all duration-200 cursor-pointer select-none ${
+          className={`w-full flex items-center justify-between px-3.5 sm:px-4 py-3 rounded-xl border bg-white text-left text-[16px] sm:text-sm transition-all duration-200 cursor-pointer select-none ${
             error
               ? "border-[#E53E3E] ring-2 ring-[#E53E3E]/10"
               : isOpen
@@ -152,7 +152,7 @@ export function HyderabadAreaSelector({
                 placeholder="Search your Hyderabad locality..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-3 py-2 text-xs sm:text-[13px] bg-white border border-[#D5E4F1] rounded-lg text-[#172337] placeholder-[#8CA0B4] focus:outline-none focus:border-[#1880E6] focus:ring-1 focus:ring-[#1880E6]"
+                className="w-full px-3 py-2 text-[16px] sm:text-[13px] bg-white border border-[#D5E4F1] rounded-lg text-[#172337] placeholder-[#8CA0B4] focus:outline-none focus:border-[#1880E6] focus:ring-1 focus:ring-[#1880E6]"
               />
             </div>
 
@@ -226,7 +226,7 @@ export function HyderabadAreaSelector({
             onChange={(e) => onChangeCustomArea(e.target.value)}
             placeholder="e.g. Manikonda Alkapur Township, Tolichowki, Bachupally..."
             maxLength={80}
-            className={`w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border bg-white text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none ${
+            className={`w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl border bg-white text-[16px] sm:text-sm text-[#172337] placeholder-[#8CA0B4] transition-all duration-200 focus:outline-none ${
               customError
                 ? "border-[#E53E3E] ring-2 ring-[#E53E3E]/10"
                 : "border-[#DFEBF6] focus:border-[#1880E6] focus:ring-3 focus:ring-[#1880E6]/15"

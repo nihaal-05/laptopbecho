@@ -26,6 +26,8 @@ html {
   scroll-behavior: smooth;
   background-color: #F8FAFD;
   color: #172337;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -35,6 +37,7 @@ body {
   color: #172337;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom scrollbar */

@@ -154,12 +154,13 @@ function SellPageContent() {
       const formCard = document.getElementById("sell-form-card");
       if (!formCard) return;
 
-      // Sticky navbar height is ~75-85px; 105px provides comfortable breathing room below it
-      const navOffset = 105;
+      // Mobile sticky navbar is ~66px; desktop is ~75-85px
+      const isMobile = window.innerWidth < 768;
+      const navOffset = isMobile ? 80 : 105;
       const rect = formCard.getBoundingClientRect();
 
       // If the form card top is already comfortably positioned below the navbar, avoid redundant scroll
-      const isComfortablyVisible = rect.top >= navOffset - 25 && rect.top <= navOffset + 140;
+      const isComfortablyVisible = rect.top >= navOffset - 25 && rect.top <= navOffset + 120;
       if (isComfortablyVisible) {
         return;
       }
@@ -236,7 +237,7 @@ function SellPageContent() {
       <Navbar />
 
       {/* Main Quotation Experience */}
-      <main className="flex-1 w-full">
+      <main className="flex-1 w-full pb-24 sm:pb-16">
         <div key={currentStep} className="w-full animate-fade-in">
           {/* Step 01: Choose Your Device */}
           {currentStep === 1 && (

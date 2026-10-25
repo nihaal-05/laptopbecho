@@ -342,11 +342,11 @@ export function SellingMadeSimpleSection() {
 
                   {/* Step Number Tag */}
                   <span
-                    className={`text-xs font-bold tracking-wider uppercase mb-1 transition-colors ${
+                    className={`text-[13px] font-bold tracking-tight mb-1 transition-colors ${
                       isSelected ? "text-[#2D92E2]" : "text-[#42A0E7]"
                     }`}
                   >
-                    STEP {step.number}
+                    {step.number}
                   </span>
 
                   {/* Title */}

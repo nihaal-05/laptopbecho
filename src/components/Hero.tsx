@@ -85,7 +85,7 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
           {/* Left Hero Content: Shifted ~28px left on desktop, perfectly left-aligned */}
           <div className="w-full lg:max-w-[490px] xl:max-w-[530px] 2xl:max-w-[580px] flex flex-col justify-center py-2 sm:py-4 lg:-translate-x-[28px]">
             {/* Main Display Headline: Choreographed reveal */}
-            <h1 className="text-[36px] sm:text-[44px] md:text-[50px] lg:text-[60px] xl:text-[68px] 2xl:text-[76px] font-[900] tracking-[-0.04em] leading-[1.03] mb-4 sm:mb-6">
+            <h1 className="text-[32px] min-[360px]:text-[38px] sm:text-[44px] md:text-[50px] lg:text-[60px] xl:text-[68px] 2xl:text-[76px] font-[900] tracking-[-0.04em] leading-[1.04] mb-4 sm:mb-6">
               <span className="block text-[#172337] sm:whitespace-nowrap animate-fade-in">
                 Purana laptop?
               </span>
@@ -95,12 +95,12 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
             </h1>
 
             {/* Supporting Paragraph: ~1px larger on desktop for enhanced readability */}
-            <p className="max-w-[480px] mb-6 sm:mb-8 text-[#55657B] text-[14px] sm:text-[15px] md:text-[16px] lg:text-[17px] leading-[1.62] font-normal animate-fade-in-delay-2">
+            <p className="max-w-[480px] mb-6 sm:mb-8 text-[#55657B] text-[14.5px] sm:text-[15px] md:text-[16px] lg:text-[17px] leading-[1.62] font-normal animate-fade-in-delay-2">
               Looking to <strong className="font-semibold text-[#172337]">sell your old laptop in Hyderabad</strong>? Laptop Becho handles enquiries for <strong className="font-semibold text-[#172337]">used laptops, desktops and computer components</strong> with transparent offers based on condition.
             </p>
 
-            {/* CTA Action Row: Group reveal with interactive hover physics */}
-            <div className="flex items-center flex-wrap gap-4 sm:gap-6 animate-fade-in-delay-3">
+            {/* CTA Action Row: Group reveal with responsive stacking on narrow phones */}
+            <div className="flex flex-col min-[420px]:flex-row items-stretch min-[420px]:items-center gap-3.5 sm:gap-5 animate-fade-in-delay-3">
               {/* Primary Pill Button */}
               <Link
                 href="/sell"
@@ -114,7 +114,7 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
               <button
                 type="button"
                 onClick={onOpenHowItWorks}
-                className="group inline-flex items-center gap-2.5 sm:gap-3 text-[#172337] hover:text-[#42A0E7] transition-colors duration-200 cursor-pointer py-1.5 focus:outline-none active:scale-[0.98]"
+                className="group inline-flex items-center justify-center min-[420px]:justify-start gap-2.5 sm:gap-3 text-[#172337] hover:text-[#42A0E7] transition-colors duration-200 cursor-pointer py-2 min-[420px]:py-1.5 focus:outline-none active:scale-[0.98]"
               >
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#E5F1FA] border border-[#D5E6F5] flex items-center justify-center text-[#172337] group-hover:bg-[#D7E9F6] group-hover:scale-105 active:scale-95 transition-all duration-200 shadow-xs">
                   <Play className="w-3.5 h-3.5 fill-[#172337] text-[#172337] ml-0.5" />

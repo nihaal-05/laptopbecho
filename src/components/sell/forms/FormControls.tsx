@@ -156,7 +156,7 @@ export function FormCombobox({
           aria-controls={`${comboboxId}-listbox`}
           aria-invalid={!!error}
           aria-describedby={error ? `${comboboxId}-error` : undefined}
-          className={`w-full h-11 sm:h-12 px-3.5 sm:px-4 pr-10 rounded-xl bg-white text-[#172337] text-[14px] sm:text-[14.5px] font-medium border transition-all duration-200 outline-none placeholder:text-[#94A3B8] ${
+          className={`w-full h-11 sm:h-12 px-3.5 sm:px-4 pr-10 rounded-xl bg-white text-[#172337] text-[16px] sm:text-[14.5px] font-medium border transition-all duration-200 outline-none placeholder:text-[#94A3B8] ${
             error
               ? "border-[#E63946] focus:ring-2 focus:ring-[#E63946]/15"
               : "border-[#DFEBF6] hover:border-[#B8D5ED] focus:border-[#1880E6] focus:ring-2 focus:ring-[#1880E6]/15"
@@ -235,7 +235,7 @@ export function FormCombobox({
                   handleSelect(opt.value);
                 }}
                 onMouseEnter={() => setHighlightedIndex(idx)}
-                className={`px-3.5 py-2.5 cursor-pointer transition-colors flex items-center justify-between ${
+                className={`px-3.5 py-3 sm:py-2.5 cursor-pointer transition-colors flex items-center justify-between text-sm sm:text-[13.5px] ${
                   idx === highlightedIndex || opt.value === value
                     ? "bg-[#F0F7FF] text-[#1880E6] font-semibold"
                     : "text-[#172337] hover:bg-[#F8FAFD]"
@@ -315,7 +315,7 @@ export function FormSelect({
           onChange={onChange}
           aria-invalid={!!error}
           aria-describedby={error ? `${selectId}-error` : undefined}
-          className={`w-full h-11 sm:h-12 px-3.5 sm:px-4 pr-10 rounded-xl bg-white text-[#172337] text-[14px] sm:text-[14.5px] font-medium border appearance-none cursor-pointer transition-all duration-200 outline-none ${
+          className={`w-full h-11 sm:h-12 px-3.5 sm:px-4 pr-10 rounded-xl bg-white text-[#172337] text-[16px] sm:text-[14.5px] font-medium border appearance-none cursor-pointer transition-all duration-200 outline-none ${
             error
               ? "border-[#E63946] focus:ring-2 focus:ring-[#E63946]/15"
               : "border-[#DFEBF6] hover:border-[#B8D5ED] focus:border-[#1880E6] focus:ring-2 focus:ring-[#1880E6]/15"
@@ -401,7 +401,7 @@ export function FormInput({
         placeholder={placeholder}
         aria-invalid={!!error}
         aria-describedby={error ? `${inputId}-error` : undefined}
-        className={`w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-white text-[#172337] text-[14px] sm:text-[14.5px] font-medium border transition-all duration-200 outline-none placeholder:text-[#94A3B8] ${
+        className={`w-full h-11 sm:h-12 px-3.5 sm:px-4 rounded-xl bg-white text-[#172337] text-[16px] sm:text-[14.5px] font-medium border transition-all duration-200 outline-none placeholder:text-[#94A3B8] ${
           error
             ? "border-[#E63946] focus:ring-2 focus:ring-[#E63946]/15"
             : "border-[#DFEBF6] hover:border-[#B8D5ED] focus:border-[#1880E6] focus:ring-2 focus:ring-[#1880E6]/15"

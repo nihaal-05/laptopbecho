@@ -61,7 +61,7 @@ export function ChooseYourBrandSection({
               <Link
                 key={brand.id}
                 href={brand.route}
-                className="group relative flex flex-col justify-between p-5 rounded-2xl bg-white border border-[#DFEBF6] hover:border-[#2D92E2]/60 hover:bg-[#F9FBFE] transition-all duration-240 hover:-translate-y-1 hover:shadow-xs min-h-[160px] sm:min-h-[168px] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D92E2] focus-visible:ring-offset-2 cursor-pointer active:scale-[0.985]"
+                className="group relative flex flex-col justify-between p-3.5 sm:p-5 rounded-2xl bg-white border border-[#DFEBF6] hover:border-[#2D92E2]/60 hover:bg-[#F9FBFE] transition-all duration-240 hover:-translate-y-1 hover:shadow-xs min-h-[148px] sm:min-h-[168px] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2D92E2] focus-visible:ring-offset-2 cursor-pointer active:scale-[0.985]"
                 aria-label={`View ${brand.name} laptop valuation and get an offer`}
                 style={
                   prefersReduced

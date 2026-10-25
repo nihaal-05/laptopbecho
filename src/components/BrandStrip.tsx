@@ -12,8 +12,11 @@ export function BrandStrip() {
       aria-label="Supported Laptop and Desktop Brands"
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        {/* Full-width unified horizontal brand strip */}
-        <div className="w-full flex items-center justify-start lg:justify-between gap-6 sm:gap-7 md:gap-8 lg:gap-0 overflow-x-auto no-scrollbar scroll-smooth py-4 sm:py-5 lg:py-6">
+        {/* Full-width unified horizontal brand strip with native inertia touch-scrolling */}
+        <div
+          className="w-full flex items-center justify-start lg:justify-between gap-6 sm:gap-7 md:gap-8 lg:gap-0 overflow-x-auto no-scrollbar scroll-smooth py-4 sm:py-5 lg:py-6 touch-pan-x"
+          style={{ WebkitOverflowScrolling: "touch" }}
+        >
           {MANUFACTURER_DIRECTORY.map((brand) => (
             <Link
               key={brand.id}

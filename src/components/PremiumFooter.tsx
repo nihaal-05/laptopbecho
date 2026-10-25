@@ -148,10 +148,9 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 group whitespace-nowrap"
+                      className="inline-block text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 whitespace-nowrap"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1880E6] shrink-0 opacity-80 group-hover:opacity-100" />
-                      <span>{item.name}</span>
+                      {item.name}
                     </Link>
                   </li>
                 ))}
@@ -168,10 +167,9 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 group whitespace-nowrap"
+                      className="inline-block text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 whitespace-nowrap"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1880E6] shrink-0 opacity-80 group-hover:opacity-100" />
-                      <span>{item.name}</span>
+                      {item.name}
                     </Link>
                   </li>
                 ))}
@@ -188,10 +186,9 @@ export function PremiumFooter({ onOpenQuote }: PremiumFooterProps) {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 group whitespace-nowrap"
+                      className="inline-block text-[12.5px] sm:text-[13px] text-[#5A687D] hover:text-[#1880E6] transition-colors duration-150 py-0.5 whitespace-nowrap"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#1880E6] shrink-0 opacity-80 group-hover:opacity-100" />
-                      <span>{item.name}</span>
+                      {item.name}
                     </Link>
                   </li>
                 ))}

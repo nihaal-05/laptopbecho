@@ -162,20 +162,20 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
             {/* MOBILE RIGHT ZONE (< md): Compact Quote CTA + Hamburger        */}
             {/* ============================================================== */}
             <div className="flex md:hidden items-center gap-2 sm:gap-2.5">
-              {/* Compact Quote button where viewport permits */}
+              {/* Compact Quote button where viewport permits (>=380px) */}
               <Link
                 href="/sell"
-                className="hidden xs:inline-flex items-center justify-center gap-1.5 px-4 h-[38px] rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-[13px] font-semibold tracking-tight transition-colors"
+                className="hidden min-[380px]:inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 h-[38px] rounded-full bg-[#172337] hover:bg-[#22334f] text-white text-[13px] font-semibold tracking-tight transition-colors"
               >
                 <span>Get My Quote</span>
                 <ArrowUpRight className="w-3 h-3 text-white/90 shrink-0" aria-hidden="true" />
               </Link>
 
-              {/* Minimal Hamburger Menu Button */}
+              {/* Minimal Hamburger Menu Button with 44px WCAG touch target */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="w-10 h-10 rounded-xl bg-[#F6F9FC] border border-[#E3EDF7] hover:bg-[#EEF5FC] flex items-center justify-center text-[#172337] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#058EFE] transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-xl bg-[#F6F9FC] border border-[#E3EDF7] hover:bg-[#EEF5FC] flex items-center justify-center text-[#172337] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#058EFE] transition-colors cursor-pointer"
                 aria-expanded={mobileMenuOpen}
                 aria-label="Open navigation menu"
               >
@@ -234,7 +234,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-9 h-9 rounded-full bg-[#F6F9FC] border border-[#E3EDF7] hover:bg-[#EEF5FC] text-[#172337] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#058EFE] cursor-pointer"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#F6F9FC] border border-[#E3EDF7] hover:bg-[#EEF5FC] text-[#172337] flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#058EFE] cursor-pointer"
                 aria-label="Close navigation menu"
               >
                 <svg

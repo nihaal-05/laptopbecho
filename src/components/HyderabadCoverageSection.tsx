@@ -107,7 +107,7 @@ export function HyderabadCoverageSection({
           {/* ------------------------------------------------------------ */}
           <div className="lg:col-span-6 flex flex-col justify-center lg:pr-6 lg:border-r lg:border-[#223652]/70">
             {/* Main Headline */}
-            <h2 className="text-[38px] sm:text-[50px] md:text-[58px] lg:text-[62px] xl:text-[66px] font-[900] tracking-[-0.04em] leading-[1.05] mb-4 sm:mb-5">
+            <h2 className="text-[28px] min-[360px]:text-[34px] sm:text-[50px] md:text-[58px] lg:text-[62px] xl:text-[66px] font-[900] tracking-[-0.04em] leading-[1.08] sm:leading-[1.05] mb-4 sm:mb-5">
               <span className="block text-white">Across Hyderabad,</span>
               <span className="block text-[#42A0E7]">we&apos;re here to help.</span>
             </h2>

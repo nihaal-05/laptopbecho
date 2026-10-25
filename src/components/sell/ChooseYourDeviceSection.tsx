@@ -153,15 +153,19 @@ export function ChooseYourDeviceSection({
       <div
         role="radiogroup"
         aria-label="Device category selection"
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5 mt-10 sm:mt-12 mb-6"
+        className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5 mt-8 sm:mt-12 mb-6"
       >
-        {DEVICE_CATEGORIES.map((device) => (
-          <DeviceSelectionCard
+        {DEVICE_CATEGORIES.map((device, idx) => (
+          <div
             key={device.id}
-            device={device}
-            isSelected={selectedId === device.id}
-            onSelect={(id) => setSelectedId(id)}
-          />
+            className={idx === 4 ? "col-span-2 min-[540px]:col-span-1 lg:col-span-1" : "col-span-1"}
+          >
+            <DeviceSelectionCard
+              device={device}
+              isSelected={selectedId === device.id}
+              onSelect={(id) => setSelectedId(id)}
+            />
+          </div>
         ))}
       </div>
 

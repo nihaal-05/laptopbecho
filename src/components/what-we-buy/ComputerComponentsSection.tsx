@@ -129,10 +129,7 @@ export function ComputerComponentsSection() {
               }}
             >
               <span className="block text-[#172337] sm:whitespace-nowrap">
-                Computer
-              </span>
-              <span className="block text-[#172337] sm:whitespace-nowrap">
-                components
+                Computer components
               </span>
               <span className="block text-[#058EFE] sm:whitespace-nowrap">
                 we buy.
