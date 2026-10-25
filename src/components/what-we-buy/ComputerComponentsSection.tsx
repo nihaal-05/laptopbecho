@@ -141,7 +141,7 @@ export function ComputerComponentsSection() {
 
             {/* Supporting Paragraph */}
             <p className="text-[#55657B] text-[15px] sm:text-[16px] md:text-[17px] leading-[1.6] max-w-[540px] mb-6 sm:mb-7 font-normal">
-              From RAM and SSDs to HDDs and other essential parts. We consider a wide range of computer components across Hyderabad. Spare memory and storage still deserve a closer look.
+              Have <strong className="font-semibold text-[#172337]">used RAM to sell in Hyderabad</strong>, or looking to sell <strong className="font-semibold text-[#172337]">SATA, NVMe SSDs or hard disks</strong>? We evaluate individual and bulk memory and storage drives based on capacity, generation, and health.
             </p>
 
             {/* Primary CTA: Sell Your Components */}

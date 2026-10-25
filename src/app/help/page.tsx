@@ -6,19 +6,26 @@ import { HelpPageContent } from "@/components/help/HelpPageContent";
 import { HELP_FAQS } from "@/data/helpData";
 
 export const metadata: Metadata = {
-  title: "Help Center | Laptop Becho Support & Selling FAQs Hyderabad",
+  title: "Laptop Selling Help & FAQs | Laptop Becho",
   description:
-    "Get help selling your used laptop, desktop, RAM, SSD or HDD in Hyderabad. Find answers about quotations, device condition, payment and Laptop Becho support.",
+    "Find answers to frequently asked questions about selling laptops, desktops, RAM, SSD, and HDD in Hyderabad. Guidance on valuation, handover, and device preparation.",
   alternates: {
     canonical: "https://laptopbecho.in/help",
   },
   openGraph: {
-    title: "Help Center | Laptop Becho Support & Selling FAQs Hyderabad",
+    title: "Laptop Selling Help & FAQs | Laptop Becho",
     description:
-      "Get help selling your used laptop, desktop, RAM, SSD or HDD in Hyderabad. Find answers about quotations, device condition, payment and Laptop Becho support.",
+      "Find answers to frequently asked questions about selling laptops, desktops, RAM, SSD, and HDD in Hyderabad. Guidance on valuation, handover, and device preparation.",
     url: "https://laptopbecho.in/help",
     siteName: "Laptop Becho",
+    locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Laptop Selling Help & FAQs | Laptop Becho",
+    description:
+      "Find answers to frequently asked questions about selling laptops, desktops, RAM, SSD, and HDD in Hyderabad. Guidance on valuation, handover, and device preparation.",
   },
 };
 

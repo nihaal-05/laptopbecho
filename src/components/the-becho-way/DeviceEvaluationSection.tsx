@@ -136,7 +136,7 @@ export function DeviceEvaluationSection() {
 
             {/* Supporting Paragraph */}
             <p className="text-[#55657B] text-[15px] sm:text-[16px] md:text-[17px] leading-[1.62] max-w-[530px] mb-6 sm:mb-8 font-normal">
-              Every device is different. We consider its model, specifications, condition and current resale demand when reviewing its potential value.
+              Every device is different. Wondering <strong className="font-semibold text-[#172337]">what affects laptop resale price</strong>? We consider its model, specifications, condition and current market demand when reviewing its potential value.
             </p>
 
             {/* Primary CTA Button */}

@@ -84,7 +84,7 @@ export function DeviceValuationSection({ onOpenQuote }: DeviceValuationSectionPr
 
             {/* Supporting Paragraph */}
             <p className="text-[#55657B] text-[15px] sm:text-[16px] leading-[1.6] max-w-xl font-normal mb-8 sm:mb-10">
-              Every device is different. We check multiple factors to give you a fair and transparent offer.
+              Looking to understand your <strong className="font-semibold text-[#172337]">laptop resale value in Hyderabad</strong>? We evaluate hardware specifications, generation, cosmetic condition, and market demand to provide a transparent offer.
             </p>
 
             {/* Six Valuation Factors Grid (3 columns x 2 rows on desktop/tablet) */}

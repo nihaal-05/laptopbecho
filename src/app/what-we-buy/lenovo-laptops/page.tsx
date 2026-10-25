@@ -16,7 +16,13 @@ export const metadata: Metadata = {
     description: brand.seoDesc,
     url: brand.canonical,
     siteName: "Laptop Becho",
+    locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: brand.seoTitle,
+    description: brand.seoDesc,
   },
 };
 

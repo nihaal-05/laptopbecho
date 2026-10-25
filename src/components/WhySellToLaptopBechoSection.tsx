@@ -49,7 +49,7 @@ const DEFAULT_BENEFITS: BenefitItem[] = [
   {
     id: "straightforward-process",
     title: "Straightforward Steps",
-    description: "Quick 5-step form with no unnecessary paperwork.",
+    description: "Quick 4-step quotation form with no unnecessary paperwork.",
     icon: ClockIcon,
   },
   {
@@ -115,7 +115,7 @@ export function WhySellToLaptopBechoSection({
 
             {/* Supporting Paragraph */}
             <p className="text-[#55657B] text-[15.5px] sm:text-[16.5px] leading-[1.62] max-w-xl font-normal mb-8 sm:mb-10">
-              Share your device specifications and condition to receive a fair evaluation from our Hyderabad technical team.
+              As trusted <strong className="font-semibold text-[#172337]">old laptop buyers in Hyderabad</strong>, we evaluate your hardware specifications and physical condition to provide a fair, honest offer with zero trade-in pressure.
             </p>
 
             {/* ---------------------------------------------------------- */}

@@ -46,7 +46,7 @@ export function WhatWeBuyHeroSection() {
 
             {/* Supporting Description */}
             <p className="text-[#55657B] text-[15px] sm:text-[16px] md:text-[17px] lg:text-[17.5px] leading-[1.58] max-w-[560px] mb-7 sm:mb-8 lg:mb-9 font-normal animate-fade-in-delay-2">
-              From everyday laptops and complete desktop systems to RAM, SSDs and HDDs — we buy a wide range of devices and components across Hyderabad.
+              As trusted <strong className="font-semibold text-[#172337]">used laptop and computer buyers in Hyderabad</strong>, we evaluate a wide range of hardware — from everyday laptops and complete desktop systems to <strong className="font-semibold text-[#172337]">RAM, SSDs and hard disk drives</strong> across all localities.
             </p>
 
             {/* CTA Buttons Row: Stack on mobile (<640px), row on sm+ */}

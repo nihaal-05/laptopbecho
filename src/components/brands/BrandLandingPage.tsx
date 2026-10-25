@@ -39,9 +39,23 @@ export function BrandLandingPage({ brand }: { brand: BrandConfig }) {
         "@type": "ListItem",
         position: 3,
         name: `${brand.displayName} Laptops`,
-        item: `https://laptopbecho.in${brand.canonical}`,
+        item: brand.canonical,
       },
     ],
+  };
+
+  // JSON-LD structured data for Brand FAQPage
+  const faqStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: brand.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
   };
 
   return (
@@ -50,6 +64,12 @@ export function BrandLandingPage({ brand }: { brand: BrandConfig }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
+      />
+
+      {/* Brand FAQPage JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
 
       {/* Global Navbar */}

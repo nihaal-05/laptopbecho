@@ -6,6 +6,21 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ShieldCheck, MapPin, CheckCircle } from "@/components/Icons";
 import { BrandConfig } from "@/data/brandsData";
 
+function renderHighlightedText(text: string) {
+  if (!text.includes("**")) return text;
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={index} className="font-semibold text-[#172337]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
 export function BrandHero({ brand }: { brand: BrandConfig }) {
   const handleScrollToModels = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -64,7 +79,7 @@ export function BrandHero({ brand }: { brand: BrandConfig }) {
 
             {/* Supporting Copy */}
             <p className="text-[#55657B] text-[15px] sm:text-[16px] md:text-[17px] leading-[1.62] max-w-[560px] mb-6 sm:mb-8 font-normal">
-              {brand.heroDesc}
+              {renderHighlightedText(brand.heroDesc)}
             </p>
 
             {/* Action Buttons: Primary Quote + Secondary Explore Models */}

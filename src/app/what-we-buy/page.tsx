@@ -11,17 +11,55 @@ import { IndividualBulkSellingSection } from "@/components/what-we-buy/Individua
 import { WhatWeBuyFinalCTASection } from "@/components/what-we-buy/WhatWeBuyFinalCTASection";
 
 export const metadata: Metadata = {
-  title: "What We Buy | Sell Used Laptops, Desktops & Components in Hyderabad | Laptop Becho",
+  title: "Used Laptop & Computer Buyers Hyderabad | Laptop Becho",
   description:
-    "Explore the laptops, desktops, RAM, SSDs and HDDs Laptop Becho considers buying across Hyderabad. Learn what we buy and request your device quote.",
+    "Discover all computers and components Laptop Becho buys across Hyderabad, including used laptops, desktop PCs, RAM modules, NVMe/SATA SSDs, and hard disk drives.",
   alternates: {
     canonical: "https://laptopbecho.in/what-we-buy",
   },
+  openGraph: {
+    title: "Used Laptop & Computer Buyers Hyderabad | Laptop Becho",
+    description:
+      "Discover all computers and components Laptop Becho buys across Hyderabad, including used laptops, desktop PCs, RAM modules, NVMe/SATA SSDs, and hard disk drives.",
+    url: "https://laptopbecho.in/what-we-buy",
+    siteName: "Laptop Becho",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Used Laptop & Computer Buyers Hyderabad | Laptop Becho",
+    description:
+      "Discover all computers and components Laptop Becho buys across Hyderabad, including used laptops, desktop PCs, RAM modules, NVMe/SATA SSDs, and hard disk drives.",
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://laptopbecho.in",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "What We Buy",
+      item: "https://laptopbecho.in/what-we-buy",
+    },
+  ],
 };
 
 export default function WhatWeBuyPage() {
   return (
     <div className="min-h-screen bg-white flex flex-col justify-between selection:bg-[#42A0E7]/20 selection:text-[#172337]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Global Navigation with What We Buy highlighted */}
       <Navbar />
 

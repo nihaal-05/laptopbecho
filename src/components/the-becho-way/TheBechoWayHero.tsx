@@ -207,7 +207,7 @@ export function TheBechoWayHero() {
 
             {/* Supporting Paragraph */}
             <p className="text-[#55657B] text-[15px] sm:text-[16px] md:text-[17px] leading-[1.62] max-w-[530px] mb-6 sm:mb-8 font-normal">
-              From enquiry to payment, we keep the process simple and clear. Here&apos;s how Laptop Becho helps you sell your used laptop, desktop or computer components across Hyderabad.
+              From enquiry to payment, we keep the process simple and clear. Here&apos;s <strong className="font-semibold text-[#172337]">how to sell your old laptop in Hyderabad</strong>, desktop computer, or parts with Laptop Becho.
             </p>
 
             {/* Hero CTA Buttons */}

@@ -114,8 +114,7 @@ export function HyderabadCoverageSection({
 
             {/* Supporting Paragraph */}
             <p className="text-[#A9C7DF] text-[15.5px] sm:text-[16.5px] leading-[1.62] max-w-xl font-normal mb-8 sm:mb-10">
-              Laptop Becho helps you sell laptops, desktops and parts with simple local support
-              across Hyderabad. No complicated process, just a clearer way to get started.
+              Laptop Becho is your premier <strong className="font-semibold text-white">laptop buying service in Hyderabad</strong>, covering major zones from HITEC City and Madhapur to Kukatpally and Secunderabad for <strong className="font-semibold text-white">used laptops, desktops and parts</strong>.
             </p>
 
             {/* ---------------------------------------------------------- */}

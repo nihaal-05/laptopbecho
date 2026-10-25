@@ -53,7 +53,7 @@ export function Hero({ onOpenQuote, onOpenHowItWorks }: HeroProps) {
 
             {/* Supporting Paragraph: ~1px larger on desktop for enhanced readability */}
             <p className="max-w-[480px] mb-6 sm:mb-8 text-[#55657B] text-[14px] sm:text-[15px] md:text-[16px] lg:text-[17px] leading-[1.62] font-normal">
-              Your old laptop, desktop or parts still have value. Tell us about your device and get an offer based on its condition.
+              Looking to <strong className="font-semibold text-[#172337]">sell your old laptop in Hyderabad</strong>? Laptop Becho handles enquiries for <strong className="font-semibold text-[#172337]">used laptops, desktops and computer components</strong> with transparent offers based on condition.
             </p>
 
             {/* CTA Action Row */}

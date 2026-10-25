@@ -119,7 +119,7 @@ export function DesktopSystemsSection() {
 
             {/* Supporting Paragraph */}
             <p className="text-[#55657B] text-[15px] sm:text-[16px] md:text-[17px] leading-[1.6] max-w-[540px] mb-6 sm:mb-7 font-normal">
-              From complete desktop PCs and all-in-ones to gaming rigs and workstations. We consider a wide range of desktop systems across Hyderabad.
+              Looking to <strong className="font-semibold text-[#172337]">sell a desktop computer in Hyderabad</strong>? We buy custom assembled PCs, branded office desktops, all-in-ones, and workstations with transparent evaluation based on configuration.
             </p>
 
             {/* Primary CTA: Sell Your Desktop */}

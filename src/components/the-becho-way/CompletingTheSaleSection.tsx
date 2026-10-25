@@ -146,7 +146,7 @@ export function SaleHandoverVisual() {
 
       {/* Supporting Copy */}
       <p className="text-[#55657B] text-[15px] sm:text-[16px] md:text-[17px] leading-[1.62] max-w-[530px] mb-6 sm:mb-8 font-normal">
-        Once you agree to an offer, we&apos;ll discuss the handover arrangements and payment terms so you know what to expect before completing the sale.
+        Once you agree to an offer, we&apos;ll discuss the handover arrangements and payment terms so you know <strong className="font-semibold text-[#172337]">what to do before selling your laptop</strong> and completing the sale.
       </p>
 
       {/* Realistic Product Composition Photography */}
