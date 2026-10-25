@@ -76,9 +76,8 @@ export function BrandValueFactors({ brand }: { brand: BrandConfig }) {
               </div>
 
               {/* Component Metric Tag */}
-              <div className="pt-3 border-t border-[#E3EDF7]/80 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2D92E2] shrink-0" />
-                <span className="text-[11.5px] font-medium text-[#172337] leading-snug">
+              <div className="pt-3 border-t border-[#E3EDF7]/80 flex items-center">
+                <span className="text-[12px] font-medium text-[#172337] leading-snug">
                   {factor.highlight}
                 </span>
               </div>
@@ -88,11 +87,10 @@ export function BrandValueFactors({ brand }: { brand: BrandConfig }) {
 
         {/* Valuation Note Banner */}
         <div className="w-full p-5 sm:p-6 rounded-2xl bg-white border border-[#E3EDF7] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left shadow-2xs">
-          <div className="flex items-start gap-3.5">
-            <div className="w-2 h-2 rounded-full bg-[#2D92E2] shrink-0 mt-2" />
+          <div className="flex items-start">
             <div>
               <h4 className="text-[14px] sm:text-[15px] font-bold text-[#172337]">
-                Fair &amp; Transparent Hardware Assessment
+                Hardware Assessment Standards
               </h4>
               <p className="text-xs sm:text-[13px] text-[#55657B] mt-0.5 leading-relaxed">
                 We assess genuine component specifications and current market secondary demand across Hyderabad rather than utilizing arbitrary automated estimators.

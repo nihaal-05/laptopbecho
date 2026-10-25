@@ -88,9 +88,8 @@ export function BrandConditionGuide({ brand }: { brand: BrandConfig }) {
                       GRADE 0{idx + 1}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight ${meta.pillBg} ${meta.pillText}`}
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-tight ${meta.pillBg} ${meta.pillText}`}
                     >
-                      <span className={`w-1.5 h-1.5 rounded-full ${meta.dotColor}`} />
                       {item.title}
                     </span>
                   </div>

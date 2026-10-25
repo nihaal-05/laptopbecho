@@ -77,11 +77,10 @@ export function HelpContactSection({ onSelectTopicCategory }: HelpContactSection
           {/* ========================================================= */}
           <div className="lg:col-span-5 flex flex-col justify-between p-7 sm:p-9 md:p-10 bg-white border border-[#E3EDF7] hover:border-[#2D92E2]/40 rounded-3xl shadow-xs transition-all text-left group">
             <div>
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EBF3FB] text-[#2D92E2] text-xs font-bold tracking-tight mb-6">
-                <span className="w-2 h-2 rounded-full bg-[#2D92E2] animate-pulse" />
-                <span>Active Telephone Support</span>
-              </div>
+              {/* Contact Category Label */}
+              <span className="text-[12px] font-bold tracking-wider uppercase text-[#1880E6] block mb-3">
+                Telephone &amp; WhatsApp Support
+              </span>
 
               <h3 className="text-xl sm:text-2xl font-bold text-[#172337] tracking-tight mb-2">
                 Call Laptop Becho

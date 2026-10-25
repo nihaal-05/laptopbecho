@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { X, LaptopIcon, MapPin, Banknote } from "./Icons";
+import { X, LaptopIcon, MapPin, Banknote, CheckCircle, FileTextIcon } from "./Icons";
 
 interface HowItWorksModalProps {
   isOpen: boolean;
@@ -31,21 +31,27 @@ export function HowItWorksModal({ isOpen, onClose }: HowItWorksModalProps) {
   const steps = [
     {
       step: "01",
-      title: "Tell Us What You Have",
-      description: "Select your laptop, desktop, RAM, SSD, or HDD and let us know its brand and running condition.",
+      title: "Choose your device",
+      description: "Laptop, desktop, RAM, SSD or HDD.",
       icon: LaptopIcon,
     },
     {
       step: "02",
-      title: "Get A Fair, Condition-Based Offer",
-      description: "No guesswork or arbitrary bargaining. We calculate honest value using current market rates.",
-      icon: Banknote,
+      title: "Share the details",
+      description: "Tell us the model, specs, condition and optional photos.",
+      icon: FileTextIcon,
     },
     {
       step: "03",
-      title: "Inspection & Direct Payment",
-      description: "Our team coordinates device inspection across Hyderabad and completes direct payment upon physical verification.",
-      icon: MapPin,
+      title: "Review your offer",
+      description: "We assess your details and share a transparent, condition-based offer.",
+      icon: Banknote,
+    },
+    {
+      step: "04",
+      title: "Complete the sale",
+      description: "Agree on terms, then arrange convenient handover and direct payment in Hyderabad.",
+      icon: CheckCircle,
     },
   ];
 
